@@ -6,6 +6,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.espalearn.app.AppContainer
 import com.example.espalearn.data.local.ContenidoDatabase
+import com.example.espalearn.data.remote.RecorridosApi
 import com.example.espalearn.domain.ev3.ResultadoPalabra
 import com.example.espalearn.model.*
 import com.example.espalearn.platform.PermisoRedLocal
@@ -21,6 +22,7 @@ import java.util.UUID
 class VerticalReaperturaTest {
     @Test fun conservaIdentidadContenidoLegadoYEtapaAlReabrirAlmacenes() = runBlocking {
         Assume.assumeTrue("Requiere backend real", InstrumentationRegistry.getArguments().getString("runBackendTests") == "true")
+        val url = InstrumentationRegistry.getArguments().getString("backendTestUrl") ?: BuildConfig.API_BASE_URL
         val instrumentacion = InstrumentationRegistry.getInstrumentation()
         val contexto = instrumentacion.targetContext
         if (PermisoRedLocal.requerido(contexto)) instrumentacion.uiAutomation.grantRuntimePermission(contexto.packageName, PermisoRedLocal.NOMBRE)
@@ -32,7 +34,7 @@ class VerticalReaperturaTest {
         try {
             // Primer proceso lógico: perfil ficticio con recompensa EV2 ya obtenida.
             val store = PreferenceDataStoreFactory.create(scope = scope) { archivo }
-            val original = AppContainer(contexto, store, db)
+            val original = AppContainer(contexto, store, db, RecorridosApi.crear(url))
             original.repositorio.recargar()
             original.repositorio.guardarPerfil(Perfil("Reapertura", 8, AvatarRef.Predeterminado))
             store.edit {
@@ -48,7 +50,7 @@ class VerticalReaperturaTest {
             scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
             val storeNuevo = PreferenceDataStoreFactory.create(scope = scope) { archivo }
             db = Room.databaseBuilder(contexto, ContenidoDatabase::class.java, nombreDb).build()
-            val restaurado = AppContainer(contexto, storeNuevo, db)
+            val restaurado = AppContainer(contexto, storeNuevo, db, RecorridosApi.crear(url))
             val remoto = restaurado.vertical.cargar()
             assertEquals(preparada.recorrido.recorridoId, remoto.recorrido?.recorridoId)
             assertEquals(preparada.recorrido.palabraIds, remoto.recorrido?.palabraIds)

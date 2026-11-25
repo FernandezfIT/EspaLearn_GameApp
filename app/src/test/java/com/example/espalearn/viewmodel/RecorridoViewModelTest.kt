@@ -59,15 +59,59 @@ class RecorridoViewModelTest {
         assertTrue(vm.estado.value.remoto?.recorrido?.etapasConfirmadas.orEmpty().isEmpty())
     }
 
+    @Test fun `Inicio conserva el recorrido mientras el descarte esta sin confirmar`() = runTest(dispatcher) {
+        val pendiente = CompletableDeferred<DescarteRecorrido>()
+        val repo = VerticalPrueba().apply { descarte = { pendiente.await() } }
+        val vm = RecorridoViewModel(repo)
+        vm.recargar(); advanceUntilIdle()
+        vm.descartar(repo.recorrido.recorridoId); runCurrent()
+        assertTrue(vm.estado.value.operando)
+        assertEquals(repo.recorrido, vm.estado.value.remoto?.recorrido)
+        vm.descartar(repo.recorrido.recorridoId)
+        assertEquals(1, repo.descartes)
+        pendiente.completeExceptionally(FalloOperacionEv3("No se pudo verificar el descarte."))
+        advanceUntilIdle()
+        assertEquals(repo.recorrido, vm.estado.value.remoto?.recorrido)
+        assertEquals("No se pudo verificar el descarte.", vm.estado.value.error)
+        assertFalse(vm.estado.value.operando)
+    }
+
+    @Test fun `una confirmacion para otro ID no descarta el activo nuevo`() = runTest(dispatcher) {
+        val repo = VerticalPrueba()
+        val vm = RecorridoViewModel(repo)
+        vm.recargar(); advanceUntilIdle()
+        vm.descartar(UUID.randomUUID().toString()); advanceUntilIdle()
+        assertEquals(0, repo.descartes)
+        assertEquals(repo.recorrido, vm.estado.value.remoto?.recorrido)
+    }
+
+    @Test fun `el descarte verificado quita el activo y conserva datos del aprendiz`() = runTest(dispatcher) {
+        val repo = VerticalPrueba().apply {
+            descarte = { disponible = false; DescarteRecorrido.AusenciaConfirmada }
+        }
+        val vm = RecorridoViewModel(repo)
+        vm.recargar(); advanceUntilIdle()
+        vm.abrir { }; advanceUntilIdle()
+        vm.descartar(repo.recorrido.recorridoId); advanceUntilIdle()
+        assertNull(vm.estado.value.remoto?.recorrido)
+        assertNull(vm.estado.value.preparada)
+        assertEquals("identidad-prueba", vm.estado.value.info?.aprendizId)
+        assertTrue(vm.estado.value.marcoAplicado)
+        assertEquals(1, repo.descartes)
+    }
+
     // Doble explícito: no implementa SQL, HTTP ni una caché real.
     private class VerticalPrueba : VerticalRepository {
         val recorrido = RecorridoEv3(UUID.randomUUID().toString(), "v1", TipoRecorrido.NORMAL,
             EstadoRecorrido.ACTIVO, listOf("a", "b", "c"), emptyList())
         var falloCarga = false; var falloPreparacion = false
+        var disponible = true
+        var descartes = 0
+        var descarte: suspend () -> DescarteRecorrido = { error("No usado") }
         override suspend fun preferencias() = PreferenciasUsuarioEv3("identidad-prueba", null, true, true)
         override suspend fun cargar(): EstadoVertical {
             if (falloCarga) throw IOException("Fallo sintético")
-            return EstadoVertical(recorrido, ProgresoEv3(0, 3, false))
+            return EstadoVertical(recorrido.takeIf { disponible }, ProgresoEv3(0, 3, false))
         }
         override suspend fun preparar(): SesionPreparada {
             if (falloPreparacion) throw IOException("Fallo sintético")
@@ -76,6 +120,9 @@ class RecorridoViewModelTest {
             return SesionPreparada(recorrido, Etapa.DESCUBRIR, unidades)
         }
         override suspend fun confirmar(preparada: SesionPreparada, resultados: List<ResultadoPalabra>): RecorridoEv3 = throw IOException("Fallo sintético")
+        override suspend fun descartar(recorridoId: String): DescarteRecorrido { descartes++; return descarte() }
+        override suspend fun solicitarFeedback(recorridoId: String, etapa: Etapa): FraseFeedbackEv3 = error("No usado")
+        override suspend fun consultarFeedback(recorridoId: String, etapa: Etapa): FraseFeedbackEv3 = error("No usado")
         override suspend fun aplicarMarco(aplicado: Boolean) { }
     }
 }

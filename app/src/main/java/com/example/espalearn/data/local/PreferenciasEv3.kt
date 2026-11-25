@@ -30,9 +30,24 @@ class PreferenciasEv3(private val store: DataStore<Preferences>) {
         store.edit { if (it[SOLICITUD] == null) it[SOLICITUD] = UUID.randomUUID().toString() }
         return requireNotNull(store.data.first()[SOLICITUD])
     }
+    suspend fun inicioPendiente(): String? = store.data.first()[SOLICITUD]
+
+    suspend fun resolverInicio(solicitud: String, recorrido: String?) {
+        store.edit {
+            if (it[SOLICITUD] == solicitud) {
+                if (recorrido != null) it[ULTIMO] = recorrido
+                it.remove(SOLICITUD)
+            }
+        }
+    }
+
     suspend fun recordarRecorrido(id: String) {
         leer()
         store.edit { it[ULTIMO] = id; it.remove(SOLICITUD) }
+    }
+    /** No limpie otra sesión, la identidad ni una clave de inicio que todavía sea incierta. */
+    suspend fun olvidarSiCoincide(id: String) {
+        store.edit { if (it[ULTIMO] == id) it.remove(ULTIMO) }
     }
     suspend fun aplicarMarco(aplicado: Boolean) {
         leer()

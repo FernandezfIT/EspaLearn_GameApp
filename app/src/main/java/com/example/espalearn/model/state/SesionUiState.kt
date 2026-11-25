@@ -1,5 +1,6 @@
 package com.example.espalearn.model.state
 
+import com.example.espalearn.domain.ev3.FraseFeedbackEv3
 import com.example.espalearn.model.Etapa
 import com.example.espalearn.model.OpcionUnidad
 
@@ -46,5 +47,6 @@ data class SesionUiState(
     val recursoIlustracion: String? = null,
     val moduloCompletadoPorPrimeraVez: Boolean = false,
     // Contenido editorial: no debe filtrar la solución antes de elegir en práctica.
-    val explicacion: String? = null
+    val explicacion: String? = null,
+    val feedbackCierre: FraseFeedbackEv3? = null
 )

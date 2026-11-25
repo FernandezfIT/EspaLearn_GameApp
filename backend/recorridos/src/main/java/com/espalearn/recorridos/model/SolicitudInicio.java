@@ -13,7 +13,8 @@ public class SolicitudInicio {
     @Column(name = "solicitud_id", nullable = false) private String solicitudId;
     @Enumerated(EnumType.STRING) @Column(nullable = false, length = 20) private Recorrido.Tipo tipo;
     @Column(name = "version_catalogo", nullable = false, length = 40) private String versionCatalogo;
-    @Column(name = "recorrido_id", nullable = false) private String recorridoId;
+    // Nulo sólo tras borrar el recorrido: la clave de la solicitud sigue consumida.
+    @Column(name = "recorrido_id") private String recorridoId;
 
     // Registro: se inserta en la misma transacción que crea o recupera el recorrido.
     protected SolicitudInicio() { }

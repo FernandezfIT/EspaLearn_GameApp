@@ -17,6 +17,11 @@ interface RecorridosApi {
     suspend fun activo(@Path("aprendiz") aprendiz: String): Response<RecorridoDto>
     @GET("api/v1/aprendices/{aprendiz}/recorridos/{id}")
     suspend fun obtener(@Path("aprendiz") aprendiz: String, @Path("id") id: String): RecorridoDto
+    @GET("api/v1/aprendices/{aprendiz}/recorridos/solicitudes-inicio/{solicitud}")
+    suspend fun consultarInicio(@Path("aprendiz") aprendiz: String, @Path("solicitud") solicitud: String): RecorridoDto
+    @GET("api/v1/aprendices/{aprendiz}/recorridos/{id}/etapas/{etapa}")
+    suspend fun consultarCierre(@Path("aprendiz") aprendiz: String, @Path("id") id: String,
+                               @Path("etapa") etapa: String): ConfirmacionDto
     @GET("api/v1/aprendices/{aprendiz}/progreso")
     suspend fun progreso(@Path("aprendiz") aprendiz: String, @Query("version") version: String): ProgresoDto
     @GET("api/v1/catalogo")
@@ -28,6 +33,16 @@ interface RecorridosApi {
     @PUT("api/v1/aprendices/{aprendiz}/recorridos/{id}/etapas/{etapa}")
     suspend fun cerrar(@Path("aprendiz") aprendiz: String, @Path("id") id: String,
                       @Path("etapa") etapa: String, @Body entrada: CierreDto): RecorridoDto
+
+    @DELETE("api/v1/aprendices/{aprendiz}/recorridos/{id}")
+    suspend fun descartar(@Path("aprendiz") aprendiz: String, @Path("id") id: String): Response<Unit>
+
+    @POST("api/v1/aprendices/{aprendiz}/recorridos/{id}/etapas/{etapa}/feedback")
+    suspend fun solicitarFeedback(@Path("aprendiz") aprendiz: String, @Path("id") id: String,
+                                  @Path("etapa") etapa: String): FeedbackDto
+    @GET("api/v1/aprendices/{aprendiz}/recorridos/{id}/etapas/{etapa}/feedback")
+    suspend fun consultarFeedback(@Path("aprendiz") aprendiz: String, @Path("id") id: String,
+                                 @Path("etapa") etapa: String): FeedbackDto
 
     companion object {
         // Construcción única: tiempos acotados y reintento sólo por acción explícita del usuario.
@@ -67,6 +82,27 @@ data class CartaDto(val palabraId: String?, val versionCatalogo: String?, val te
 }
 data class OpcionUnidadDto(val id: String?, val textoEspanol: String?)
 data class CatalogoDto(val versionCatalogo: String?, val palabras: List<CartaDto>?)
+
+/** Sólo un mensaje remoto disponible puede etiquetarse como IA. Los estados intermedios traen texto local. */
+data class FeedbackDto(val estado: String?, val origen: OrigenFeedback?, val texto: String?, val versionPrompt: String?) {
+    fun validar(): FraseFeedbackEv3 {
+        val fuente = requireNotNull(origen)
+        require(!versionPrompt.isNullOrBlank())
+        require(estado == "DISPONIBLE" ||
+            (fuente == OrigenFeedback.LOCAL && (estado == "SIN_GENERAR" || estado == "GENERANDO")))
+        return FraseFeedbackEv3(fuente, requireNotNull(texto))
+    }
+}
+
 // Entrada: no se envían notas, nombres, edades, imágenes ni un lote elegido por el cliente.
 data class InicioDto(val solicitudId: String, val tipo: String = "NORMAL", val versionCatalogo: String)
 data class CierreDto(val solicitudId: String, val versionCatalogo: String, val etapa: String, val resultados: List<ResultadoPalabra>)
+
+data class ConfirmacionDto(val cierre: CierreRegistradoDto?, val recorrido: RecorridoDto?)
+data class CierreRegistradoDto(val solicitudId: String?, val versionCatalogo: String?, val etapa: String?,
+                               val resultados: List<ResultadoRegistradoDto?>?) {
+    fun coincide(enviado: CierreDto): Boolean = solicitudId == enviado.solicitudId &&
+        versionCatalogo == enviado.versionCatalogo && etapa == enviado.etapa &&
+        resultados == enviado.resultados.map { ResultadoRegistradoDto(it.palabraId, it.opcionElegidaId, it.ayudaUsada) }
+}
+data class ResultadoRegistradoDto(val palabraId: String?, val opcionElegidaId: String?, val ayudaUsada: Boolean?)

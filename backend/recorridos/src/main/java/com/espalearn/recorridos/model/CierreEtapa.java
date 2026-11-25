@@ -25,6 +25,8 @@ public class CierreEtapa {
         this.huella = huella;
         this.resultadosJson = resultadosJson;
     }
+    public String getId() { return id; }
+    public String getResultadosJson() { return resultadosJson; }
     public String getSolicitudId() { return solicitudId; }
     public String getHuella() { return huella; }
     public String getEtapa() { return etapa; }

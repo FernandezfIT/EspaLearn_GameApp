@@ -26,6 +26,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.espalearn.app.AppContainer
+import com.example.espalearn.domain.ev3.FraseFeedbackEv3
 import com.example.espalearn.model.AvatarRef
 import com.example.espalearn.model.state.AppUiState
 import com.example.espalearn.model.state.AvatarDraft
@@ -106,7 +107,7 @@ fun AppNavHost(
                         onActualizar = recorrido::recargar,
                         onPerfil = { navController.navigate(AppDestination.PERFIL.route) { launchSingleTop = true } },
                         onResumen = { navController.navigate(AppDestination.RESUMEN.route) { launchSingleTop = true } },
-                        onVolver = {}, onMarco = recorrido::cambiarMarco)
+                        onVolver = {}, onMarco = recorrido::cambiarMarco, onDescartar = recorrido::descartar)
                 }
             }
         }
@@ -276,6 +277,15 @@ fun AppNavHost(
         composable(AppDestination.RESUMEN.route) {
             val estadoApp = appState as? AppUiState.ListoConPerfil
             LaunchedEffect(Unit) { if (redLocal) recorrido.recargar() }
+            val recorridoRemoto = estadoRecorrido.remoto?.recorrido
+            val ultimaEtapa = recorridoRemoto?.etapasConfirmadas?.lastOrNull()
+            var frase by remember(recorridoRemoto?.recorridoId, ultimaEtapa) { mutableStateOf<FraseFeedbackEv3?>(null) }
+            LaunchedEffect(recorridoRemoto?.recorridoId, ultimaEtapa, redLocal, estadoRecorrido.cargando, estadoRecorrido.error) {
+                if (redLocal && !estadoRecorrido.cargando && estadoRecorrido.error == null &&
+                    recorridoRemoto != null && ultimaEtapa != null) {
+                    frase = recorrido.consultarFeedback(recorridoRemoto, ultimaEtapa)
+                }
+            }
             if (estadoApp == null) CargandoScreen() else {
                 RecorridoScreen(estadoApp.perfil, estadoRecorrido, resumen = true,
                     puedeConectar = redLocal, marcoLegadoAplicado = estadoApp.progreso.marcoAplicado,
@@ -287,7 +297,7 @@ fun AppNavHost(
                     onPerfil = { navController.navigate(AppDestination.PERFIL.route) { launchSingleTop = true } },
                     onResumen = {},
                     onVolver = { navController.popBackStack(AppDestination.INICIO.route, false) },
-                    onMarco = recorrido::cambiarMarco)
+                    onMarco = recorrido::cambiarMarco, feedbackResumen = frase)
             }
         }
     }

@@ -2,6 +2,8 @@ package com.example.espalearn.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.espalearn.domain.ev3.FraseFeedbackEv3
+import com.example.espalearn.domain.ev3.OrigenFeedback
 import com.example.espalearn.domain.ev3.ResultadoPalabra
 import com.example.espalearn.model.Progreso
 import com.example.espalearn.model.Etapa
@@ -12,6 +14,7 @@ import com.example.espalearn.model.state.FaseSesion
 import com.example.espalearn.model.state.SesionUiState
 import com.example.espalearn.repository.AppRepository
 import com.example.espalearn.repository.Resultado
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -38,7 +41,8 @@ class SesionViewModel(
     private val unidades: List<Unidad>,
     idSesion: String = UUID.randomUUID().toString(),
     // F2 inyecta cierre remoto; las pruebas/previews EV2 conservan el contrato local por defecto.
-    private val confirmarCierre: (suspend (List<ResultadoPalabra>) -> Resultado<Progreso>)? = null
+    private val confirmarCierre: (suspend (List<ResultadoPalabra>) -> Resultado<Progreso>)? = null,
+    private val solicitarFeedbackCierre: (suspend () -> FraseFeedbackEv3?)? = null
 ) : ViewModel() {
 
     // Instantánea previa al guardado: el estado global ya estará completado al finalizar.
@@ -63,6 +67,7 @@ class SesionViewModel(
     private val _eleccionesAdmitidas = MutableStateFlow(0)
     val eleccionesAdmitidas: StateFlow<Int> = _eleccionesAdmitidas.asStateFlow()
 
+    private var salidaEmitida = false
     private val _etapaFinalizada = MutableStateFlow(false)
     val etapaFinalizada: StateFlow<Boolean> = _etapaFinalizada.asStateFlow()
 
@@ -108,7 +113,11 @@ class SesionViewModel(
      */
     fun continuar() {
         val actual = _estado.value
-        if (actual.guardandoFinalizacion || actual.etapaCompletada || _etapaFinalizada.value) return
+        if (actual.guardandoFinalizacion || salidaEmitida) return
+        if (actual.etapaCompletada) {
+            emitirSalida()
+            return
+        }
 
         if (actual.fase == FaseSesion.PRACTICA && !actual.feedbackVisible) return
 
@@ -143,10 +152,14 @@ class SesionViewModel(
                             guardandoFinalizacion = false,
                             etapaCompletada = true,
                             moduloCompletadoPorPrimeraVez = etapa == Etapa.MENOS_APOYO &&
-                                !moduloCompletadoAlIniciar && resultado.valor.moduloCompletado
+                                !moduloCompletadoAlIniciar && resultado.valor.moduloCompletado,
+                            feedbackCierre = solicitarFeedbackCierre?.let {
+                                FraseFeedbackEv3(OrigenFeedback.LOCAL, "¡Etapa completada! Puedes seguir practicando.")
+                            }
                         )
                     }
-                    _etapaFinalizada.value = true
+                    val solicitar = solicitarFeedbackCierre
+                    if (solicitar == null) emitirSalida() else cargarFeedback(solicitar)
                 }
                 is Resultado.Fallo -> {
                     _estado.update {
@@ -158,6 +171,18 @@ class SesionViewModel(
                 }
             }
         }
+    }
+
+    private suspend fun cargarFeedback(solicitar: suspend () -> FraseFeedbackEv3?) {
+        try {
+            solicitar()?.let { frase -> _estado.update { it.copy(feedbackCierre = frase) } }
+        } catch (error: CancellationException) { throw error }
+        catch (_: Exception) { /* El cierre ya está confirmado; conservar la frase local. */ }
+    }
+
+    private fun emitirSalida() {
+        salidaEmitida = true
+        _etapaFinalizada.value = true
     }
 
     /** Consumido por la interfaz tras navegar por la etapa completada. */

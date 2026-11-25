@@ -30,6 +30,13 @@ public class VerticalController {
         return ResponseEntity.ok().header("Cache-Control", "no-store").body(contenido.progreso(aprendizId, version));
     }
 
+    @GetMapping("/aprendices/{aprendizId}/recorridos/{recorridoId}/etapas/{etapaId}")
+    public ResponseEntity<EtapaService.Confirmacion> consultarCierre(@PathVariable UUID aprendizId,
+            @PathVariable UUID recorridoId, @PathVariable String etapaId) {
+        return ResponseEntity.ok().header("Cache-Control", "no-store")
+                .body(etapas.consultar(aprendizId, recorridoId, etapaId));
+    }
+
     // Escritura: el DTO conserva resultados e identidad del cierre para reintentos seguros.
     @PutMapping("/aprendices/{aprendizId}/recorridos/{recorridoId}/etapas/{etapaId}")
     public ResponseEntity<RecorridoResponse> cerrar(@PathVariable UUID aprendizId, @PathVariable UUID recorridoId,

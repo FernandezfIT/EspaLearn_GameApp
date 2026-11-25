@@ -4,16 +4,18 @@ Aplicación Android educativa de demostración para el acercamiento inicial al e
 
 > El recorrido técnico está implementado y probado en el entorno indicado abajo. No se afirma validación lingüística/pedagógica, revisión del docente ni entrega académica completada. La consulta educativa del caso no se realizó; la propuesta de edad simulada 7–10 difiere del público escrito «menor de 10». Ver [alcance](docs/alcance-y-decisiones.md) y [matriz EV2](docs/matriz-ev2.md).
 
-## Desarrollo EV3 — corte 18/11/2026
+## Desarrollo EV3 — corte 25/11/2026
 
-Felipe completa la funcionalidad; Claudio realiza mejora estética posterior sobre versión estable. Groq vía Spring sustituye Wikipedia; su aceptación como criterio de API externa fue confirmada por Felipe. No implica funcionalidad ya implementada ni colaboración EV3 acreditada.
+La vertical de **tres palabras** conecta Android con Spring Boot y MySQL. F3 añade feedback opcional de Groq, apagado por defecto; F4 permite descartar un recorrido activo y recuperar el estado de un inicio o cierre de resultado incierto. La demo verificó una frase real de Groq en Resumen; falta verificar en vivo su llegada al panel justo después de un cierre nuevo.
 
-- [Plan operativo EV3 v2](docs/plan-ev3-v2-funcional-groq.md)
-- [Contratos F0 v2.1](docs/contratos-ev3-f0.md)
-- [Verificación F0 y pendientes](docs/f0-verificacion.md):114 unitarias y6instrumentadas aprobadas; lint0errores/18advertencias. Modelos EV3 aislados, sin backend/Room/Groq conectados todavía.
-- [Fixtures JSON sintéticos](docs/fixtures/ev3-f0.json)
+- [Plan operativo EV3 v2](docs/plan-ev3-v2-funcional-groq.md) y [contratos F0](docs/contratos-ev3-f0.md).
+- [F1: arranque de Spring/MySQL](docs/f1-backend.md) y [F2: ejecución Android y configuración de red](docs/f2-vertical-android.md).
+- [F3: feedback y presupuesto](docs/f3-feedback-groq.md) y [F4: descarte y reconciliación](docs/f4-descarte.md).
+- Última verificación de este corte: 151 unitarias y 11 instrumentadas de Android, 44 pruebas locales y 35 integraciones del backend con MySQL aislado. No equivale a cobertura medida ni a entrega.
 
-Los apartados siguientes describen el cierre histórico EV2; las referencias a publicación pendiente y conteos de advertencias de ese corte no son el estado Git ni el resultado de F0.
+**Para retomar en Linux Mint:** trabajar desde `feature/f3-groq-feedback`, preparar el `.env` local según F1 y arrancar Spring con perfil `demo` y Groq apagado. La app debug probada apunta a `10.0.2.2:8080` en el emulador. Git no transporta las credenciales, la base de Windows ni el perfil del emulador. El avance siguiente es **F5: repaso explícito con las tres palabras de la demo, sin volver a sumar cobertura ni repetir el logro**, antes de ampliar el catálogo. La APK final y el despliegue siguen pendientes.
+
+Los apartados siguientes describen el cierre histórico EV2; no representan el estado de esta rama.
 
 ## Integrantes y aportes
 

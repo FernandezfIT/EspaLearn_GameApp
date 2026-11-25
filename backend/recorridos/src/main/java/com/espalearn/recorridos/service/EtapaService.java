@@ -5,6 +5,7 @@ import com.espalearn.recorridos.model.*;
 import com.espalearn.recorridos.repository.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 import java.nio.charset.StandardCharsets;
 import java.security.*;
@@ -85,6 +86,20 @@ public class EtapaService {
         cierres.save(new CierreEtapa(recorridoId.toString(), etapa, entrada.solicitudId().toString(), huella, payload));
         recorrido.confirmar(etapa);
         return RecorridoResponse.desde(recorrido);
+    }
+
+    public record Confirmacion(CierreEtapaRequest cierre, RecorridoResponse recorrido) { }
+
+    @Transactional(readOnly = true)
+    public Confirmacion consultar(UUID aprendiz, UUID recorridoId, String etapa) {
+        Recorrido recorrido = recorridos.findByIdAndAprendizId(recorridoId.toString(), aprendiz.toString())
+                .orElseThrow(this::ausencia);
+        var registro = cierres.findByRecorridoIdAndEtapa(recorrido.getId(), etapa).orElseThrow(() ->
+                new ReglaNegocioException("CIERRE_NO_REGISTRADO", "La etapa aún no tiene un cierre confirmado.", true));
+        var contenido = json.readTree(registro.getResultadosJson());
+        List<CierreEtapaRequest.Resultado> resultados = json.readValue(contenido.path(2).toString(), new TypeReference<>() { });
+        return new Confirmacion(new CierreEtapaRequest(UUID.fromString(registro.getSolicitudId()),
+                recorrido.getVersionCatalogo(), registro.getEtapa(), resultados), RecorridoResponse.desde(recorrido));
     }
 
     // Auxiliares: huella de contenido independiente del UUID de petición; mensajes públicos estables.

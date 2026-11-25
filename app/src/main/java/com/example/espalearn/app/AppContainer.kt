@@ -26,9 +26,10 @@ import com.example.espalearn.repository.dataStorePreferencias
  */
 class AppContainer(
     context: Context,
-    // Inyección de almacenes aislados para probar el flujo real sin tocar el perfil del dispositivo.
+    // Inyección para verificar la vertical con almacenes y servidor de prueba aislados.
     private val storeOverride: DataStore<Preferences>? = null,
-    private val databaseOverride: ContenidoDatabase? = null
+    private val databaseOverride: ContenidoDatabase? = null,
+    private val apiOverride: RecorridosApi? = null
 ) {
 
     private val applicationContext = context.applicationContext
@@ -41,7 +42,7 @@ class AppContainer(
         databaseOverride ?: Room.databaseBuilder(applicationContext, ContenidoDatabase::class.java, "espalearn_contenido.db").build()
     }
     val vertical: VerticalRepository by lazy {
-        VerticalRepositoryReal(RecorridosApi.crear(BuildConfig.API_BASE_URL),
+        VerticalRepositoryReal(apiOverride ?: RecorridosApi.crear(BuildConfig.API_BASE_URL),
             ContenidoRoom(contenidoDatabase.contenidoDao()), PreferenciasEv3(dataStore),
             IlustracionUnidadUi.entries.map { it.recurso }.toSet())
     }

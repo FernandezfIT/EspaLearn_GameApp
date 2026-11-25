@@ -26,9 +26,8 @@ class SesionRemotaTest {
         val local = perfil()
         val pendiente = CompletableDeferred<Resultado<Progreso>>()
         var llamadas = 0
-        val vm = SesionViewModel(local, Etapa.DESCUBRIR, unidades, "recorrido/descubrir") {
-            llamadas++; pendiente.await()
-        }
+        val vm = SesionViewModel(local, Etapa.DESCUBRIR, unidades, "recorrido/descubrir",
+            confirmarCierre = { llamadas++; pendiente.await() })
         repeat(3) { vm.continuar() }
         runCurrent()
         assertTrue(vm.estado.value.guardandoFinalizacion)
@@ -45,10 +44,10 @@ class SesionRemotaTest {
     // Reintento: conservar resultados/ayuda y no anunciar éxito ante fallo del servidor.
     @Test fun `reintento envia los mismos resultados tras un fallo`() = runTest(dispatcher) {
         val cuerpos = mutableListOf<List<ResultadoPalabra>>()
-        val vm = SesionViewModel(perfil(), Etapa.MENOS_APOYO, unidades) { resultados ->
+        val vm = SesionViewModel(perfil(), Etapa.MENOS_APOYO, unidades, confirmarCierre = { resultados ->
             cuerpos.add(resultados)
             if (cuerpos.size == 1) Resultado.Fallo("Fallo de prueba") else Resultado.Exito(Progreso(Etapa.entries.toSet()))
-        }
+        })
         unidades.forEach { vm.verAyuda(); vm.elegir(it.respuestaEsperadaId); vm.continuar() }
         advanceUntilIdle()
         assertFalse(vm.etapaFinalizada.value)

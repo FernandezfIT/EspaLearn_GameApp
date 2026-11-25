@@ -23,4 +23,15 @@ spring:
   jackson:
     deserialization:
       fail-on-unknown-properties: true
-# Sin Groq, Room ni dependencia del build Android: pertenecen a fases posteriores.
+
+# F3: Groq optativo, sólo en el backend y apagado si no se habilita explícitamente.
+espalearn:
+  groq:
+    enabled: ${GROQ_ENABLED:false}
+    api-key: ${GROQ_API_KEY:}
+    model: ${GROQ_MODEL:openai/gpt-oss-20b}
+    max-completion-tokens: ${GROQ_MAX_COMPLETION_TOKENS:256}
+    timeout-ms: ${GROQ_TIMEOUT_MS:4000}
+    daily-requests: ${GROQ_DAILY_REQUESTS:12}
+    daily-tokens: ${GROQ_DAILY_TOKENS:4096}
+    reserve-tokens: ${GROQ_RESERVE_TOKENS:512}

@@ -11,6 +11,7 @@ import com.example.espalearn.repository.AppRepository
 import com.example.espalearn.repository.VerticalRepository
 import com.example.espalearn.repository.SesionPreparada
 import com.example.espalearn.repository.Resultado
+import com.example.espalearn.domain.ev3.FraseFeedbackEv3
 import com.example.espalearn.domain.ev3.ResultadoPalabra
 import com.example.espalearn.model.Progreso
 
@@ -41,9 +42,10 @@ object ViewModelFactories {
     fun recorrido(repositorio: VerticalRepository): ViewModelProvider.Factory = factory { RecorridoViewModel(repositorio) }
 
     fun sesionEv3(repositorio: AppRepository, preparada: SesionPreparada,
-                  confirmar: suspend (List<ResultadoPalabra>) -> Resultado<Progreso>): ViewModelProvider.Factory =
+                  confirmar: suspend (List<ResultadoPalabra>) -> Resultado<Progreso>,
+                  solicitarFeedback: suspend () -> FraseFeedbackEv3?): ViewModelProvider.Factory =
         factory { SesionViewModel(repositorio, preparada.etapa, preparada.unidades,
-            "${preparada.recorrido.recorridoId}/${preparada.etapa.id}", confirmar) }
+            "${preparada.recorrido.recorridoId}/${preparada.etapa.id}", confirmar, solicitarFeedback) }
 
     private fun <T : ViewModel> factory(crear: () -> T): ViewModelProvider.Factory =
         object : ViewModelProvider.Factory {

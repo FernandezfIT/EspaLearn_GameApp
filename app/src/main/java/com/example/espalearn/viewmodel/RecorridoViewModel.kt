@@ -7,6 +7,7 @@ import com.example.espalearn.model.Etapa
 import com.example.espalearn.model.Progreso
 import com.example.espalearn.repository.*
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
@@ -17,7 +18,8 @@ data class RecorridoUiState(
     val error: String? = null,
     val info: PreferenciasUsuarioEv3? = null,
     val remoto: EstadoVertical? = null,
-    val preparada: SesionPreparada? = null
+    val preparada: SesionPreparada? = null,
+    val aviso: String? = null
 ) {
     // Proyección: marco legado y preferencia son locales; el logro nuevo requiere respuesta remota.
     val marcoDisponible: Boolean get() = info?.marcoLegado == true || remoto?.progreso?.primerRecorridoCompletado == true
@@ -32,7 +34,7 @@ class RecorridoViewModel(private val repositorio: VerticalRepository) : ViewMode
     // Arranque/reintento: leer preferencia antes de red para conservar el marco incluso sin conexión.
     fun recargar() {
         if (_estado.value.operando) return
-        _estado.update { it.copy(cargando = true, operando = true, error = null) }
+        _estado.update { it.copy(cargando = true, operando = true, error = null, aviso = null) }
         viewModelScope.launch {
             try {
                 val info = repositorio.preferencias()
@@ -48,12 +50,46 @@ class RecorridoViewModel(private val repositorio: VerticalRepository) : ViewMode
     // Inicio: sin lista de tres cartas válidas no se abre la pantalla de sesión.
     fun abrir(onLista: () -> Unit) {
         if (_estado.value.operando || _estado.value.cargando || _estado.value.error != null) return
-        _estado.update { it.copy(operando = true, error = null) }
+        _estado.update { it.copy(operando = true, error = null, aviso = null) }
         viewModelScope.launch {
             try {
                 val preparada = repositorio.preparar()
                 _estado.update { it.copy(preparada = preparada, operando = false) }
                 onLista()
+            } catch (error: CancellationException) { throw error }
+            catch (error: Exception) { _estado.update { it.copy(error = mensaje(error)) } }
+            finally { _estado.update { it.copy(operando = false) } }
+        }
+    }
+
+    fun descartar(recorridoId: String) {
+        val actual = _estado.value
+        val activo = actual.remoto?.recorrido
+        if (actual.operando || actual.cargando || actual.error != null ||
+            activo?.recorridoId != recorridoId || activo.estado != EstadoRecorrido.ACTIVO) return
+        _estado.update { it.copy(operando = true, aviso = null) }
+        viewModelScope.launch {
+            try {
+                val verificado = repositorio.descartar(recorridoId)
+                val ausente = verificado is DescarteRecorrido.AusenciaConfirmada
+                val conservado = (verificado as? DescarteRecorrido.SigueDisponible)?.recorrido
+                _estado.update { estado ->
+                    estado.copy(remoto = estado.remoto?.copy(recorrido = conservado),
+                        preparada = estado.preparada?.takeUnless { it.recorrido.recorridoId == recorridoId },
+                        info = estado.info?.let { if (ausente && it.ultimoRecorridoId == recorridoId) it.copy(ultimoRecorridoId = null) else it },
+                        aviso = when {
+                            ausente -> "El recorrido ya no está activo. Puedes comenzar otro."
+                            conservado?.estado == EstadoRecorrido.COMPLETADO -> "El recorrido ya está completado y se conservó."
+                            else -> "El servidor aún muestra el recorrido activo. No se quitó de Inicio."
+                        })
+                }
+                try {
+                    val remoto = repositorio.cargar()
+                    _estado.update { it.copy(remoto = remoto) }
+                } catch (error: CancellationException) { throw error }
+                catch (_: Exception) {
+                    _estado.update { it.copy(error = "No se pudo actualizar la lista. Reintenta desde Inicio.") }
+                }
             } catch (error: CancellationException) { throw error }
             catch (error: Exception) { _estado.update { it.copy(error = mensaje(error)) } }
             finally { _estado.update { it.copy(operando = false) } }
@@ -70,6 +106,18 @@ class RecorridoViewModel(private val repositorio: VerticalRepository) : ViewMode
         } catch (error: CancellationException) { throw error }
         catch (error: Exception) { Resultado.Fallo(mensaje(error)) }
     }
+
+    // Vive en el ViewModel del recorrido: salir del panel no cancela la petición ya iniciada.
+    suspend fun solicitarFeedback(preparada: SesionPreparada): FraseFeedbackEv3? = viewModelScope.async {
+        feedbackOpcional { repositorio.solicitarFeedback(preparada.recorrido.recorridoId, preparada.etapa) }
+    }.await()
+
+    suspend fun consultarFeedback(recorrido: RecorridoEv3, etapa: Etapa): FraseFeedbackEv3? =
+        feedbackOpcional { repositorio.consultarFeedback(recorrido.recorridoId, etapa) }
+
+    private suspend fun feedbackOpcional(pedir: suspend () -> FraseFeedbackEv3): FraseFeedbackEv3? = try { pedir() }
+    catch (error: CancellationException) { throw error }
+    catch (_: Exception) { null }
 
     // Preferencia: no se concede un logro al pulsar; sólo se aplica/quita uno ya habilitado.
     fun cambiarMarco() {

@@ -17,10 +17,18 @@ interface VerticalRepository {
     suspend fun cargar(): EstadoVertical
     suspend fun preparar(): SesionPreparada
     suspend fun confirmar(preparada: SesionPreparada, resultados: List<ResultadoPalabra>): RecorridoEv3
+    suspend fun descartar(recorridoId: String): DescarteRecorrido
+    suspend fun solicitarFeedback(recorridoId: String, etapa: Etapa): FraseFeedbackEv3
+    suspend fun consultarFeedback(recorridoId: String, etapa: Etapa): FraseFeedbackEv3
     suspend fun aplicarMarco(aplicado: Boolean)
 }
 data class EstadoVertical(val recorrido: RecorridoEv3?, val progreso: ProgresoEv3)
 data class SesionPreparada(val recorrido: RecorridoEv3, val etapa: Etapa, val unidades: List<Unidad>)
+
+sealed interface DescarteRecorrido {
+    data object AusenciaConfirmada : DescarteRecorrido
+    data class SigueDisponible(val recorrido: RecorridoEv3) : DescarteRecorrido
+}
 
 /** Función: coordinar avance remoto y contenido local sin crear una segunda autoridad de progreso. */
 class VerticalRepositoryReal(
@@ -39,7 +47,10 @@ class VerticalRepositoryReal(
         val info = preferencias()
         val progreso = api.progreso(info.aprendizId, version).validar()
         val activo = leerActivo(info.aprendizId)
-        val recorrido = activo ?: info.ultimoRecorridoId?.let { api.obtener(info.aprendizId, it).validar() }
+        val recuperado = prefs.inicioPendiente()?.let { consultarInicio(info.aprendizId, it) }
+        val recorrido = activo ?: recuperado ?: info.ultimoRecorridoId?.let { id ->
+            obtenerSiDisponible(info.aprendizId, id).also { if (it == null) prefs.olvidarSiCoincide(id) }
+        }
         recorrido?.let { require(it.versionCatalogo == version) }
         return@operacion EstadoVertical(recorrido, progreso)
     }
@@ -47,10 +58,25 @@ class VerticalRepositoryReal(
     // Preparación: recuperar antes de crear; la caché sólo es válida por ID y versión completos.
     override suspend fun preparar(): SesionPreparada = operacion {
         val info = preferencias()
-        val recorrido = leerActivo(info.aprendizId) ?: api.crear(info.aprendizId,
-            InicioDto(prefs.solicitudInicio(), versionCatalogo = version)).validar()
-        require(recorrido.versionCatalogo == version && recorrido.estado == EstadoRecorrido.ACTIVO)
-        prefs.recordarRecorrido(recorrido.recorridoId)
+        val pendiente = prefs.inicioPendiente()
+        val recorrido = if (pendiente != null) {
+            consultarInicio(info.aprendizId, pendiente) ?: run {
+                if (prefs.inicioPendiente() != pendiente) {
+                    throw FalloOperacionEv3("La solicitud anterior ya no está pendiente. Actualiza desde Inicio.")
+                }
+                iniciar(info.aprendizId, pendiente)
+            }
+        } else {
+            leerActivo(info.aprendizId)?.also {
+                require(it.versionCatalogo == version)
+                prefs.recordarRecorrido(it.recorridoId)
+            }
+                ?: iniciar(info.aprendizId, prefs.solicitudInicio())
+        }
+        if (recorrido.estado != EstadoRecorrido.ACTIVO) {
+            throw FalloOperacionEv3("El recorrido de la solicitud ya se completó. Actualiza desde Inicio.")
+        }
+        require(recorrido.versionCatalogo == version)
         val etapa = requireNotNull(recorrido.etapaPendiente)
         val guardadas = cache.leer(version, recorrido.palabraIds).mapNotNull { entidad ->
             // Corrupción de contenido: reconstruible desde servidor; un fallo SQL no se oculta aquí.
@@ -85,6 +111,50 @@ class VerticalRepositoryReal(
         })
     }
 
+    private suspend fun iniciar(aprendiz: String, solicitud: String): RecorridoEv3 {
+        val recorrido = try { api.crear(aprendiz, InicioDto(solicitud, versionCatalogo = version)).validar() }
+        catch (error: Exception) {
+            if (error is HttpException && error.code() == 409 && codigoRemoto(error) == "SOLICITUD_DESCARTADA") {
+                prefs.resolverInicio(solicitud, null)
+                throw FalloOperacionEv3("Ese inicio fue descartado. Actualiza desde Inicio antes de comenzar otro.")
+            }
+            if (!resultadoIncierto(error)) throw error
+            return verificarResultado("inicio") { consultarInicio(aprendiz, solicitud) }
+        }
+        require(recorrido.versionCatalogo == version && recorrido.tipo == TipoRecorrido.NORMAL)
+        prefs.resolverInicio(solicitud, recorrido.recorridoId)
+        return recorrido
+    }
+
+    private suspend fun consultarInicio(aprendiz: String, solicitud: String): RecorridoEv3? {
+        val registro = try { api.consultarInicio(aprendiz, solicitud).validar() }
+        catch (error: HttpException) {
+            val codigo = codigoRemoto(error)
+            if (error.code() == 404 && codigo == "INICIO_NO_REGISTRADO") return null
+            if (error.code() == 409 && codigo == "SOLICITUD_DESCARTADA") {
+                prefs.resolverInicio(solicitud, null)
+                return null
+            }
+            throw error
+        }
+        require(registro.versionCatalogo == version && registro.tipo == TipoRecorrido.NORMAL)
+        prefs.resolverInicio(solicitud, registro.recorridoId)
+        return registro
+    }
+
+    private suspend fun <T : Any> verificarResultado(operacion: String, consultar: suspend () -> T?): T {
+        val verificado = try { consultar() }
+        catch (error: CancellationException) { throw error }
+        catch (error: FalloOperacionEv3) { throw error }
+        catch (error: Exception) {
+            throw FalloOperacionEv3("No se pudo verificar el $operacion. Puedes reintentar la misma solicitud.", error)
+        }
+        return verificado ?: throw FalloOperacionEv3("El $operacion aún no está confirmado. Puedes reintentar la misma solicitud.")
+    }
+
+    private fun resultadoIncierto(error: Exception): Boolean = error is IOException || error is JsonParseException ||
+        (error is HttpException && (error.code() == 408 || error.code() >= 500))
+
     // Confirmación: identidad fija por recorrido/etapa; sólo devolver éxito tras respuesta validada.
     override suspend fun confirmar(preparada: SesionPreparada, resultados: List<ResultadoPalabra>): RecorridoEv3 = operacion {
         val info = preferencias()
@@ -92,11 +162,76 @@ class VerticalRepositoryReal(
         val solicitud = UUID.nameUUIDFromBytes("${info.aprendizId}/${recorrido.recorridoId}/${preparada.etapa.id}".toByteArray(Charsets.UTF_8)).toString()
         val cierre = CierreEtapaEv3(solicitud, version, preparada.etapa, resultados)
         require(resultados.map { it.palabraId } == recorrido.palabraIds)
-        val confirmado = api.cerrar(info.aprendizId, recorrido.recorridoId, preparada.etapa.id,
-            CierreDto(cierre.solicitudId, cierre.versionCatalogo, cierre.etapa.id, cierre.resultados)).validar()
+        val cuerpo = CierreDto(cierre.solicitudId, cierre.versionCatalogo, cierre.etapa.id, cierre.resultados)
+        val confirmado = try { api.cerrar(info.aprendizId, recorrido.recorridoId, preparada.etapa.id, cuerpo).validar() }
+        catch (error: Exception) {
+            if (!resultadoIncierto(error)) throw error
+            verificarResultado("cierre") { consultarCierre(info.aprendizId, recorrido.recorridoId, cuerpo) }
+        }
         require(confirmado.recorridoId == recorrido.recorridoId && confirmado.versionCatalogo == version)
         require(confirmado.palabraIds == recorrido.palabraIds && preparada.etapa in confirmado.etapasConfirmadas)
         return@operacion confirmado
+    }
+
+    private suspend fun consultarCierre(aprendiz: String, recorridoId: String, enviado: CierreDto): RecorridoEv3? {
+        val confirmado = try { api.consultarCierre(aprendiz, recorridoId, enviado.etapa) }
+        catch (error: HttpException) {
+            if (error.code() == 404 && codigoRemoto(error) == "CIERRE_NO_REGISTRADO") return null
+            throw error
+        }
+        if (confirmado.cierre?.coincide(enviado) != true) {
+            throw FalloOperacionEv3("La etapa tiene otro cierre guardado. Vuelve a Inicio para actualizar el avance.")
+        }
+        return requireNotNull(confirmado.recorrido).validar()
+    }
+
+    override suspend fun descartar(recorridoId: String): DescarteRecorrido = operacion {
+        val aprendiz = preferencias().aprendizId
+        val codigo = try { api.descartar(aprendiz, recorridoId).let { respuesta ->
+            respuesta.errorBody()?.close()
+            respuesta.code()
+        } } catch (_: IOException) { null } // La mutación pudo llegar; no reiterar el DELETE.
+        if (codigo == 204) {
+            prefs.olvidarSiCoincide(recorridoId)
+            return@operacion DescarteRecorrido.AusenciaConfirmada
+        }
+        if (codigo != null && codigo != 404 && codigo != 409 && codigo < 500) {
+            throw FalloOperacionEv3("El servidor no confirmó el descarte. El recorrido sigue sin cambios en la app.")
+        }
+
+        val actual = try { obtenerSiDisponible(aprendiz, recorridoId) }
+        catch (error: CancellationException) { throw error }
+        catch (error: Exception) {
+            throw FalloOperacionEv3("No se pudo verificar el descarte. Actualiza desde el servidor antes de volver a intentarlo.", error)
+        }
+        if (actual != null) return@operacion DescarteRecorrido.SigueDisponible(actual)
+        prefs.olvidarSiCoincide(recorridoId)
+        DescarteRecorrido.AusenciaConfirmada
+    }
+
+    private data class ErrorRemoto(val codigo: String?)
+
+    private suspend fun obtenerSiDisponible(aprendiz: String, id: String): RecorridoEv3? = try {
+        api.obtener(aprendiz, id).validar().also {
+            require(it.recorridoId == id && it.versionCatalogo == version)
+        }
+    } catch (error: HttpException) {
+        // Sólo el 404 de negocio del GET prueba que este recorrido no está disponible.
+        if (error.code() != 404 || codigoRemoto(error) != "RECORRIDO_NO_ENCONTRADO") throw error
+        null
+    }
+
+    private fun codigoRemoto(error: HttpException): String? = try {
+        error.response()?.errorBody()?.use { gson.fromJson(it.charStream(), ErrorRemoto::class.java)?.codigo }
+    } catch (_: JsonParseException) { null }
+    catch (_: IOException) { null }
+
+    override suspend fun solicitarFeedback(recorridoId: String, etapa: Etapa) = operacion {
+        api.solicitarFeedback(preferencias().aprendizId, recorridoId, etapa.id).validar()
+    }
+
+    override suspend fun consultarFeedback(recorridoId: String, etapa: Etapa) = operacion {
+        api.consultarFeedback(preferencias().aprendizId, recorridoId, etapa.id).validar()
     }
 
     // Frontera MVVM: traducir tecnología a fallo de dominio; no capturar cancelación como negocio.

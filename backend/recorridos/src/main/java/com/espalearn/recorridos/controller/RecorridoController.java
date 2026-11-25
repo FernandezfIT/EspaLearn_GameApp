@@ -35,6 +35,19 @@ public class RecorridoController {
                 .orElseGet(() -> ResponseEntity.noContent().header("Cache-Control", "no-store").build());
     }
 
+    // Consulta exacta por solicitud. Nunca abre un segundo recorrido.
+    @GetMapping("/solicitudes-inicio/{solicitudId}")
+    public ResponseEntity<RecorridoResponse> consultarInicio(@PathVariable UUID aprendizId, @PathVariable UUID solicitudId) {
+        return ResponseEntity.ok().header("Cache-Control", "no-store").body(servicio.consultarInicio(aprendizId, solicitudId));
+    }
+
+    // Sólo descarta un activo propio. Si ya no existe, se devuelve 404 para conciliar con una lectura.
+    @DeleteMapping("/{recorridoId}")
+    public ResponseEntity<Void> descartar(@PathVariable UUID aprendizId, @PathVariable UUID recorridoId) {
+        servicio.descartar(aprendizId, recorridoId);
+        return ResponseEntity.noContent().header("Cache-Control", "no-store").build();
+    }
+
     // Consulta por identidad: un ID ajeno devuelve 404, no el recorrido de otro aprendiz.
     @GetMapping("/{recorridoId}")
     public ResponseEntity<RecorridoResponse> obtener(@PathVariable UUID aprendizId, @PathVariable UUID recorridoId) {

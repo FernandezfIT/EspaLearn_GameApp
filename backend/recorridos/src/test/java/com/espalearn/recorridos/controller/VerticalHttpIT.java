@@ -17,7 +17,8 @@ import java.util.concurrent.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Función: verificar catálogo, cierres y cobertura F2 por HTTP contra MySQL real aislado. */
-@SpringBootTest(classes = RecorridosApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(classes = RecorridosApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        properties = "espalearn.groq.enabled=false")
 @ActiveProfiles("demo")
 class VerticalHttpIT {
     // Entorno: reutilizar sólo la instancia de pruebas, nunca la base de la app.
@@ -79,6 +80,38 @@ class VerticalHttpIT {
         assertTrue(progreso.path("primerRecorridoCompletado").asBoolean());
         assertEquals(3, progreso.path("totalPalabras").asInt());
     }
+    @Test void consultaInicioPorLaClaveExactaSinAbrirOtroRecorrido() throws Exception {
+        UUID aprendiz = UUID.randomUUID(), solicitud = UUID.randomUUID();
+        String ruta = ruta(aprendiz) + "/recorridos";
+        String consulta = ruta + "/solicitudes-inicio/" + solicitud;
+        assertEquals("INICIO_NO_REGISTRADO", pedir("GET", consulta, null).cuerpo().path("codigo").asText());
+        var creado = pedir("POST", ruta, Map.of("solicitudId", solicitud, "tipo", "NORMAL", "versionCatalogo", "prueba-3-v1"));
+        assertEquals(201, creado.status());
+        assertEquals(new Respuesta(200, creado.cuerpo()), pedir("GET", consulta, null));
+        assertEquals(404, pedir("GET", consulta.replace(aprendiz.toString(), UUID.randomUUID().toString()), null).status());
+        assertEquals(1L, sql.queryForObject("SELECT COUNT(*) FROM recorridos WHERE aprendiz_id=?", Long.class, aprendiz.toString()));
+        assertEquals(204, pedir("DELETE", ruta + "/" + creado.cuerpo().path("recorridoId").asText(), null).status());
+        assertEquals("SOLICITUD_DESCARTADA", pedir("GET", consulta, null).cuerpo().path("codigo").asText());
+    }
+
+    @Test void consultaCierreDevuelveLaSolicitudYResultadosOriginalesSinEscribir() throws Exception {
+        UUID aprendiz = UUID.randomUUID();
+        var recorrido = crear(aprendiz);
+        String consulta = ruta(aprendiz) + "/recorridos/" + recorrido.path("recorridoId").asText() + "/etapas/descubrir";
+        var ausente = pedir("GET", consulta, null);
+        assertEquals(404, ausente.status());
+        assertEquals("CIERRE_NO_REGISTRADO", ausente.cuerpo().path("codigo").asText());
+        var entrada = cierre(recorrido, "descubrir", UUID.randomUUID());
+        var confirmado = cerrar(aprendiz, recorrido, entrada);
+        assertEquals(200, confirmado.status());
+        var comprobante = pedir("GET", consulta, null);
+        assertEquals(200, comprobante.status());
+        assertEquals(json.<JsonNode>valueToTree(entrada), comprobante.cuerpo().path("cierre"));
+        assertEquals(confirmado.cuerpo(), comprobante.cuerpo().path("recorrido"));
+        assertEquals(404, pedir("GET", consulta.replace(aprendiz.toString(), UUID.randomUUID().toString()), null).status());
+        assertEquals(1L, sql.queryForObject("SELECT COUNT(*) FROM cierres_etapa WHERE recorrido_id=?", Long.class, recorrido.path("recorridoId").asText()));
+    }
+
     @Test void noPermiteSaltarEtapas() throws Exception {
         UUID a = UUID.randomUUID(); JsonNode r = crear(a);
         var respuesta = cerrar(a, r, cierre(r, "con_apoyo", UUID.randomUUID()));
@@ -124,5 +157,22 @@ class VerticalHttpIT {
     @Test void identidadAjenaNoPuedeConfirmarEtapa() throws Exception {
         JsonNode r = crear(UUID.randomUUID());
         assertEquals(404, cerrar(UUID.randomUUID(), r, cierre(r, "descubrir", UUID.randomUUID())).status());
+    }
+
+    @Test void sinProveedorRespondeConTextoLocalSinConsumirLaReserva() throws Exception {
+        UUID aprendiz = UUID.randomUUID();
+        JsonNode recorrido = crear(aprendiz);
+        String id = recorrido.path("recorridoId").asText();
+        assertEquals(200, cerrar(aprendiz, recorrido, cierre(recorrido, "descubrir", UUID.randomUUID())).status());
+        String feedback = ruta(aprendiz) + "/recorridos/" + id + "/etapas/descubrir/feedback";
+        var alternativa = pedir("POST", feedback, null);
+        assertEquals(200, alternativa.status());
+        assertEquals("DISPONIBLE", alternativa.cuerpo().path("estado").asText());
+        assertEquals("LOCAL", alternativa.cuerpo().path("origen").asText());
+        assertFalse(alternativa.cuerpo().path("texto").asText().isBlank());
+        assertEquals("SIN_GENERAR", pedir("GET", feedback, null).cuerpo().path("estado").asText());
+        assertEquals(0L, sql.queryForObject("""
+                SELECT COUNT(*) FROM feedback_etapa f JOIN cierres_etapa c ON f.cierre_id=c.id WHERE c.recorrido_id=?
+                """, Long.class, id));
     }
 }
