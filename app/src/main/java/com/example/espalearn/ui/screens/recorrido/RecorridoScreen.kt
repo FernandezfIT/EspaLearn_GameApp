@@ -26,10 +26,10 @@ fun RecorridoScreen(perfil: Perfil, estado: RecorridoUiState, resumen: Boolean,
                     onPermiso: () -> Unit, onAbrir: () -> Unit, onActualizar: () -> Unit,
                     onPerfil: () -> Unit, onResumen: () -> Unit, onVolver: () -> Unit, onMarco: () -> Unit,
                     feedbackResumen: FraseFeedbackEv3? = null, onDescartar: ((String) -> Unit)? = null,
-                    onRepasar: (() -> Unit)? = null) {
+                    onRepasar: (() -> Unit)? = null, onConfigurarConexion: (() -> Unit)? = null) {
     if (!resumen) {
         MapaRecorridoScreen(perfil, estado, puedeConectar, marcoLegadoAplicado, onPermiso, onAbrir,
-            onActualizar, onPerfil, onResumen, onMarco, onDescartar, onRepasar)
+            onActualizar, onPerfil, onResumen, onMarco, onDescartar, onRepasar, onConfigurarConexion)
         return
     }
     val idActivo = estado.remoto?.recorrido?.takeIf { it.estado == EstadoRecorrido.ACTIVO }?.recorridoId

@@ -48,11 +48,13 @@ interface RecorridosApi {
 
     companion object {
         // Construcción única: tiempos acotados y reintento sólo por acción explícita del usuario.
-        fun crear(baseUrl: String): RecorridosApi = Retrofit.Builder().baseUrl(baseUrl)
-            .client(OkHttpClient.Builder().connectTimeout(5, TimeUnit.SECONDS)
-                .readTimeout(10, TimeUnit.SECONDS).callTimeout(20, TimeUnit.SECONDS)
-                .retryOnConnectionFailure(false).build())
-            .addConverterFactory(GsonConverterFactory.create()).build().create(RecorridosApi::class.java)
+        fun clientePredeterminado(): OkHttpClient = OkHttpClient.Builder().connectTimeout(5, TimeUnit.SECONDS)
+            .readTimeout(10, TimeUnit.SECONDS).callTimeout(20, TimeUnit.SECONDS)
+            .retryOnConnectionFailure(false).build()
+
+        fun crear(baseUrl: String, cliente: OkHttpClient = clientePredeterminado()): RecorridosApi =
+            Retrofit.Builder().baseUrl(baseUrl).client(cliente)
+                .addConverterFactory(GsonConverterFactory.create()).build().create(RecorridosApi::class.java)
     }
 }
 

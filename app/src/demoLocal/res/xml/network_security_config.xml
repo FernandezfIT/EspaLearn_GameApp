@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sólo demoLocal: DNS privado de OkHttp resuelve este nombre a la IPv4 RFC1918 elegida. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">espalearn.test</domain>
+    </domain-config>
+</network-security-config>

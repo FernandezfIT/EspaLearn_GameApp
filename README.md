@@ -1,153 +1,151 @@
-# EspaLearn_GameApp
+# EspaLearn
 
-Aplicación Android educativa de demostración para el acercamiento inicial al español de niños y niñas turcohablantes. Proyecto académico de **Desarrollo de Aplicaciones Móviles (DSY1105), EV2**.
+Aplicación Android académica de acercamiento al español para niños y niñas turcohablantes. Implementa perfil/avatar, un mapa de **150 palabras en 50 bloques**, tres etapas por recorrido, historial, progreso y repaso separado. Android se conecta a **Spring Boot + MySQL en un PC**. Groq aporta frases opcionales; sin IA se utiliza refuerzo local y se puede completar igualmente el recorrido.
 
-> El recorrido técnico está implementado y probado en el entorno indicado abajo. No se afirma validación lingüística/pedagógica, revisión del docente ni entrega académica completada. La consulta educativa del caso no se realizó; la propuesta de edad simulada 7–10 difiere del público escrito «menor de 10». Ver [alcance](docs/alcance-y-decisiones.md) y [matriz EV2](docs/matriz-ev2.md).
+**Este README es la guía de instalación y uso local.** Diseño, contratos, verificaciones y antecedentes están en [docs/README.md](docs/README.md). No es una aplicación autónoma offline ni un servicio alojado en Internet. No se afirma validación lingüística/pedagógica ni entrega académica aprobada.
 
-## Desarrollo EV3 — corte 26/11/2026
+## 1. Qué necesitas
 
-> **Decisión de demostración actualizada27/11:** [backend en el PC de Felipe](docs/arquitectura-demo-local.md); nube sólo como evolución futura en la presentación. No hay despliegue AWS/Azure. Requiere PC/API/MySQL encendidos yaccesibles; la APK no es autónoma ni funciona desde cualquier red. Felipe elige teléfono físico en red local. Pendiente preparar acceso LAN y destino de release (actualmente `example.invalid`) antes de firmar. No se abrieron puertos ni modificaron servicios por esta decisión.
+### PC servidor
 
-La vertical de **tres palabras** conecta Android con Spring Boot y MySQL. F3 añade feedback opcional de Groq, apagado por defecto; F4 permite descartar un recorrido activo y recuperar el estado de un inicio o cierre de resultado incierto. El primer bloque F5 añade repaso voluntario tras completar el catálogo, con las mismas tres etapas y sin incrementar cobertura ni conceder otro logro. La demo verificó una frase real de Groq en Resumen y, el27/11, [el panel tras un cierre nuevo desdeAndroid](docs/f3-panel-groq-real.md): Felipe vio«FrasegeneradaconIA», captura inspeccionada, un intento259tokensinternos ypersistencia/GETsinregenerar. Groqya restauradoOFF; no repetir la llamada.
+- Windows o Linux, conectado a una **red propia y controlada**. Puede ser un router Wi-Fi propio o el punto de acceso del teléfono.
+- **Python 3.10+**, **JDK 21+** (`java` y `javac` en PATH, JAVA_HOME coherente), **Docker con Compose** instalado y funcionando para tu usuario. En Docker Desktop usar contenedores Linux. No se necesita Maven global: se incluye Maven Wrapper.
+- Git para obtener el proyecto. Internet para las descargas iniciales de Maven/dependencias/MySQL y, después, sólo si se utiliza Groq. En Linux, curl o wget para la primera descarga del Wrapper.
+- Poder autorizar **TCP8081 exclusivamente desde los teléfonos indicados**. No se requiere abrir puertos del router a Internet.
 
-- [Cobertura medida, alcancev1](docs/cobertura-logica-movil.md): **89,08%líneas/68,11%ramas combinando JVM+Android** (1632/1832líneas),46fuentes con23exclusiones explícitas fijadas antes de medir. **Sólo unitarias:69,98%**, por lo que NO se acredita80%exclusivamente unitarias ni aceptación docente de sumar instrumentadas. Ramas informadas sin umbral, según elección del usuario. Opt-in`-Pcobertura=true`, sin reinstalar/tocar la demo.78Python/193JVM/21instrumentadas aprobadas,lint0/24.
-- [Plan operativo EV3 v2](docs/plan-ev3-v2-funcional-groq.md) y [contratos F0](docs/contratos-ev3-f0.md).
-- [F1: arranque de Spring/MySQL](docs/f1-backend.md) y [F2: ejecución Android y configuración de red](docs/f2-vertical-android.md).
-- [F3: feedback y presupuesto](docs/f3-feedback-groq.md) y [F4: descarte y reconciliación](docs/f4-descarte.md).
-- [Catálogo150/50nodos integrado e instalado](docs/integracion-catalogo150.md): V11/`catalogo-150-v1`+APK compatibles, respaldo fresco, datos restantes conservados. Se descartó únicamente un incompleto60 con decisión expresa y respaldo anterior separado. Inspección al instalar:3/150palabras,1/50bloques y perfil/marco conservados; no se inició ningún recorrido. [Integración60 anterior](docs/integracion-catalogo60.md) conservada como evidencia histórica.
-- [Mapa Android](docs/mapa-android.md), [maqueta aprobada](docs/maquetas/README.md), [contrato del mapa/orden V9](docs/contrato-mapa-v1.md) y [repaso](docs/f5-repaso.md). Futuros sin asignar, sorteo alinicio y repaso separado al completar el catálogo.
-- [Inventario editorial150/150](docs/f5-catalogo-lote05.md): cinco módulos con DLE/TDK/apoyos y150PNG OpenMoji/licencia/créditos offline. **150 activadas**, no quedan fichas por integrar. [Entrada V11 congelada](contenido/publicaciones/catalogo-150-v1/README.md) y [entradaV10 anterior](contenido/publicaciones/provisional-60-v1/README.md) intactas; no editar migraciones aplicadas. `--publicable` pasa el control offline, no certifica pedagogía.
-- Última integración: **193 unitarias y21 instrumentadas Android**, lint0errores/24advertencias, **59 Python**, **66 locales/56 integraciones backend** aprobadas. ClonV10→V11 y demo conservan nueve tablas de datos previos y trece lecturasHTTP del estado posterior al descarte;150cartas comparadas campo a campo. Prueba real servidor3→60→150completa50nodos/repaso sin51. No equivale a cobertura≥80%medida, revisión nativa/pedagógica ni entrega.
+### Teléfono
 
-**Para retomar en Linux Mint:** trabajar desde `feature/f3-groq-feedback`, preparar `.env` local segúnF1 y arrancar Spring perfil`demo`, GroqOFF. Debug apunta a`10.0.2.2:8080`. Git no transporta credenciales/baseWindows/perfil del emulador. **Rama de referencia para este corte previo a operatividad LAN: `feature/f3-groq-feedback`.** Comparar el commit local/remoto y comprobar el código realmente transportado antes de asumir disponibilidad en Mint; Git no configura por sí solo los servicios locales. DemoWindows actualizada aV11/`catalogo-150-v1`, JAR+APK congelados en`LOCALAPPDATA/EspaLearn/demo/catalogo150-v11-20261126-224205/`, respaldo posterior al descarte en`respaldos/antes-catalogo150-V11-20261126-224205/`; el descarte autorizado tiene copia anterior separada. No desinstalar/limpiar userdata, editarV10/V11 ni ejecutar de nuevo actualizadores antiguos. Consulta histórica/feedback/perfil/marco conservados; inspección al abrir3/150 y1/50. Futurosnull y sorteo real alcomenzar; fixture6 sólo pruebas. Falta prueba manual del flujo150, ≥80%sólo unitarias/confirmación docente del criterio (69,98%JVM/89,08%combinado; trabajo de tests aplazado porFelipe), releasefirmada yHTTPS/acceso protegido/cierre académico. PanelGroqrealtrasnuevo cierre ya confirmado27/11, con proveedorrestauradoOFF. Revalidar disponibilidad/activo/inicio pendiente al retomar; la captura no garantiza estado/progreso actual.
+- Android **13/API33 o posterior** y APK de la variante **demoLocal**.
+- Conectividad con el PC por la red local. Estar en la misma Wi-Fi no basta si hay aislamiento de clientes/red de invitados.
+- USB/ADB sólo si lo usas para instalar o desarrollar; **no es necesario para jugar**.
 
-Los apartados siguientes describen el cierre histórico EV2; no representan el estado de esta rama.
+> El iniciador no depende de rutas de Felipe, seriales ADB, una interfaz llamada Wi-Fi 2 o una IP fija. La comprobación integral de esta versión se realiza en Windows; no presentar eso como una prueba física ya ejecutada en Linux/macOS.
 
-## Integrantes y aportes
+## 2. Obtener el código y la APK
 
-| Integrante | Ruta | Aportes |
-|---|---|---|
-| Felipe Fernández | A — Interfaz y experiencia | Base del proyecto, pantallas/componentes Compose, navegación inicial, gestos, adaptabilidad y cierre integrado con asistencia de IA. Ejecutó compilación, suites y comprobaciones físicas en Xiaomi. |
-| Claudio Novoa | B — Lógica y datos | Modelos, validador, ViewModels, repositorio/DataStore, plataforma de cámara/háptica, catálogo, conexión inicial de pantallas y pruebas de lógica. |
+```bash
+git clone --branch feature/f3-groq-feedback --single-branch https://github.com/FernandezfIT/EspaLearn_GameApp.git
+cd EspaLearn_GameApp
+```
 
-Ambos participan en integración, revisión y documentación. La existencia de cambios o de este README no sustituye una revisión del otro integrante.
+La copia debe contener `scripts/iniciar_espalearn.py`. Si no está, el corte del iniciador todavía no está publicado en esa copia: actualizar a un corte que lo incluya o recibir una copia completa. Git **no transporta** la base de datos, contraseñas ni perfil del teléfono de otro equipo.
 
-## Estado actual
-
-**Cierre local: `feature/cierre-ev2`, sobre `develop` en `427f1ef` (merge del PR #2 de lógica/datos).** La base ya incluye la UI de `feature/base-ui`. Los cambios del cierre aún no tienen commit ni publicación remota; no se afirma un PR nuevo ni entrega.
-
-- `Run → app` abre el flujo real, no `Hello Android` ni una demo prefijada.
-- Perfil único, validación centralizada, borrador restaurable y avatar por cámara conectados a datos reales.
-- Cuatro unidades con dibujos propios Canvas: **Hola, Adiós, Pan, Manzana**.
-- Tres etapas: **Descubrir → Con apoyo → Menos apoyo**; 12 pasos en total, 8 elecciones.
-- Botones y swipe comparten respuesta, bloqueo de duplicados y pulso háptico neutral; feedback y avance manual.
-- Progreso, avatar y marco opcional guardados localmente.
-- Resumen automático sólo en el primer cierre confirmado de etapa 3. Etapas 1/2 y repasos vuelven a Inicio. **Ver resumen** aparece debajo de etapa 3 al completar el módulo.
-- `EspaLearnApplication` conserva un contenedor/repositorio por proceso, también al recrear la Activity.
-
-### Evidencia de esta versión local
-
-| Comprobación | Resultado |
-|---|---|
-| `:app:assembleDebug` | Compilación correcta, ejecutada por Felipe. |
-| `:app:testDebugUnitTest` | **99 pruebas, 0 fallos y 0 errores**; XML inspeccionados. |
-| `:app:connectedDebugAndroidTest` | **6 pruebas, 0 fallos y 0 errores**; XML inspeccionados. |
-| `:app:lintDebug` | **0 errores, 16 advertencias**; informes inspeccionados. |
-| Pruebas manuales | Felipe confirmó perfil/cámara/cancelación/reapertura, dibujo/elección/háptica, rotación, navegación de repaso y conservación de nick/progreso/marco en Xiaomi. |
-
-Dispositivo identificado por el runner como `25069PTEBG - 16`, Xiaomi según Felipe. Las instrumentadas cubren identidad del contenedor tras recreación, disponibilidad/posición/acción de Ver resumen, apertura desde Inicio ante escritura pendiente/fallida y contexto de plantilla. Las pruebas de Inicio usan la Route real con escritura sustituida y verifican que sólo se solicite navegación tras éxito; no fuerzan un fallo nativo de DataStore ni son una suite completa de cámara/navegación.
-
-Resultados, límites y secuencia de cambios en [pruebas.md](docs/pruebas.md). No se atribuye ejecución desde una copia limpia ni compatibilidad física comprobada en API 33.
-
-## Flujo implementado
-
-1. **Arranque:** carga el perfil/progreso; formulario si no existe perfil, Inicio si existe, reintento ante error de lectura.
-2. **Perfil:** nick ficticio NFC de 3–20 puntos de código, letras Unicode o dígitos ASCII; edad simulada 7–10. Errores por campo al Guardar y luego al corregir, con mensaje e icono. Guardar bloquea la salida mientras escribe; Atrás descarta el borrador.
-3. **Avatar:** cámara delegada mediante `TakePicture` y FileProvider privado; sólo ilustraciones autorizadas. Foto candidata visible, confirmada junto con un perfil válido; cancelar otro intento conserva la anterior. Lectura de miniatura fuera del hilo UI; archivo ausente/ilegible usa avatar geométrico.
-4. **Inicio:** mapa secuencial de tres etapas, edición del perfil y, con módulo completo, botón Ver resumen. Abrir una etapa espera el registro confirmado, bloquea acciones mientras escribe y conserva Inicio con mensaje/reintento ante fallo.
-5. **Descubrir:** dibujo, español y apoyo turco, sin pregunta. **Con apoyo:** dibujo/turco y dos opciones españolas. **Menos apoyo:** dibujo/opciones y turco al pulsar Ver ayuda. La respuesta española se revela después de elegir en práctica.
-6. **Finalización:** sólo tras escritura confirmada. No exige nota mínima ni duplica etapas. Resumen final automático únicamente al completar por primera vez etapa 3; los repasos vuelven a Inicio.
-7. **Resumen:** logro, aplicar/quitar marco, Repasar desde Descubrir sin borrar progreso y Volver a Inicio. Repasar espera el registro de etapa antes de navegar.
-
-### Reanudación y límites
-
-- Los datos confirmados se conservan localmente; el borrador del formulario usa `SavedStateHandle` y el URI de captura pendiente usa estado guardado de Compose.
-- Una sesión que Android conserva puede continuar en el paso actual. Una nueva instancia de sesión empieza la etapa desde el paso 1; **no se persiste el índice de tarjeta**.
-- En la prueba de reapertura, Felipe observó continuidad en paso 2 y la aceptó. No se verificó el PID antes/después de `am kill`, por lo que no se acredita muerte real del proceso ni recuperación exacta de tarjeta tras ella.
-- Fallos nativos de E/S/cámara, ajustes hápticos, API mínima y primera celebración con datos iniciales vacíos aún requieren ampliar comprobación física. Los fakes no sustituyen esos casos.
-- Traducciones y distractores siguen como propuesta no validada. Las cuatro ilustraciones son propias, creadas con asistencia de IA, no imágenes externas. Falta registrar la procedencia de la ilustración física usada en cámara.
-- Sin login, backend, cuentas múltiples, audio, puntuaciones, historial de respuestas, vidas, tienda ni selector de temas. No se añaden funciones de EV3 al cierre de EV2.
-
-## Entorno y ejecución
-
-| Configuración | Valor del proyecto |
-|---|---|
-| Módulo / application ID | `app` / `com.example.espalearn` |
-| SDK mínimo / compilación / objetivo | 33 / 37 / 37 |
-| Android Gradle Plugin / Wrapper | 9.3.3 / 9.5.0 |
-| Kotlin Compose / Compose BOM | 2.2.10 / 2026.02.01 |
-| Navigation Compose | 2.9.7 |
-| DataStore / coroutines-test | 1.2.1 / 1.10.2 |
-| Compatibilidad de fuentes/bytecode Java | 11 |
-| Criterio JVM del daemon | 25; no confundir con compatibilidad Java 11. |
-
-1. Obtener el [repositorio](https://github.com/FernandezfIT/EspaLearn_GameApp) y seleccionar la rama que contenga el cierre. `develop` inspeccionado es sólo la base hasta publicar/integrar estos cambios.
-2. Abrir la carpeta con `settings.gradle.kts` en Android Studio, configurar SDK/JVM y sincronizar con Gradle Wrapper.
-3. Seleccionar `app` y un dispositivo compatible; ejecutar **Run**.
-4. Usar datos ficticios y fotografiar únicamente una ilustración autorizada.
-
-En PowerShell, desde la raíz:
+Usa una APK `demoLocal` proporcionada por los responsables. Si sólo tienes el código, abre el proyecto en Android Studio con SDK37 y el JDK25 requerido por el daemon Gradle, y construye:
 
 ```powershell
-.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+# Windows, desde la raíz:
+.\gradlew.bat :app:assembleDemoLocal
 ```
 
-Con dispositivo/emulador conectado:
+En Linux: `./gradlew :app:assembleDemoLocal`. Archivo: `app/build/outputs/apk/demoLocal/app-demoLocal.apk`. Esta variante permite configurar la IP del servidor sin recompilar. **Es una compilación de verificación firmada con debug, no la release académica definitiva**. La variante `release` predeterminada todavía no es el entregable LAN: no usarla como sustituto.
+
+Instala la APK en un teléfono compatible. **Si ya tienes EspaLearn, comprueba la firma y respalda antes de actualizar. No desinstales ni borres datos para resolver un conflicto de firmas.** Otra PC puede generar una clave debug distinta; se necesita una actualización con firma compatible o un procedimiento de migración acordado. La firma definitiva se gestiona por separado y nunca se publica con sus secretos.
+
+## 3. Identificar las direcciones de tu propia red
+
+Necesitas dos datos, que pueden cambiar al reconectar:
+
+1. **IPv4 del PC** en esa red: `ipconfig` en Windows o `ip -4 addr` en Linux. Elige la del adaptador conectado al teléfono/router, no VPN, Docker, loopback ni adaptadores desconectados.
+2. **IPv4 del teléfono**: Ajustes → Wi-Fi → red conectada → detalles/IP. Para varios teléfonos, anota cada IP.
+
+**Si el PC usa el hotspot del teléfono**, la puerta de enlace de ese adaptador suele ser la IP del teléfono. **Si ambos usan un router, la puerta de enlace es el router, no el teléfono**: usa la IP real del teléfono.
+
+Se admiten IPv4 privadas `10.x.x.x`, `172.16.x.x`–`172.31.x.x` o `192.168.x.x`. No introducir `http://`, puertos ni `10.0.2.2`: esta última es exclusivamente un alias del emulador Android.
+
+## 4. Arrancar todo desde el iniciador
+
+Abre un terminal **normal, no administrador**, en la raíz del repositorio. Comprueba los requisitos:
 
 ```powershell
-.\gradlew.bat :app:connectedDebugAndroidTest
+# Windows
+python scripts/iniciar_espalearn.py --comprobar
+python scripts/iniciar_espalearn.py
 ```
 
-En Bash, usar `./gradlew`. Informes locales: `app/build/reports/tests/testDebugUnitTest/`, `app/build/reports/androidTests/connected/` y `app/build/reports/lint-results-debug.*`. No versionar informes, APK, estado del IDE, SDK local ni credenciales. Para el entorno completo, ver [guía](docs/entorno-desarrollo.md).
-
-Las previews y `NavegacionDemo` siguen en `src/debug` como escenarios sintéticos aislados; no son la entrada del producto ni evidencia de persistencia.
-
-## Organización del código
-
-Ubicación: `app/src/main/java/com/example/espalearn/`.
-
-```text
-EspaLearnApplication.kt   # contenedor único por proceso
-MainActivity.kt          # tema, Scaffold y NavHost real
-app/                     # conexión manual de dependencias
-domain/                  # PerfilValidator
-model/ y model/state/    # dominio y estados
-repository/              # contrato, DataStore, repositorio local y fake
-viewmodel/               # App, Perfil, Sesión y factories
-platform/                # cámara, archivos privados y háptica
-navigation/              # destinos y conexión de acciones/estado
-ui/
-  components/            # formulario, avatar, dibujos, tarjetas, mapa y feedback
-  mapping/               # proyecciones de presentación
-  screens/               # arranque, perfil, inicio, sesión y resumen
-  theme/
+```bash
+# Linux
+python3 scripts/iniciar_espalearn.py --comprobar
+python3 scripts/iniciar_espalearn.py
 ```
 
-Unitarias en `src/test`; instrumentadas en `src/androidTest`; previews en `src/debug`. Las pantallas representan estado y emiten acciones; validación y persistencia están fuera de los composables.
+Si Windows sólo abre Microsoft Store al escribir `python`, utiliza el Python instalado (`py -3` en lugar de `python`) o corrige PATH.
 
-## Documentación y pendientes de entrega
+El iniciador:
 
-- [Checklist](docs/tareas-y-dependencias.md): corte vigente y planificación histórica.
-- [Contratos](docs/contratos.md): reglas K0–K6 y navegación vigente.
-- [Pruebas](docs/pruebas.md): evidencia, límites y resultados comunicados.
-- [Matriz EV2](docs/matriz-ev2.md): indicadores y pendientes, sin porcentajes de cumplimiento ficticios.
-- [Contenido y licencias](docs/contenido-y-licencias.md): catálogo, dibujos y revisión pendiente.
-- [Alcance](docs/alcance-y-decisiones.md), [criterios pedagógicos](docs/criterios-pedagogicos.md), [ruta B](docs/ruta-b-claudio.md) y [handoff B](docs/entrega-ruta-logica-datos.md).
+1. Comprueba herramientas y puertos. **Si ya existe un servidor en8080, no lo mata ni lo adopta automáticamente.** Detén primero su iniciador anterior de forma controlada. Si utilizabas un arranque manual, prepara respaldo y parada controlada antes del traspaso; no ejecutes los dos a la vez ni sustituyas la base.
+2. Pide IP del PC e IP(s) de teléfono autorizadas, separadas por coma.
+3. Ofrece **1: sin Groq** o **2: con Groq**. La opción1 es predeterminada.
+4. En instalación nueva genera contraseñas locales aleatorias en `infra/.env` (ignorado por Git); conserva el archivo si ya existe. No lo compartas ni reemplaces por la plantilla. Si existe un volumen previo y faltan credenciales, **se detiene en lugar de inventar otras**.
+5. Arranca MySQL persistente con Compose, sin borrar volúmenes; un MySQL ya sano no se reinicia. Empaqueta Spring automáticamente cuando cambian sus fuentes y congela el JAR usado fuera de `target/`.
+6. En Windows ofrece crear, con UAC, una regla limitada al Python/IP/interfaz/clientes elegidos. No desactiva el firewall ni cambia el perfil de red.
+7. Inicia Spring sólo en `127.0.0.1:8080`, valida el catálogo150 y abre el acceso limitado `IP_DEL_PC:8081` hacia Spring. MySQL queda en loopback3307, nunca accesible directamente desde el teléfono.
 
-Pendientes: límites de pruebas arriba indicados, revisión lingüística/académica, revisión de Claudio del cierre, publicación/PR, prueba desde copia limpia y confirmación de entrega/fechas en AVA. No hay entrega ni congelamiento declarado.
+**Deja esa ventana abierta** mientras se utiliza la app. El primer arranque puede tardar por las descargas. Los registros de arranque/compilación están en `.espalearn-local/` y no deben publicarse.
 
-El seguimiento Markdown reemplaza el tablero externo según indicación docente comunicada por Felipe; no elimina la evidencia de participación real de ambos.
+### Firewall Linux
 
-## Privacidad
+El iniciador no modifica automáticamente el firewall Linux. Si utilizas UFW y está activo, autoriza sólo los clientes concretos. Sustituye los marcadores por tus IP reales; repite por teléfono:
 
-Usar nick y edad simulados; no fotos, voces ni identificadores de menores. No afirmar entrevistas, permisos, aprobación docente o resultados sin evidencia. La cámara se limita a ilustraciones autorizadas, nunca a selfies de menores.
+```bash
+sudo ufw allow proto tcp from IP_DEL_TELEFONO to IP_DEL_PC port 8081 comment 'EspaLearn demo local'
+```
+
+No abras3307/8080, no permitas cualquier origen y no desactives el firewall. Con otro firewall aplica una regla equivalente. La restricción IP del acceso LAN sigue activa, pero **no es autenticación criptográfica ni HTTPS**: no usar esta demo en una red pública/institucional sin control ni exponerla a Internet.
+
+## 5. Usar la app
+
+1. Con el iniciador indicando que está listo, abre EspaLearn.
+2. En **Servidor local**, introduce **sólo la IPv4 del PC**, y pulsa **Guardar y conectar**. Después puedes cambiarla desde **Opciones → Servidor local**. Concede el permiso de red local si Android lo solicita.
+3. Configura un perfil ficticio si es una instalación nueva. El mapa debe indicar150 palabras y50 bloques. Inicia y completa los recorridos desde el teléfono.
+4. Si cambias de red/IP, detén el iniciador entre operaciones, arráncalo con las direcciones actuales, actualiza la autorización de firewall y cambia la IP en la app. **No recompiles ni borres perfil/Room.**
+
+La conexión se guarda separada del perfil, avatar, identidad y avance. Cada teléfono tiene su propia identidad; no se copian los datos de un emulador. Una PC con una base nueva empieza sin los recorridos de otra PC: para trasladar historial se necesita exportar/importar la base con respaldo y autorización, no basta Git.
+
+## 6. Activar o desactivar Groq, sin tocar código
+
+En el paso de modo del iniciador:
+
+- **1 — Sin Groq:** no solicita clave; las nuevas etapas usan refuerzo local. No hace llamadas a Groq.
+- **2 — Con Groq:** pide el límite de intentos por día UTC (1–12, predeterminado12) y la **clave propia de Groq con entrada oculta en el terminal del PC**. La clave sólo pasa al entorno de Spring; no se guarda en archivos del iniciador, APK, argumentos o Git. Se vuelve a pedir en cada arranque con IA.
+
+Para cambiar el modo, termina con **Ctrl+C**, espera el cierre y vuelve a ejecutar el iniciador eligiendo1 o2. Hazlo entre operaciones del teléfono; no hay que editar fuentes, recompilar Android o cambiar de APK. El arranque reutiliza su JAR si las fuentes no han cambiado.
+
+El modelo configurado es `openai/gpt-oss-20b`; necesitas que tu cuenta lo tenga disponible y verificar sus cuotas/condiciones. Límites del servidor: 4096tokens internos/díaUTC, reserva512, máximo256tokens generados por petición, timeout4s, sin reintento automático. **Los contadores son persistentes, globales a esa base y no se reinician al cambiar modo o arrancar. No equivalen al saldo del proveedor ni garantizan coste cero.**
+
+Seleccionar IA no garantiza una frase remota: clave incorrecta, cuota agotada, timeout o respuesta inválida degradan a refuerzo local sin bloquear el avance. El texto remoto aceptado se identifica como IA y se conserva para consulta. No se regeneran automáticamente etapas antiguas al activar el modo; las fichas históricas sólo consultan. La clave nunca debe introducirse en la app ni publicarse en capturas/chat.
+
+## 7. Apagar y conservar datos
+
+1. Finaliza la operación del teléfono y pulsa **Ctrl+C** en el iniciador. Cierra **sólo su Spring y su acceso LAN**. No mata otros Java/Python ni borra datos. Usa este cierre normal; cerrar el terminal a la fuerza no es un procedimiento de apagado verificado.
+2. MySQL sigue en Docker para conservar/disponer de la base. Si también quieres pararlo, desde la raíz:
+
+```bash
+docker compose --env-file infra/.env -f infra/compose.yaml stop mysql
+```
+
+3. La regla Windows permanece para esas IP concretas. Para retirarla, desde PowerShell elevado:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/firewall_demo_local.ps1 -Accion Quitar
+```
+
+En UFW retira la regla específica que agregaste. Al volver a utilizar la demo, vuelve a preparar la autorización correspondiente.
+
+**No uses `down -v`, no borres el volumen `espalearn_mysql-data`, no edites migraciones aplicadas ni restaures respaldos antiguos automáticamente.** Respalda MySQL y conserva `infra/.env` por un canal privado. Git y la APK no son respaldos de datos. Apagar el PC interrumpe la disponibilidad; coordina con quien pruebe la app.
+
+## Problemas frecuentes
+
+| Síntoma | Qué revisar |
+|---|---|
+|8080 ocupado|Hay otro backend. No matar procesos al azar; detener su iniciador y conservar la base antes de la transición.|
+|No conecta/mapa no carga|IPPC actual, IPteléfono autorizada, firewall, red propia sin aislamiento, iniciador abierto. No usar10.0.2.2enfísico.|
+|Muestra sólo refuerzo local|Modo1; o, enmodo2, cuota/clave/conectividad/respuesta. Los errores de proveedor no bloquean el recorrido.|
+|Mi historial no aparece en otra PC|Es otra base, no una sincronización mediante Git. No borrar ni sustituir datos; preparar migración respaldada.|
+|No actualiza la APK|Revisar firma compatible/Androidmínimo. No desinstalar para resolverlo.|
+|Falla al empaquetar Spring|JDK21+, JAVA_HOME, Internet para Wrapper/dependencias y `.espalearn-local/compilacion.log`. No requiere Maven global.|
+
+## Alcance y documentación
+
+No hay despliegue AWS/Azure; la nube es una propuesta futura. Esta demo depende del PC y de su red. Pruebas, límites académicos, atribuciones de contenido OpenMoji y seguimiento de Felipe Fernández/Claudio Novoa están en el [índice técnico de docs](docs/README.md). Los manifiestos/snapshots del catálogo se conservan como datos editoriales versionados, no se modifican por reorganizar este instructivo.
+
+Usar sólo nick/edad ficticios e ilustraciones autorizadas; nunca fotos, voces o identificadores de menores.

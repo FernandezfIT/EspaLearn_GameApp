@@ -20,6 +20,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Transporte: release no apunta a un servidor de demo sin configurar explícitamente.
         buildConfigField("String", "API_BASE_URL", "\"https://example.invalid/\"")
+        buildConfigField("boolean", "DEMO_LOCAL", "false")
         // Room: entidades/DAO Java permiten procesamiento estándar sin introducir KSP.
         javaCompileOptions {
             annotationProcessorOptions {
@@ -35,6 +36,16 @@ android {
             // Sólo -Pcobertura=true: nunca instrumentar/reinstalar la demo por medir pruebas.
             enableUnitTestCoverage = providers.gradleProperty("cobertura").map { it.toBooleanStrict() }.getOrElse(false)
             enableAndroidTestCoverage = providers.gradleProperty("cobertura").map { it.toBooleanStrict() }.getOrElse(false)
+        }
+        // Verificación LAN con la firma debug existente: NO es la release académica final.
+        create("demoLocal") {
+            initWith(getByName("debug"))
+            matchingFallbacks += listOf("debug")
+            buildConfigField("boolean", "DEMO_LOCAL", "true")
+            buildConfigField("String", "API_BASE_URL", "\"http://espalearn.test:8081/\"")
+            versionNameSuffix = "-demo-local"
+            enableUnitTestCoverage = false
+            enableAndroidTestCoverage = false
         }
         release {
             optimization {

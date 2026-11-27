@@ -52,7 +52,8 @@ private fun nombre(etapa: Etapa) = when (etapa) {
 fun MapaRecorridoScreen(perfil: Perfil, estado: RecorridoUiState, puedeConectar: Boolean,
                         marcoLegadoAplicado: Boolean, onPermiso: () -> Unit, onAbrir: () -> Unit,
                         onActualizar: () -> Unit, onPerfil: () -> Unit, onResumen: () -> Unit,
-                        onMarco: () -> Unit, onDescartar: ((String) -> Unit)?, onRepasar: (() -> Unit)?) {
+                        onMarco: () -> Unit, onDescartar: ((String) -> Unit)?, onRepasar: (() -> Unit)?,
+                        onConfigurarConexion: (() -> Unit)? = null) {
     val mapa = estado.remoto?.mapa
     val interactivo = puedeConectar && !estado.cargando && !estado.operando && estado.error == null && mapa != null
     val activo = mapa?.activo
@@ -90,6 +91,10 @@ fun MapaRecorridoScreen(perfil: Perfil, estado: RecorridoUiState, puedeConectar:
                     Text(if (estado.marcoAplicado) "Quitar marco" else "Aplicar marco")
                 }
                 OutlinedButton(onClick = { opciones = false; onActualizar() }, enabled = !estado.operando && puedeConectar) { Text("Actualizar desde servidor") }
+                if (onConfigurarConexion != null) OutlinedButton(
+                    onClick = { opciones = false; onConfigurarConexion() },
+                    enabled = !estado.operando && !estado.cargando,
+                    modifier = Modifier.testTag("lan_configurar")) { Text("Servidor local") }
                 CreditosIlustraciones()
             }
         }, confirmButton = { TextButton(onClick = { opciones = false }) { Text("Cerrar") } })
@@ -114,7 +119,7 @@ fun MapaRecorridoScreen(perfil: Perfil, estado: RecorridoUiState, puedeConectar:
                     requireNotNull(asignacion)
                     Row(Modifier.fillMaxWidth().testTag("ev3_palabras_bloque"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         asignacion.palabras.forEach { palabra ->
-                            Surface(Modifier.weight(1f), shape = RoundedCornerShape(16.dp), color = FondoMapa) {
+                            Surface(Modifier.weight(1f), shape = RoundedCornerShape(16.dp), color = FondoMapa, contentColor = TintaMapa) {
                                 Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                     IlustracionVocabulario(palabra.imagenClave, Modifier.height(76.dp))
                                     Text(palabra.textoEspanol, style = MaterialTheme.typography.labelMedium)
@@ -137,6 +142,8 @@ fun MapaRecorridoScreen(perfil: Perfil, estado: RecorridoUiState, puedeConectar:
         }
     }
 
+    // El mapa utiliza fondos claros propios incluso si Android activa tema oscuro/dinámico.
+    CompositionLocalProvider(LocalContentColor provides TintaMapa) {
     BoxWithConstraints(Modifier.fillMaxSize().background(FondoMapa)) {
         val compacta = maxHeight < 440.dp
         Column(Modifier.fillMaxSize()) {
@@ -148,7 +155,8 @@ fun MapaRecorridoScreen(perfil: Perfil, estado: RecorridoUiState, puedeConectar:
                         Text("EspaLearn", style = MaterialTheme.typography.titleMedium, color = TintaMapa)
                         if (!compacta) Text("Hola, ${perfil.nick}", style = MaterialTheme.typography.labelSmall)
                     }
-                    TextButton(onClick = { opciones = true }, modifier = Modifier.testTag("ev3_opciones")) { Text("Opciones") }
+                    TextButton(onClick = { opciones = true }, colors = ButtonDefaults.textButtonColors(contentColor = TintaMapa),
+                        modifier = Modifier.testTag("ev3_opciones")) { Text("Opciones") }
                 }
                 if (!compacta) Text("Tu camino", style = MaterialTheme.typography.headlineSmall, color = TintaMapa)
                 mapa?.let {
@@ -162,7 +170,7 @@ fun MapaRecorridoScreen(perfil: Perfil, estado: RecorridoUiState, puedeConectar:
                         Text("${it.bloques.count { b -> b.estado == EstadoBloqueMapa.COMPLETADO }} / ${it.bloques.size} bloques · no representa dominio",
                             style = MaterialTheme.typography.labelSmall)
                         LinearProgressIndicator(progress = { it.progreso.completadasUnicas.toFloat() / it.progreso.totalPalabras },
-                            modifier = Modifier.fillMaxWidth().padding(top = 6.dp), color = VerdeMapa)
+                            modifier = Modifier.fillMaxWidth().padding(top = 6.dp), color = VerdeMapa, trackColor = Color(0xFFDCE2FA))
                     }
                 }
                 if (estado.cargando || estado.operando) LinearProgressIndicator(Modifier.fillMaxWidth().testTag("ev3_cargando_mapa"))
@@ -196,7 +204,7 @@ fun MapaRecorridoScreen(perfil: Perfil, estado: RecorridoUiState, puedeConectar:
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 if (puedeConectar && mapa != null) {
                     if (activo != null || mapa.bloquePendiente != null) {
-                        Button(onClick = onAbrir, enabled = interactivo, colors = ButtonDefaults.buttonColors(containerColor = AzulMapa),
+                        Button(onClick = onAbrir, enabled = interactivo, colors = ButtonDefaults.buttonColors(containerColor = AzulMapa, contentColor = Color.White),
                             shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().testTag("ev3_abrir")) {
                             Text(if (activo?.recorrido?.tipo == TipoRecorrido.REPASO) "Retomar repaso"
                                 else if (activo != null) "Retomar etapa pendiente" else "Comenzar recorrido")
@@ -206,7 +214,7 @@ fun MapaRecorridoScreen(perfil: Perfil, estado: RecorridoUiState, puedeConectar:
                             Modifier.testTag(if (activo?.recorrido?.tipo == TipoRecorrido.REPASO) "ev3_modo_repaso" else "ev3_bloque_actual"),
                             style = MaterialTheme.typography.labelSmall)
                     } else if (mapa.progreso.repasoDisponible && onRepasar != null) {
-                        Button(onClick = onRepasar, enabled = interactivo, colors = ButtonDefaults.buttonColors(containerColor = VerdeMapa),
+                        Button(onClick = onRepasar, enabled = interactivo, colors = ButtonDefaults.buttonColors(containerColor = VerdeMapa, contentColor = Color.White),
                             shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().testTag("ev3_repasar")) { Text("Comenzar repaso") }
                         Text("Fuera del camino · no suma palabras ni otro logro", style = MaterialTheme.typography.labelSmall)
                     }
@@ -217,6 +225,7 @@ fun MapaRecorridoScreen(perfil: Perfil, estado: RecorridoUiState, puedeConectar:
                     onClick = onActualizar, enabled = !estado.operando) { Text("Actualizar desde servidor") }
             }
         }
+    }
     }
 }
 

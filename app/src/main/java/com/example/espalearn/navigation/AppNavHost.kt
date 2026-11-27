@@ -57,7 +57,8 @@ import java.util.UUID
 fun AppNavHost(
     appContainer: AppContainer,
     navController: NavHostController,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onConfigurarConexion: (() -> Unit)? = null
 ) {
     val appViewModel: AppViewModel = viewModel(
         factory = ViewModelFactories.app(appContainer.repositorio)
@@ -109,6 +110,7 @@ fun AppNavHost(
                         onPerfil = { navController.navigate(AppDestination.PERFIL.route) { launchSingleTop = true } },
                         onResumen = { navController.navigate(AppDestination.RESUMEN.route) { launchSingleTop = true } },
                         onVolver = {}, onMarco = recorrido::cambiarMarco, onDescartar = recorrido::descartar,
+                        onConfigurarConexion = onConfigurarConexion,
                         onRepasar = { recorrido.abrir(TipoRecorrido.REPASO) {
                             navController.navigate(AppDestination.SESION.route) { launchSingleTop = true }
                         } })

@@ -1,5 +1,7 @@
 # Cobertura lógica móvil — alcance v1 y medición real
 
+> **Alcancedelresultado:** las métricas siguientes pertenecen al corte **preLAN/publicadobdb8d72**. La conexiónconfigurable nueva de`demoLocal` sólo tiene9comprobacionesunitariaspuntuales yverificaciónoperativafísica, no coberturaagregada nueva. No trasladar los porcentajes históricos al códigoLANactual.
+
 > **27/11: trabajo de tests aplazado por petición expresa de Felipe.** No continuar reforzando unitarias sin nueva indicación ni marcar80%JVMcumplido. Se pasó al[panelGroqreal, ya verificado](f3-panel-groq-real.md), con proveedorrestauradoOFF. Las cifras/alcance siguientes permanecen vigentes.
 
 26/11/2026, Windows. Usuario eligió **≥80% de líneas, informando ramas sin umbral**, antes de medir. No se cambió el alcance después de conocer resultados.
