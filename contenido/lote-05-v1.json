@@ -1,0 +1,1480 @@
+{
+  "versionCatalogo": "lote-editorial-05-v1",
+  "estado": "lote_no_activado",
+  "validacionPedagogica": false,
+  "verificacion": "contenido/VERIFICACION-LOTE-05.md",
+  "palabras": [
+    {
+      "palabraId": "ojo",
+      "textoEspanol": "Ojo",
+      "apoyoTurco": "Göz",
+      "explicacion": "El ojo es un órgano de la vista.",
+      "imagenClave": "openmoji_ojo",
+      "opciones": [
+        {
+          "id": "ojo_a",
+          "textoEspanol": "Ojo"
+        },
+        {
+          "id": "ojo_b",
+          "textoEspanol": "Enchufe"
+        }
+      ],
+      "respuestaEsperadaId": "ojo_a",
+      "fuentes": [
+        "https://dle.rae.es/ojo",
+        "https://sozluk.gov.tr/gts?ara=g%C3%B6z"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "oreja",
+      "textoEspanol": "Oreja",
+      "apoyoTurco": "Kulak",
+      "explicacion": "La oreja forma la parte exterior del oído.",
+      "imagenClave": "openmoji_oreja",
+      "opciones": [
+        {
+          "id": "oreja_a",
+          "textoEspanol": "Candado"
+        },
+        {
+          "id": "oreja_b",
+          "textoEspanol": "Oreja"
+        }
+      ],
+      "respuestaEsperadaId": "oreja_b",
+      "fuentes": [
+        "https://dle.rae.es/oreja",
+        "https://sozluk.gov.tr/gts?ara=kulak"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "nariz",
+      "textoEspanol": "Nariz",
+      "apoyoTurco": "Burun",
+      "explicacion": "La nariz pertenece al aparato respiratorio.",
+      "imagenClave": "openmoji_nariz",
+      "opciones": [
+        {
+          "id": "nariz_a",
+          "textoEspanol": "Nariz"
+        },
+        {
+          "id": "nariz_b",
+          "textoEspanol": "Reloj"
+        }
+      ],
+      "respuestaEsperadaId": "nariz_a",
+      "fuentes": [
+        "https://dle.rae.es/nariz",
+        "https://sozluk.gov.tr/gts?ara=burun"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "boca",
+      "textoEspanol": "Boca",
+      "apoyoTurco": "Ağız",
+      "explicacion": "La boca contiene la lengua.",
+      "imagenClave": "openmoji_boca",
+      "opciones": [
+        {
+          "id": "boca_a",
+          "textoEspanol": "Huevo"
+        },
+        {
+          "id": "boca_b",
+          "textoEspanol": "Boca"
+        }
+      ],
+      "respuestaEsperadaId": "boca_b",
+      "fuentes": [
+        "https://dle.rae.es/boca",
+        "https://sozluk.gov.tr/gts?ara=a%C4%9F%C4%B1z"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "lengua",
+      "textoEspanol": "Lengua",
+      "apoyoTurco": "Dil",
+      "explicacion": "La lengua es un órgano muscular.",
+      "imagenClave": "openmoji_lengua",
+      "opciones": [
+        {
+          "id": "lengua_a",
+          "textoEspanol": "Lengua"
+        },
+        {
+          "id": "lengua_b",
+          "textoEspanol": "Leche"
+        }
+      ],
+      "respuestaEsperadaId": "lengua_a",
+      "fuentes": [
+        "https://dle.rae.es/lengua",
+        "https://sozluk.gov.tr/gts?ara=dil"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "diente",
+      "textoEspanol": "Diente",
+      "apoyoTurco": "Diş",
+      "explicacion": "El diente es una estructura dura.",
+      "imagenClave": "openmoji_diente",
+      "opciones": [
+        {
+          "id": "diente_a",
+          "textoEspanol": "Mantequilla"
+        },
+        {
+          "id": "diente_b",
+          "textoEspanol": "Diente"
+        }
+      ],
+      "respuestaEsperadaId": "diente_b",
+      "fuentes": [
+        "https://dle.rae.es/diente",
+        "https://sozluk.gov.tr/gts?ara=di%C5%9F"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "mano",
+      "textoEspanol": "Mano",
+      "apoyoTurco": "El",
+      "explicacion": "La mano se une al antebrazo.",
+      "imagenClave": "openmoji_mano",
+      "opciones": [
+        {
+          "id": "mano_a",
+          "textoEspanol": "Mano"
+        },
+        {
+          "id": "mano_b",
+          "textoEspanol": "Arroz"
+        }
+      ],
+      "respuestaEsperadaId": "mano_a",
+      "fuentes": [
+        "https://dle.rae.es/mano",
+        "https://sozluk.gov.tr/gts?ara=el"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pie",
+      "textoEspanol": "Pie",
+      "apoyoTurco": "Ayak",
+      "explicacion": "El pie está bajo el tobillo.",
+      "imagenClave": "openmoji_pie",
+      "opciones": [
+        {
+          "id": "pie_a",
+          "textoEspanol": "Maíz"
+        },
+        {
+          "id": "pie_b",
+          "textoEspanol": "Pie"
+        }
+      ],
+      "respuestaEsperadaId": "pie_b",
+      "fuentes": [
+        "https://dle.rae.es/pie",
+        "https://sozluk.gov.tr/gts?ara=ayak"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pierna",
+      "textoEspanol": "Pierna",
+      "apoyoTurco": "Bacak",
+      "explicacion": "La pierna es una extremidad inferior.",
+      "imagenClave": "openmoji_pierna",
+      "opciones": [
+        {
+          "id": "pierna_a",
+          "textoEspanol": "Pierna"
+        },
+        {
+          "id": "pierna_b",
+          "textoEspanol": "Pimiento"
+        }
+      ],
+      "respuestaEsperadaId": "pierna_a",
+      "fuentes": [
+        "https://dle.rae.es/pierna",
+        "https://sozluk.gov.tr/gts?ara=bacak"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "brazo",
+      "textoEspanol": "Brazo",
+      "apoyoTurco": "Kol",
+      "explicacion": "El brazo va del hombro a la mano.",
+      "imagenClave": "openmoji_brazo",
+      "opciones": [
+        {
+          "id": "brazo_a",
+          "textoEspanol": "Berenjena"
+        },
+        {
+          "id": "brazo_b",
+          "textoEspanol": "Brazo"
+        }
+      ],
+      "respuestaEsperadaId": "brazo_b",
+      "fuentes": [
+        "https://dle.rae.es/brazo",
+        "https://sozluk.gov.tr/gts?ara=kol",
+        "https://dle.rae.es/b%C3%ADceps",
+        "https://openmoji.org/library/emoji-1F4AA/"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica",
+      "observacionLexica": "1F4AA representa un brazo flexionado según etiquetas/descripcion; no un músculo aislado."
+    },
+    {
+      "palabraId": "martillo",
+      "textoEspanol": "Martillo",
+      "apoyoTurco": "Çekiç",
+      "explicacion": "El martillo tiene cabeza y mango.",
+      "imagenClave": "openmoji_martillo",
+      "opciones": [
+        {
+          "id": "martillo_a",
+          "textoEspanol": "Martillo"
+        },
+        {
+          "id": "martillo_b",
+          "textoEspanol": "Cebolla"
+        }
+      ],
+      "respuestaEsperadaId": "martillo_a",
+      "fuentes": [
+        "https://dle.rae.es/martillo",
+        "https://sozluk.gov.tr/gts?ara=%C3%A7eki%C3%A7"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "hacha",
+      "textoEspanol": "Hacha",
+      "apoyoTurco": "Balta",
+      "explicacion": "El hacha tiene una hoja de acero.",
+      "imagenClave": "openmoji_hacha",
+      "opciones": [
+        {
+          "id": "hacha_a",
+          "textoEspanol": "Ajo"
+        },
+        {
+          "id": "hacha_b",
+          "textoEspanol": "Hacha"
+        }
+      ],
+      "respuestaEsperadaId": "hacha_b",
+      "fuentes": [
+        "https://dle.rae.es/hacha",
+        "https://sozluk.gov.tr/gts?ara=balta"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "destornillador",
+      "textoEspanol": "Destornillador",
+      "apoyoTurco": "Tornavida",
+      "explicacion": "El destornillador puede ser de hierro.",
+      "imagenClave": "openmoji_destornillador",
+      "opciones": [
+        {
+          "id": "destornillador_a",
+          "textoEspanol": "Destornillador"
+        },
+        {
+          "id": "destornillador_b",
+          "textoEspanol": "Coco"
+        }
+      ],
+      "respuestaEsperadaId": "destornillador_a",
+      "fuentes": [
+        "https://dle.rae.es/destornillador",
+        "https://sozluk.gov.tr/gts?ara=tornavida"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "serrucho",
+      "textoEspanol": "Serrucho",
+      "apoyoTurco": "Testere",
+      "explicacion": "El serrucho tiene una hoja ancha.",
+      "imagenClave": "openmoji_serrucho",
+      "opciones": [
+        {
+          "id": "serrucho_a",
+          "textoEspanol": "Montaña"
+        },
+        {
+          "id": "serrucho_b",
+          "textoEspanol": "Serrucho"
+        }
+      ],
+      "respuestaEsperadaId": "serrucho_b",
+      "fuentes": [
+        "https://dle.rae.es/serrucho",
+        "https://sozluk.gov.tr/gts?ara=testere",
+        "https://dle.rae.es/sierra"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica",
+      "observacionLexica": "Testere es apoyo general para sierra, no traducción exclusiva del subtipo serrucho."
+    },
+    {
+      "palabraId": "escalera",
+      "textoEspanol": "Escalera",
+      "apoyoTurco": "Merdiven",
+      "explicacion": "La escalera de mano es portátil.",
+      "imagenClave": "openmoji_escalera",
+      "opciones": [
+        {
+          "id": "escalera_a",
+          "textoEspanol": "Escalera"
+        },
+        {
+          "id": "escalera_b",
+          "textoEspanol": "Volcán"
+        }
+      ],
+      "respuestaEsperadaId": "escalera_a",
+      "fuentes": [
+        "https://dle.rae.es/escalera",
+        "https://sozluk.gov.tr/gts?ara=merdiven"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica",
+      "observacionLexica": "Merdiven es apoyo general: la imagen y frase seleccionan escalera de mano portátil."
+    },
+    {
+      "palabraId": "ampolleta",
+      "textoEspanol": "Ampolleta",
+      "apoyoTurco": "Ampul",
+      "explicacion": "La ampolleta es una bombilla eléctrica.",
+      "imagenClave": "openmoji_ampolleta",
+      "opciones": [
+        {
+          "id": "ampolleta_a",
+          "textoEspanol": "Isla"
+        },
+        {
+          "id": "ampolleta_b",
+          "textoEspanol": "Ampolleta"
+        }
+      ],
+      "respuestaEsperadaId": "ampolleta_b",
+      "fuentes": [
+        "https://dle.rae.es/ampolleta",
+        "https://sozluk.gov.tr/gts?ara=ampul",
+        "https://dle.rae.es/bombilla",
+        "https://www.asale.org/damer/bombilla"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica",
+      "observacionLexica": "Sentido chileno de bombilla eléctrica; no ampolla de cristal ni utensilio para sorber."
+    },
+    {
+      "palabraId": "pila",
+      "textoEspanol": "Pila",
+      "apoyoTurco": "Pil",
+      "explicacion": "La pila transforma energía química en eléctrica.",
+      "imagenClave": "openmoji_pila",
+      "opciones": [
+        {
+          "id": "pila_a",
+          "textoEspanol": "Pila"
+        },
+        {
+          "id": "pila_b",
+          "textoEspanol": "Playa"
+        }
+      ],
+      "respuestaEsperadaId": "pila_a",
+      "fuentes": [
+        "https://dle.rae.es/pila",
+        "https://sozluk.gov.tr/gts?ara=pil"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "enchufe",
+      "textoEspanol": "Enchufe",
+      "apoyoTurco": "Fiş",
+      "explicacion": "El enchufe tiene varillas metálicas.",
+      "imagenClave": "openmoji_enchufe",
+      "opciones": [
+        {
+          "id": "enchufe_a",
+          "textoEspanol": "Desierto"
+        },
+        {
+          "id": "enchufe_b",
+          "textoEspanol": "Enchufe"
+        }
+      ],
+      "respuestaEsperadaId": "enchufe_b",
+      "fuentes": [
+        "https://dle.rae.es/enchufe",
+        "https://sozluk.gov.tr/gts?ara=fi%C5%9F"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "candado",
+      "textoEspanol": "Candado",
+      "apoyoTurco": "Asma kilit",
+      "explicacion": "El candado es una cerradura suelta.",
+      "imagenClave": "openmoji_candado",
+      "opciones": [
+        {
+          "id": "candado_a",
+          "textoEspanol": "Candado"
+        },
+        {
+          "id": "candado_b",
+          "textoEspanol": "Ola"
+        }
+      ],
+      "respuestaEsperadaId": "candado_a",
+      "fuentes": [
+        "https://dle.rae.es/candado",
+        "https://sozluk.gov.tr/gts?ara=asma%20kilit"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "reloj",
+      "textoEspanol": "Reloj",
+      "apoyoTurco": "Saat",
+      "explicacion": "El reloj mide el tiempo.",
+      "imagenClave": "openmoji_reloj",
+      "opciones": [
+        {
+          "id": "reloj_a",
+          "textoEspanol": "Nieve"
+        },
+        {
+          "id": "reloj_b",
+          "textoEspanol": "Reloj"
+        }
+      ],
+      "respuestaEsperadaId": "reloj_b",
+      "fuentes": [
+        "https://dle.rae.es/reloj",
+        "https://sozluk.gov.tr/gts?ara=saat",
+        "https://sozluk.gov.tr/gts?ara=kol%20saati"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "huevo",
+      "textoEspanol": "Huevo",
+      "apoyoTurco": "Yumurta",
+      "explicacion": "El huevo de ave tiene cáscara.",
+      "imagenClave": "openmoji_huevo",
+      "opciones": [
+        {
+          "id": "huevo_a",
+          "textoEspanol": "Huevo"
+        },
+        {
+          "id": "huevo_b",
+          "textoEspanol": "Lluvia"
+        }
+      ],
+      "respuestaEsperadaId": "huevo_a",
+      "fuentes": [
+        "https://dle.rae.es/huevo",
+        "https://sozluk.gov.tr/gts?ara=yumurta",
+        "https://dle.rae.es/c%C3%A1scara"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "leche",
+      "textoEspanol": "Leche",
+      "apoyoTurco": "Süt",
+      "explicacion": "La leche es un líquido.",
+      "imagenClave": "openmoji_leche",
+      "opciones": [
+        {
+          "id": "leche_a",
+          "textoEspanol": "Rayo"
+        },
+        {
+          "id": "leche_b",
+          "textoEspanol": "Leche"
+        }
+      ],
+      "respuestaEsperadaId": "leche_b",
+      "fuentes": [
+        "https://dle.rae.es/leche",
+        "https://sozluk.gov.tr/gts?ara=s%C3%BCt"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "mantequilla",
+      "textoEspanol": "Mantequilla",
+      "apoyoTurco": "Tereyağı",
+      "explicacion": "La mantequilla se obtiene de la leche.",
+      "imagenClave": "openmoji_mantequilla",
+      "opciones": [
+        {
+          "id": "mantequilla_a",
+          "textoEspanol": "Mantequilla"
+        },
+        {
+          "id": "mantequilla_b",
+          "textoEspanol": "Planeta"
+        }
+      ],
+      "respuestaEsperadaId": "mantequilla_a",
+      "fuentes": [
+        "https://dle.rae.es/mantequilla",
+        "https://sozluk.gov.tr/gts?ara=tereya%C4%9F%C4%B1"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "arroz",
+      "textoEspanol": "Arroz",
+      "apoyoTurco": "Pirinç",
+      "explicacion": "El arroz se usa como alimento.",
+      "imagenClave": "openmoji_arroz",
+      "opciones": [
+        {
+          "id": "arroz_a",
+          "textoEspanol": "Zorro"
+        },
+        {
+          "id": "arroz_b",
+          "textoEspanol": "Arroz"
+        }
+      ],
+      "respuestaEsperadaId": "arroz_b",
+      "fuentes": [
+        "https://dle.rae.es/arroz",
+        "https://sozluk.gov.tr/gts?ara=pirin%C3%A7",
+        "https://sozluk.gov.tr/gts?ara=pilav"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica",
+      "observacionLexica": "Pirinç como grano alimentario, no equivalencia irrestricta con el plato pilav ni con arroz siempre cocido."
+    },
+    {
+      "palabraId": "maiz",
+      "textoEspanol": "Maíz",
+      "apoyoTurco": "Mısır",
+      "explicacion": "El maíz produce mazorcas.",
+      "imagenClave": "openmoji_maiz",
+      "opciones": [
+        {
+          "id": "maiz_a",
+          "textoEspanol": "Maíz"
+        },
+        {
+          "id": "maiz_b",
+          "textoEspanol": "Lobo"
+        }
+      ],
+      "respuestaEsperadaId": "maiz_a",
+      "fuentes": [
+        "https://dle.rae.es/ma%C3%ADz",
+        "https://sozluk.gov.tr/gts?ara=m%C4%B1s%C4%B1r"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pimiento",
+      "textoEspanol": "Pimiento",
+      "apoyoTurco": "Dolmalık biber",
+      "explicacion": "El pimiento tiene muchas semillas.",
+      "imagenClave": "openmoji_pimiento",
+      "opciones": [
+        {
+          "id": "pimiento_a",
+          "textoEspanol": "Oso"
+        },
+        {
+          "id": "pimiento_b",
+          "textoEspanol": "Pimiento"
+        }
+      ],
+      "respuestaEsperadaId": "pimiento_b",
+      "fuentes": [
+        "https://dle.rae.es/pimiento",
+        "https://sozluk.gov.tr/gts?ara=dolmal%C4%B1k%20biber",
+        "https://sozluk.gov.tr/gts?ara=dolma%20biber"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "berenjena",
+      "textoEspanol": "Berenjena",
+      "apoyoTurco": "Patlıcan",
+      "explicacion": "La berenjena tiene piel brillante.",
+      "imagenClave": "openmoji_berenjena",
+      "opciones": [
+        {
+          "id": "berenjena_a",
+          "textoEspanol": "Berenjena"
+        },
+        {
+          "id": "berenjena_b",
+          "textoEspanol": "Panda"
+        }
+      ],
+      "respuestaEsperadaId": "berenjena_a",
+      "fuentes": [
+        "https://dle.rae.es/berenjena",
+        "https://sozluk.gov.tr/gts?ara=patl%C4%B1can"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "cebolla",
+      "textoEspanol": "Cebolla",
+      "apoyoTurco": "Soğan",
+      "explicacion": "La cebolla tiene capas.",
+      "imagenClave": "openmoji_cebolla",
+      "opciones": [
+        {
+          "id": "cebolla_a",
+          "textoEspanol": "Koala"
+        },
+        {
+          "id": "cebolla_b",
+          "textoEspanol": "Cebolla"
+        }
+      ],
+      "respuestaEsperadaId": "cebolla_b",
+      "fuentes": [
+        "https://dle.rae.es/cebolla",
+        "https://sozluk.gov.tr/gts?ara=so%C4%9Fan"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "ajo",
+      "textoEspanol": "Ajo",
+      "apoyoTurco": "Sarımsak",
+      "explicacion": "La cabeza de ajo tiene dientes.",
+      "imagenClave": "openmoji_ajo",
+      "opciones": [
+        {
+          "id": "ajo_a",
+          "textoEspanol": "Ajo"
+        },
+        {
+          "id": "ajo_b",
+          "textoEspanol": "Pingüino"
+        }
+      ],
+      "respuestaEsperadaId": "ajo_a",
+      "fuentes": [
+        "https://dle.rae.es/ajo",
+        "https://sozluk.gov.tr/gts?ara=sar%C4%B1msak",
+        "https://dle.rae.es/cabeza",
+        "https://dle.rae.es/diente"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "coco",
+      "textoEspanol": "Coco",
+      "apoyoTurco": "Hindistan cevizi",
+      "explicacion": "El coco tiene pulpa blanca.",
+      "imagenClave": "openmoji_coco",
+      "opciones": [
+        {
+          "id": "coco_a",
+          "textoEspanol": "Delfín"
+        },
+        {
+          "id": "coco_b",
+          "textoEspanol": "Coco"
+        }
+      ],
+      "respuestaEsperadaId": "coco_b",
+      "fuentes": [
+        "https://dle.rae.es/coco",
+        "https://sozluk.gov.tr/gts?ara=Hindistan%20cevizi"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "montana",
+      "textoEspanol": "Montaña",
+      "apoyoTurco": "Dağ",
+      "explicacion": "La montaña es una elevación natural.",
+      "imagenClave": "openmoji_montana",
+      "opciones": [
+        {
+          "id": "montana_a",
+          "textoEspanol": "Montaña"
+        },
+        {
+          "id": "montana_b",
+          "textoEspanol": "Ballena"
+        }
+      ],
+      "respuestaEsperadaId": "montana_a",
+      "fuentes": [
+        "https://dle.rae.es/monta%C3%B1a",
+        "https://sozluk.gov.tr/gts?ara=da%C4%9F"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "volcan",
+      "textoEspanol": "Volcán",
+      "apoyoTurco": "Yanardağ",
+      "explicacion": "Un volcán puede expulsar lava.",
+      "imagenClave": "openmoji_volcan",
+      "opciones": [
+        {
+          "id": "volcan_a",
+          "textoEspanol": "Tiburón"
+        },
+        {
+          "id": "volcan_b",
+          "textoEspanol": "Volcán"
+        }
+      ],
+      "respuestaEsperadaId": "volcan_b",
+      "fuentes": [
+        "https://dle.rae.es/volc%C3%A1n",
+        "https://sozluk.gov.tr/gts?ara=yanarda%C4%9F",
+        "https://dle.rae.es/lava",
+        "https://sozluk.gov.tr/gts?ara=lav"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "isla",
+      "textoEspanol": "Isla",
+      "apoyoTurco": "Ada",
+      "explicacion": "La isla está rodeada de agua.",
+      "imagenClave": "openmoji_isla",
+      "opciones": [
+        {
+          "id": "isla_a",
+          "textoEspanol": "Isla"
+        },
+        {
+          "id": "isla_b",
+          "textoEspanol": "Pulpo"
+        }
+      ],
+      "respuestaEsperadaId": "isla_a",
+      "fuentes": [
+        "https://dle.rae.es/isla",
+        "https://sozluk.gov.tr/gts?ara=ada"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "playa",
+      "textoEspanol": "Playa",
+      "apoyoTurco": "Plaj",
+      "explicacion": "La playa puede tener arena.",
+      "imagenClave": "openmoji_playa",
+      "opciones": [
+        {
+          "id": "playa_a",
+          "textoEspanol": "Guitarra"
+        },
+        {
+          "id": "playa_b",
+          "textoEspanol": "Playa"
+        }
+      ],
+      "respuestaEsperadaId": "playa_b",
+      "fuentes": [
+        "https://dle.rae.es/playa",
+        "https://sozluk.gov.tr/gts?ara=plaj"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "desierto",
+      "textoEspanol": "Desierto",
+      "apoyoTurco": "Çöl",
+      "explicacion": "En el desierto llueve poco.",
+      "imagenClave": "openmoji_desierto",
+      "opciones": [
+        {
+          "id": "desierto_a",
+          "textoEspanol": "Desierto"
+        },
+        {
+          "id": "desierto_b",
+          "textoEspanol": "Tambor"
+        }
+      ],
+      "respuestaEsperadaId": "desierto_a",
+      "fuentes": [
+        "https://dle.rae.es/desierto",
+        "https://sozluk.gov.tr/gts?ara=%C3%A7%C3%B6l",
+        "https://pubs.usgs.gov/gip/deserts/features/"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "ola",
+      "textoEspanol": "Ola",
+      "apoyoTurco": "Dalga",
+      "explicacion": "La ola se forma en el agua.",
+      "imagenClave": "openmoji_ola",
+      "opciones": [
+        {
+          "id": "ola_a",
+          "textoEspanol": "Trompeta"
+        },
+        {
+          "id": "ola_b",
+          "textoEspanol": "Ola"
+        }
+      ],
+      "respuestaEsperadaId": "ola_b",
+      "fuentes": [
+        "https://dle.rae.es/ola",
+        "https://sozluk.gov.tr/gts?ara=dalga"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "nieve",
+      "textoEspanol": "Nieve",
+      "apoyoTurco": "Kar",
+      "explicacion": "La nieve cae en copos.",
+      "imagenClave": "openmoji_nieve",
+      "opciones": [
+        {
+          "id": "nieve_a",
+          "textoEspanol": "Nieve"
+        },
+        {
+          "id": "nieve_b",
+          "textoEspanol": "Violín"
+        }
+      ],
+      "respuestaEsperadaId": "nieve_a",
+      "fuentes": [
+        "https://dle.rae.es/nieve",
+        "https://sozluk.gov.tr/gts?ara=kar"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "lluvia",
+      "textoEspanol": "Lluvia",
+      "apoyoTurco": "Yağmur",
+      "explicacion": "La lluvia cae de las nubes.",
+      "imagenClave": "openmoji_lluvia",
+      "opciones": [
+        {
+          "id": "lluvia_a",
+          "textoEspanol": "Saxofón"
+        },
+        {
+          "id": "lluvia_b",
+          "textoEspanol": "Lluvia"
+        }
+      ],
+      "respuestaEsperadaId": "lluvia_b",
+      "fuentes": [
+        "https://dle.rae.es/lluvia",
+        "https://sozluk.gov.tr/gts?ara=ya%C4%9Fmur"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "rayo",
+      "textoEspanol": "Rayo",
+      "apoyoTurco": "yıldırım",
+      "explicacion": "El rayo es una descarga eléctrica.",
+      "imagenClave": "openmoji_rayo",
+      "opciones": [
+        {
+          "id": "rayo_a",
+          "textoEspanol": "Rayo"
+        },
+        {
+          "id": "rayo_b",
+          "textoEspanol": "Teléfono"
+        }
+      ],
+      "respuestaEsperadaId": "rayo_a",
+      "fuentes": [
+        "https://dle.rae.es/rayo",
+        "https://sozluk.gov.tr/gts?ara=y%C4%B1ld%C4%B1r%C4%B1m",
+        "https://sozluk.gov.tr/gts?ara=%C5%9Fim%C5%9Fek",
+        "https://openmoji.org/library/emoji-26A1/"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica",
+      "observacionLexica": "yıldırım en sentido nube-tierra, no el nombre de distrito ni equivalencia de todos los sentidos de rayo; no confundir con şimşek/luz."
+    },
+    {
+      "palabraId": "planeta",
+      "textoEspanol": "Planeta",
+      "apoyoTurco": "Gezegen",
+      "explicacion": "Un planeta es un cuerpo celeste.",
+      "imagenClave": "openmoji_planeta",
+      "opciones": [
+        {
+          "id": "planeta_a",
+          "textoEspanol": "Televisor"
+        },
+        {
+          "id": "planeta_b",
+          "textoEspanol": "Planeta"
+        }
+      ],
+      "respuestaEsperadaId": "planeta_b",
+      "fuentes": [
+        "https://dle.rae.es/planeta",
+        "https://sozluk.gov.tr/gts?ara=gezegen",
+        "https://www.iau.org/IAU/Iau/News/PR2006/iau-2006-general-assembly-resolution-votes.aspx"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica",
+      "observacionLexica": "No se copia lista de Plutón ni se generalizan anillos o superficie sólida."
+    },
+    {
+      "palabraId": "zorro",
+      "textoEspanol": "Zorro",
+      "apoyoTurco": "Tilki",
+      "explicacion": "El zorro tiene el hocico alargado.",
+      "imagenClave": "openmoji_zorro",
+      "opciones": [
+        {
+          "id": "zorro_a",
+          "textoEspanol": "Zorro"
+        },
+        {
+          "id": "zorro_b",
+          "textoEspanol": "Radio"
+        }
+      ],
+      "respuestaEsperadaId": "zorro_a",
+      "fuentes": [
+        "https://dle.rae.es/zorro",
+        "https://sozluk.gov.tr/gts?ara=tilki"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "lobo",
+      "textoEspanol": "Lobo",
+      "apoyoTurco": "Kurt",
+      "explicacion": "El lobo tiene el hocico puntiagudo.",
+      "imagenClave": "openmoji_lobo",
+      "opciones": [
+        {
+          "id": "lobo_a",
+          "textoEspanol": "Cámara"
+        },
+        {
+          "id": "lobo_b",
+          "textoEspanol": "Lobo"
+        }
+      ],
+      "respuestaEsperadaId": "lobo_b",
+      "fuentes": [
+        "https://dle.rae.es/lobo",
+        "https://sozluk.gov.tr/gts?ara=kurt"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "oso",
+      "textoEspanol": "Oso",
+      "apoyoTurco": "Ayı",
+      "explicacion": "El oso tiene garras.",
+      "imagenClave": "openmoji_oso",
+      "opciones": [
+        {
+          "id": "oso_a",
+          "textoEspanol": "Oso"
+        },
+        {
+          "id": "oso_b",
+          "textoEspanol": "Maleta"
+        }
+      ],
+      "respuestaEsperadaId": "oso_a",
+      "fuentes": [
+        "https://dle.rae.es/oso",
+        "https://sozluk.gov.tr/gts?ara=ay%C4%B1"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "panda",
+      "textoEspanol": "Panda",
+      "apoyoTurco": "Panda",
+      "explicacion": "El panda es un mamífero.",
+      "imagenClave": "openmoji_panda",
+      "opciones": [
+        {
+          "id": "panda_a",
+          "textoEspanol": "Ojo"
+        },
+        {
+          "id": "panda_b",
+          "textoEspanol": "Panda"
+        }
+      ],
+      "respuestaEsperadaId": "panda_b",
+      "fuentes": [
+        "https://dle.rae.es/panda",
+        "https://sozluk.gov.tr/gts?ara=panda"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "koala",
+      "textoEspanol": "Koala",
+      "apoyoTurco": "Koala",
+      "explicacion": "El koala es un marsupial.",
+      "imagenClave": "openmoji_koala",
+      "opciones": [
+        {
+          "id": "koala_a",
+          "textoEspanol": "Koala"
+        },
+        {
+          "id": "koala_b",
+          "textoEspanol": "Oreja"
+        }
+      ],
+      "respuestaEsperadaId": "koala_a",
+      "fuentes": [
+        "https://dle.rae.es/koala",
+        "https://sozluk.gov.tr/gts?ara=koala",
+        "https://australiazoo.com.au/wildlife/our-animals/koalas/"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pinguino",
+      "textoEspanol": "Pingüino",
+      "apoyoTurco": "Penguen",
+      "explicacion": "El pingüino es un ave.",
+      "imagenClave": "openmoji_pinguino",
+      "opciones": [
+        {
+          "id": "pinguino_a",
+          "textoEspanol": "Nariz"
+        },
+        {
+          "id": "pinguino_b",
+          "textoEspanol": "Pingüino"
+        }
+      ],
+      "respuestaEsperadaId": "pinguino_b",
+      "fuentes": [
+        "https://dle.rae.es/ping%C3%BCino",
+        "https://sozluk.gov.tr/gts?ara=penguen"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "delfin",
+      "textoEspanol": "Delfín",
+      "apoyoTurco": "Yunus",
+      "explicacion": "El delfín es un mamífero.",
+      "imagenClave": "openmoji_delfin",
+      "opciones": [
+        {
+          "id": "delfin_a",
+          "textoEspanol": "Delfín"
+        },
+        {
+          "id": "delfin_b",
+          "textoEspanol": "Boca"
+        }
+      ],
+      "respuestaEsperadaId": "delfin_a",
+      "fuentes": [
+        "https://dle.rae.es/delf%C3%ADn",
+        "https://sozluk.gov.tr/gts?ara=yunus"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "ballena",
+      "textoEspanol": "Ballena",
+      "apoyoTurco": "Balina",
+      "explicacion": "La ballena es un mamífero.",
+      "imagenClave": "openmoji_ballena",
+      "opciones": [
+        {
+          "id": "ballena_a",
+          "textoEspanol": "Lengua"
+        },
+        {
+          "id": "ballena_b",
+          "textoEspanol": "Ballena"
+        }
+      ],
+      "respuestaEsperadaId": "ballena_b",
+      "fuentes": [
+        "https://dle.rae.es/ballena",
+        "https://sozluk.gov.tr/gts?ara=balina"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "tiburon",
+      "textoEspanol": "Tiburón",
+      "apoyoTurco": "Köpek balığı",
+      "explicacion": "El tiburón es un pez.",
+      "imagenClave": "openmoji_tiburon",
+      "opciones": [
+        {
+          "id": "tiburon_a",
+          "textoEspanol": "Tiburón"
+        },
+        {
+          "id": "tiburon_b",
+          "textoEspanol": "Diente"
+        }
+      ],
+      "respuestaEsperadaId": "tiburon_a",
+      "fuentes": [
+        "https://dle.rae.es/tibur%C3%B3n",
+        "https://sozluk.gov.tr/gts?ara=k%C3%B6pek%20bal%C4%B1%C4%9F%C4%B1"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pulpo",
+      "textoEspanol": "Pulpo",
+      "apoyoTurco": "Ahtapot",
+      "explicacion": "El pulpo es un molusco.",
+      "imagenClave": "openmoji_pulpo",
+      "opciones": [
+        {
+          "id": "pulpo_a",
+          "textoEspanol": "Mano"
+        },
+        {
+          "id": "pulpo_b",
+          "textoEspanol": "Pulpo"
+        }
+      ],
+      "respuestaEsperadaId": "pulpo_b",
+      "fuentes": [
+        "https://dle.rae.es/pulpo",
+        "https://sozluk.gov.tr/gts?ara=ahtapot",
+        "https://www.horniman.ac.uk/story/fact-file-octopus/"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica",
+      "observacionLexica": "Frase final molusco verificada en DLE: el icono estilizado no exige contar brazos; no se traslada Sepia de la remisión TDK."
+    },
+    {
+      "palabraId": "guitarra",
+      "textoEspanol": "Guitarra",
+      "apoyoTurco": "Gitar",
+      "explicacion": "La guitarra tiene cuerdas.",
+      "imagenClave": "openmoji_guitarra",
+      "opciones": [
+        {
+          "id": "guitarra_a",
+          "textoEspanol": "Guitarra"
+        },
+        {
+          "id": "guitarra_b",
+          "textoEspanol": "Pie"
+        }
+      ],
+      "respuestaEsperadaId": "guitarra_a",
+      "fuentes": [
+        "https://dle.rae.es/guitarra",
+        "https://sozluk.gov.tr/gts?ara=gitar"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "tambor",
+      "textoEspanol": "Tambor",
+      "apoyoTurco": "Trampet",
+      "explicacion": "El tambor es de percusión.",
+      "imagenClave": "openmoji_tambor",
+      "opciones": [
+        {
+          "id": "tambor_a",
+          "textoEspanol": "Pierna"
+        },
+        {
+          "id": "tambor_b",
+          "textoEspanol": "Tambor"
+        }
+      ],
+      "respuestaEsperadaId": "tambor_b",
+      "fuentes": [
+        "https://dle.rae.es/tambor",
+        "https://sozluk.gov.tr/gts?ara=trampet",
+        "https://sozluk.gov.tr/gts?ara=davul"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica",
+      "observacionLexica": "Trampet para el subtipo pequeño con palillos representado, no todo tambor."
+    },
+    {
+      "palabraId": "trompeta",
+      "textoEspanol": "Trompeta",
+      "apoyoTurco": "Trompet",
+      "explicacion": "La trompeta es de viento.",
+      "imagenClave": "openmoji_trompeta",
+      "opciones": [
+        {
+          "id": "trompeta_a",
+          "textoEspanol": "Trompeta"
+        },
+        {
+          "id": "trompeta_b",
+          "textoEspanol": "Brazo"
+        }
+      ],
+      "respuestaEsperadaId": "trompeta_a",
+      "fuentes": [
+        "https://dle.rae.es/trompeta",
+        "https://sozluk.gov.tr/gts?ara=trompet"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "violin",
+      "textoEspanol": "Violín",
+      "apoyoTurco": "Keman",
+      "explicacion": "El violín tiene cuatro cuerdas.",
+      "imagenClave": "openmoji_violin",
+      "opciones": [
+        {
+          "id": "violin_a",
+          "textoEspanol": "Martillo"
+        },
+        {
+          "id": "violin_b",
+          "textoEspanol": "Violín"
+        }
+      ],
+      "respuestaEsperadaId": "violin_b",
+      "fuentes": [
+        "https://dle.rae.es/viol%C3%ADn",
+        "https://sozluk.gov.tr/gts?ara=keman"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "saxofon",
+      "textoEspanol": "Saxofón",
+      "apoyoTurco": "Saksafon",
+      "explicacion": "El saxofón es de viento.",
+      "imagenClave": "openmoji_saxofon",
+      "opciones": [
+        {
+          "id": "saxofon_a",
+          "textoEspanol": "Saxofón"
+        },
+        {
+          "id": "saxofon_b",
+          "textoEspanol": "Hacha"
+        }
+      ],
+      "respuestaEsperadaId": "saxofon_a",
+      "fuentes": [
+        "https://dle.rae.es/saxof%C3%B3n",
+        "https://sozluk.gov.tr/gts?ara=saksafon",
+        "https://dle.rae.es/sax%C3%B3fono"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "telefono",
+      "textoEspanol": "Teléfono",
+      "apoyoTurco": "Telefon",
+      "explicacion": "El teléfono permite hablar a distancia.",
+      "imagenClave": "openmoji_telefono",
+      "opciones": [
+        {
+          "id": "telefono_a",
+          "textoEspanol": "Destornillador"
+        },
+        {
+          "id": "telefono_b",
+          "textoEspanol": "Teléfono"
+        }
+      ],
+      "respuestaEsperadaId": "telefono_b",
+      "fuentes": [
+        "https://dle.rae.es/tel%C3%A9fono",
+        "https://sozluk.gov.tr/gts?ara=telefon"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "televisor",
+      "textoEspanol": "Televisor",
+      "apoyoTurco": "Televizyon",
+      "explicacion": "El televisor muestra imágenes.",
+      "imagenClave": "openmoji_televisor",
+      "opciones": [
+        {
+          "id": "televisor_a",
+          "textoEspanol": "Televisor"
+        },
+        {
+          "id": "televisor_b",
+          "textoEspanol": "Serrucho"
+        }
+      ],
+      "respuestaEsperadaId": "televisor_a",
+      "fuentes": [
+        "https://dle.rae.es/televisor",
+        "https://sozluk.gov.tr/gts?ara=televizyon",
+        "https://dle.rae.es/televisi%C3%B3n"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "radio",
+      "textoEspanol": "Radio",
+      "apoyoTurco": "Radyo",
+      "explicacion": "La radio recibe emisiones.",
+      "imagenClave": "openmoji_radio",
+      "opciones": [
+        {
+          "id": "radio_a",
+          "textoEspanol": "Escalera"
+        },
+        {
+          "id": "radio_b",
+          "textoEspanol": "Radio"
+        }
+      ],
+      "respuestaEsperadaId": "radio_b",
+      "fuentes": [
+        "https://dle.rae.es/radio",
+        "https://sozluk.gov.tr/gts?ara=radyo",
+        "https://dle.rae.es/radiorreceptor"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "camara",
+      "textoEspanol": "Cámara",
+      "apoyoTurco": "Fotoğraf makinesi",
+      "explicacion": "La cámara sirve para hacer fotografías.",
+      "imagenClave": "openmoji_camara",
+      "opciones": [
+        {
+          "id": "camara_a",
+          "textoEspanol": "Cámara"
+        },
+        {
+          "id": "camara_b",
+          "textoEspanol": "Ampolleta"
+        }
+      ],
+      "respuestaEsperadaId": "camara_a",
+      "fuentes": [
+        "https://dle.rae.es/c%C3%A1mara",
+        "https://sozluk.gov.tr/gts?ara=foto%C4%9Fraf%20makinesi"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "maleta",
+      "textoEspanol": "Maleta",
+      "apoyoTurco": "Bavul",
+      "explicacion": "La maleta transporta ropa.",
+      "imagenClave": "openmoji_maleta",
+      "opciones": [
+        {
+          "id": "maleta_a",
+          "textoEspanol": "Pila"
+        },
+        {
+          "id": "maleta_b",
+          "textoEspanol": "Maleta"
+        }
+      ],
+      "respuestaEsperadaId": "maleta_b",
+      "fuentes": [
+        "https://dle.rae.es/maleta",
+        "https://sozluk.gov.tr/gts?ara=bavul"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    }
+  ]
+}

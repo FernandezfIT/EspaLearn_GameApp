@@ -1,0 +1,28 @@
+{
+  "fechaLocal": "2026-11-26",
+  "alcance": "alcance-logica-v1.json",
+  "fuentesIncluidas": 46,
+  "fuentesExcluidasConMotivo": 23,
+  "minimoLineasPorCiento": 80,
+  "ramasSinUmbral": true,
+  "unitarias": {
+    "tests": 193,
+    "lineasCubiertas": 1282,
+    "lineasTotales": 1832,
+    "ramasCubiertas": 764,
+    "ramasTotales": 1336,
+    "cumple80Lineas": false
+  },
+  "combinadaJVMmasAndroid5556": {
+    "testsInstrumentados": 21,
+    "lineasCubiertas": 1632,
+    "lineasTotales": 1832,
+    "ramasCubiertas": 910,
+    "ramasTotales": 1336,
+    "cumple80Lineas": true
+  },
+  "aceptacionDocenteDeCombinacion": false,
+  "soloUnitarias80Pendiente": true,
+  "noEquivaleAEntrega": true,
+  "informe": "../docs/cobertura-logica-movil.md"
+}

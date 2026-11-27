@@ -15,14 +15,14 @@ import kotlinx.coroutines.CancellationException
 interface VerticalRepository {
     suspend fun preferencias(): PreferenciasUsuarioEv3
     suspend fun cargar(): EstadoVertical
-    suspend fun preparar(): SesionPreparada
+    suspend fun preparar(tipo: TipoRecorrido = TipoRecorrido.NORMAL): SesionPreparada
     suspend fun confirmar(preparada: SesionPreparada, resultados: List<ResultadoPalabra>): RecorridoEv3
     suspend fun descartar(recorridoId: String): DescarteRecorrido
     suspend fun solicitarFeedback(recorridoId: String, etapa: Etapa): FraseFeedbackEv3
     suspend fun consultarFeedback(recorridoId: String, etapa: Etapa): FraseFeedbackEv3
     suspend fun aplicarMarco(aplicado: Boolean)
 }
-data class EstadoVertical(val recorrido: RecorridoEv3?, val progreso: ProgresoEv3)
+data class EstadoVertical(val recorrido: RecorridoEv3?, val progreso: ProgresoEv3, val mapa: MapaRecorridos? = null)
 data class SesionPreparada(val recorrido: RecorridoEv3, val etapa: Etapa, val unidades: List<Unidad>)
 
 sealed interface DescarteRecorrido {
@@ -45,33 +45,51 @@ class VerticalRepositoryReal(
 
     override suspend fun cargar(): EstadoVertical = operacion {
         val info = preferencias()
-        val progreso = api.progreso(info.aprendizId, version).validar()
-        val activo = leerActivo(info.aprendizId)
-        val recuperado = prefs.inicioPendiente()?.let { consultarInicio(info.aprendizId, it) }
-        val recorrido = activo ?: recuperado ?: info.ultimoRecorridoId?.let { id ->
-            obtenerSiDisponible(info.aprendizId, id).also { if (it == null) prefs.olvidarSiCoincide(id) }
+        // Reconciliar la clave exacta antes de leer la instantánea; no enviar un POST por cargar Inicio.
+        prefs.inicioConTipo()?.let { consultarInicio(info.aprendizId, it.solicitudId, it.tipo) }
+        val mapa = try { api.mapa(info.aprendizId, version).validar() }
+        catch (error: HttpException) {
+            if (error.code() == 404) throw FalloOperacionEv3("El servidor no ofrece el mapa. Comprueba que el backend esté actualizado.", error)
+            throw error
         }
-        recorrido?.let { require(it.versionCatalogo == version) }
-        return@operacion EstadoVertical(recorrido, progreso)
+        require(mapa.versionCatalogo == version)
+        require((mapa.bloques.mapNotNull { it.asignacion } + listOfNotNull(mapa.repasoActivo))
+            .flatMap { it.palabras }.all { it.imagenClave in imagenesDisponibles })
+        val recorrido = mapa.activo?.recorrido ?: prefs.leer().ultimoRecorridoId?.let { id ->
+            // Consultar un nodo histórico no cambia la referencia del último recorrido.
+            mapa.bloques.mapNotNull { it.asignacion?.recorrido }.find { it.recorridoId == id }
+                ?: obtenerSiDisponible(info.aprendizId, id, permitirCompletadoHistorico = true)
+                    .also { if (it == null) prefs.olvidarSiCoincide(id) }
+        }
+        // Tras un descarte externo confirmado, el último ID puede ya no existir.
+        // Resumen sigue accesible mediante un completado REAL del mapa, sin escribir otra referencia.
+        val consultable = recorrido ?: mapa.bloques.lastOrNull {
+            it.estado == EstadoBloqueMapa.COMPLETADO
+        }?.asignacion?.recorrido
+        return@operacion EstadoVertical(consultable, mapa.progreso, mapa)
     }
 
     // Preparación: recuperar antes de crear; la caché sólo es válida por ID y versión completos.
-    override suspend fun preparar(): SesionPreparada = operacion {
+    override suspend fun preparar(tipo: TipoRecorrido): SesionPreparada = operacion {
         val info = preferencias()
-        val pendiente = prefs.inicioPendiente()
+        val pendiente = prefs.inicioConTipo()
         val recorrido = if (pendiente != null) {
-            consultarInicio(info.aprendizId, pendiente) ?: run {
-                if (prefs.inicioPendiente() != pendiente) {
+            if (pendiente.tipo != tipo) {
+                throw FalloOperacionEv3("Hay un inicio pendiente de otro tipo. Actualiza desde Inicio antes de continuar.")
+            }
+            consultarInicio(info.aprendizId, pendiente.solicitudId, pendiente.tipo) ?: run {
+                if (prefs.inicioConTipo() != pendiente) {
                     throw FalloOperacionEv3("La solicitud anterior ya no está pendiente. Actualiza desde Inicio.")
                 }
-                iniciar(info.aprendizId, pendiente)
+                iniciar(info.aprendizId, pendiente.solicitudId, pendiente.tipo)
             }
         } else {
             leerActivo(info.aprendizId)?.also {
                 require(it.versionCatalogo == version)
+                // Retomar nunca crea otro recorrido ni cambia el tipo de uno ya activo.
                 prefs.recordarRecorrido(it.recorridoId)
             }
-                ?: iniciar(info.aprendizId, prefs.solicitudInicio())
+                ?: iniciar(info.aprendizId, prefs.solicitudInicio(tipo), tipo)
         }
         if (recorrido.estado != EstadoRecorrido.ACTIVO) {
             throw FalloOperacionEv3("El recorrido de la solicitud ya se completó. Actualiza desde Inicio.")
@@ -111,22 +129,22 @@ class VerticalRepositoryReal(
         })
     }
 
-    private suspend fun iniciar(aprendiz: String, solicitud: String): RecorridoEv3 {
-        val recorrido = try { api.crear(aprendiz, InicioDto(solicitud, versionCatalogo = version)).validar() }
+    private suspend fun iniciar(aprendiz: String, solicitud: String, tipo: TipoRecorrido): RecorridoEv3 {
+        val recorrido = try { api.crear(aprendiz, InicioDto(solicitud, tipo.name, version)).validar() }
         catch (error: Exception) {
             if (error is HttpException && error.code() == 409 && codigoRemoto(error) == "SOLICITUD_DESCARTADA") {
                 prefs.resolverInicio(solicitud, null)
                 throw FalloOperacionEv3("Ese inicio fue descartado. Actualiza desde Inicio antes de comenzar otro.")
             }
             if (!resultadoIncierto(error)) throw error
-            return verificarResultado("inicio") { consultarInicio(aprendiz, solicitud) }
+            return verificarResultado("inicio") { consultarInicio(aprendiz, solicitud, tipo) }
         }
-        require(recorrido.versionCatalogo == version && recorrido.tipo == TipoRecorrido.NORMAL)
+        require(recorrido.versionCatalogo == version && recorrido.tipo == tipo)
         prefs.resolverInicio(solicitud, recorrido.recorridoId)
         return recorrido
     }
 
-    private suspend fun consultarInicio(aprendiz: String, solicitud: String): RecorridoEv3? {
+    private suspend fun consultarInicio(aprendiz: String, solicitud: String, tipo: TipoRecorrido): RecorridoEv3? {
         val registro = try { api.consultarInicio(aprendiz, solicitud).validar() }
         catch (error: HttpException) {
             val codigo = codigoRemoto(error)
@@ -137,7 +155,7 @@ class VerticalRepositoryReal(
             }
             throw error
         }
-        require(registro.versionCatalogo == version && registro.tipo == TipoRecorrido.NORMAL)
+        require(registro.versionCatalogo == version && registro.tipo == tipo)
         prefs.resolverInicio(solicitud, registro.recorridoId)
         return registro
     }
@@ -168,7 +186,7 @@ class VerticalRepositoryReal(
             if (!resultadoIncierto(error)) throw error
             verificarResultado("cierre") { consultarCierre(info.aprendizId, recorrido.recorridoId, cuerpo) }
         }
-        require(confirmado.recorridoId == recorrido.recorridoId && confirmado.versionCatalogo == version)
+        require(confirmado.recorridoId == recorrido.recorridoId && confirmado.versionCatalogo == version && confirmado.tipo == recorrido.tipo)
         require(confirmado.palabraIds == recorrido.palabraIds && preparada.etapa in confirmado.etapasConfirmadas)
         return@operacion confirmado
     }
@@ -211,9 +229,14 @@ class VerticalRepositoryReal(
 
     private data class ErrorRemoto(val codigo: String?)
 
-    private suspend fun obtenerSiDisponible(aprendiz: String, id: String): RecorridoEv3? = try {
+    private suspend fun obtenerSiDisponible(aprendiz: String, id: String,
+                                           permitirCompletadoHistorico: Boolean = false): RecorridoEv3? = try {
         api.obtener(aprendiz, id).validar().also {
-            require(it.recorridoId == id && it.versionCatalogo == version)
+            require(it.recorridoId == id)
+            // Resumen conserva también el último REPASO completado de una versión anterior.
+            // No se permite retomar, cerrar ni descartar activos de otra versión por esta excepción.
+            require(it.versionCatalogo == version ||
+                (permitirCompletadoHistorico && it.estado == EstadoRecorrido.COMPLETADO))
         }
     } catch (error: HttpException) {
         // Sólo el 404 de negocio del GET prueba que este recorrido no está disponible.

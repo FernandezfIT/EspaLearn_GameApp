@@ -1,0 +1,150 @@
+{
+  "proyecto": "OpenMoji",
+  "version": "17.0.0",
+  "commit": "f9fc506a3f913be9897ab0181d611d4c910a4104",
+  "licencia": "CC-BY-SA-4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "modificaciones": "Ninguna: PNG originales sin editar.",
+  "imagenes": [
+    {
+      "imagenClave": "openmoji_pan",
+      "codigo": "1F35E",
+      "anotacion": "bread",
+      "autor": "Miriam Vollmeier",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pan.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F35E.png",
+      "sha256": "6d6486d4d63a3feb01b75791dd8592712acd178ca5ee62248d42a4570402d2f5",
+      "bytes": 4182,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_manzana",
+      "codigo": "1F34E",
+      "anotacion": "red apple",
+      "autor": "Liz Bravo",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_manzana.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F34E.png",
+      "sha256": "8534c1bec8bde9d9641656508ab9476ad46acac394bd2de25bc0e6eeca4f5a72",
+      "bytes": 9919,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_pera",
+      "codigo": "1F350",
+      "anotacion": "pear",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pera.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F350.png",
+      "sha256": "af7cb6bc9c4b811eefb39ec1eb066a90537eb8d04021c43cdc7a34e50e2a1f71",
+      "bytes": 8732,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_platano",
+      "codigo": "1F34C",
+      "anotacion": "banana",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_platano.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F34C.png",
+      "sha256": "27bd3c262ba8a9e2b7a96d7f43ef710c7309c3f2773a8c9001b5cafbdf47330b",
+      "bytes": 10005,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_limon",
+      "codigo": "1F34B",
+      "anotacion": "lemon",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_limon.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F34B.png",
+      "sha256": "d2f2bc2bdf10ba4e10f73631cf3ff8a134ce6ebb42b6b5b9e1683ca958d7a1db",
+      "bytes": 8695,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_mandarina",
+      "codigo": "1F34A",
+      "anotacion": "tangerine",
+      "autor": "Liz Bravo",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_mandarina.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F34A.png",
+      "sha256": "76da2e1e6538a571c1a1d80e4a41b3afb7fc67d9d0f68a5d0ca2c8dca9690391",
+      "bytes": 9726,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_zanahoria",
+      "codigo": "1F955",
+      "anotacion": "carrot",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_zanahoria.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F955.png",
+      "sha256": "fe0116d2048b118010126186feb27caccfd8ac5c574163ef13d83de4e265bdf2",
+      "bytes": 8410,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_tomate",
+      "codigo": "1F345",
+      "anotacion": "tomato",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_tomate.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F345.png",
+      "sha256": "a38a4a6ec5a54955ea85df00f2b64025c680bf10412e59a9d8f25d6aee498e96",
+      "bytes": 11072,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_papa",
+      "codigo": "1F954",
+      "anotacion": "potato",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_papa.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F954.png",
+      "sha256": "77dbc9884c062300ea4b3756986d03d9458dce09cd06bad7ceb75960102ff676",
+      "bytes": 8900,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_queso",
+      "codigo": "1F9C0",
+      "anotacion": "cheese wedge",
+      "autor": "Miriam Vollmeier",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_queso.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9C0.png",
+      "sha256": "aeb039f3a4f1f43e3e87001762f42d3253e16796431b4485107309bb21837115",
+      "bytes": 9617,
+      "dimensiones": [
+        618,
+        618
+      ]
+    }
+  ]
+}

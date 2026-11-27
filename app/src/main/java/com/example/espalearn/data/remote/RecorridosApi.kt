@@ -24,6 +24,8 @@ interface RecorridosApi {
                                @Path("etapa") etapa: String): ConfirmacionDto
     @GET("api/v1/aprendices/{aprendiz}/progreso")
     suspend fun progreso(@Path("aprendiz") aprendiz: String, @Query("version") version: String): ProgresoDto
+    @GET("api/v1/aprendices/{aprendiz}/mapa")
+    suspend fun mapa(@Path("aprendiz") aprendiz: String, @Query("version") version: String): MapaDto
     @GET("api/v1/catalogo")
     suspend fun catalogo(@Query("version") version: String): CatalogoDto
 

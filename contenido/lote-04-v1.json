@@ -1,0 +1,738 @@
+{
+  "versionCatalogo": "lote-editorial-04-v1",
+  "estado": "lote_no_activado",
+  "validacionPedagogica": false,
+  "verificacion": "contenido/VERIFICACION-LOTE-04.md",
+  "palabras": [
+    {
+      "palabraId": "elefante",
+      "textoEspanol": "Elefante",
+      "apoyoTurco": "Fil",
+      "explicacion": "El elefante tiene trompa.",
+      "imagenClave": "openmoji_elefante",
+      "opciones": [
+        {
+          "id": "elefante_a",
+          "textoEspanol": "Elefante"
+        },
+        {
+          "id": "elefante_b",
+          "textoEspanol": "Serpiente"
+        }
+      ],
+      "respuestaEsperadaId": "elefante_a",
+      "fuentes": [
+        "https://dle.rae.es/elefante",
+        "https://sozluk.gov.tr/gts?ara=fil"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "jirafa",
+      "textoEspanol": "Jirafa",
+      "apoyoTurco": "Zürafa",
+      "explicacion": "La jirafa tiene el cuello largo.",
+      "imagenClave": "openmoji_jirafa",
+      "opciones": [
+        {
+          "id": "jirafa_a",
+          "textoEspanol": "Mariposa"
+        },
+        {
+          "id": "jirafa_b",
+          "textoEspanol": "Jirafa"
+        }
+      ],
+      "respuestaEsperadaId": "jirafa_b",
+      "fuentes": [
+        "https://dle.rae.es/jirafa",
+        "https://sozluk.gov.tr/gts?ara=z%C3%BCrafa"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "cebra",
+      "textoEspanol": "Cebra",
+      "apoyoTurco": "Zebra",
+      "explicacion": "La cebra tiene rayas.",
+      "imagenClave": "openmoji_cebra",
+      "opciones": [
+        {
+          "id": "cebra_a",
+          "textoEspanol": "Cebra"
+        },
+        {
+          "id": "cebra_b",
+          "textoEspanol": "Abeja"
+        }
+      ],
+      "respuestaEsperadaId": "cebra_a",
+      "fuentes": [
+        "https://dle.rae.es/cebra",
+        "https://sozluk.gov.tr/gts?ara=zebra"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "leon",
+      "textoEspanol": "León",
+      "apoyoTurco": "Aslan",
+      "explicacion": "El león tiene dientes fuertes.",
+      "imagenClave": "openmoji_leon",
+      "opciones": [
+        {
+          "id": "leon_a",
+          "textoEspanol": "Sol"
+        },
+        {
+          "id": "leon_b",
+          "textoEspanol": "León"
+        }
+      ],
+      "respuestaEsperadaId": "leon_b",
+      "fuentes": [
+        "https://dle.rae.es/le%C3%B3n",
+        "https://sozluk.gov.tr/gts?ara=aslan"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "tigre",
+      "textoEspanol": "Tigre",
+      "apoyoTurco": "Kaplan",
+      "explicacion": "El tigre tiene rayas oscuras.",
+      "imagenClave": "openmoji_tigre",
+      "opciones": [
+        {
+          "id": "tigre_a",
+          "textoEspanol": "Tigre"
+        },
+        {
+          "id": "tigre_b",
+          "textoEspanol": "Luna"
+        }
+      ],
+      "respuestaEsperadaId": "tigre_a",
+      "fuentes": [
+        "https://dle.rae.es/tigre",
+        "https://sozluk.gov.tr/gts?ara=kaplan"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "mono",
+      "textoEspanol": "Mono",
+      "apoyoTurco": "Maymun",
+      "explicacion": "El mono es un primate.",
+      "imagenClave": "openmoji_mono",
+      "opciones": [
+        {
+          "id": "mono_a",
+          "textoEspanol": "Estrella"
+        },
+        {
+          "id": "mono_b",
+          "textoEspanol": "Mono"
+        }
+      ],
+      "respuestaEsperadaId": "mono_b",
+      "fuentes": [
+        "https://dle.rae.es/mono",
+        "https://sozluk.gov.tr/gts?ara=maymun"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "tortuga",
+      "textoEspanol": "Tortuga",
+      "apoyoTurco": "Kaplumbağa",
+      "explicacion": "La tortuga tiene un caparazón.",
+      "imagenClave": "openmoji_tortuga",
+      "opciones": [
+        {
+          "id": "tortuga_a",
+          "textoEspanol": "Tortuga"
+        },
+        {
+          "id": "tortuga_b",
+          "textoEspanol": "Nube"
+        }
+      ],
+      "respuestaEsperadaId": "tortuga_a",
+      "fuentes": [
+        "https://dle.rae.es/tortuga",
+        "https://sozluk.gov.tr/gts?ara=kaplumba%C4%9Fa"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "serpiente",
+      "textoEspanol": "Serpiente",
+      "apoyoTurco": "Yılan",
+      "explicacion": "La serpiente no tiene patas.",
+      "imagenClave": "openmoji_serpiente",
+      "opciones": [
+        {
+          "id": "serpiente_a",
+          "textoEspanol": "Árbol"
+        },
+        {
+          "id": "serpiente_b",
+          "textoEspanol": "Serpiente"
+        }
+      ],
+      "respuestaEsperadaId": "serpiente_b",
+      "fuentes": [
+        "https://dle.rae.es/serpiente",
+        "https://sozluk.gov.tr/gts?ara=y%C4%B1lan"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "mariposa",
+      "textoEspanol": "Mariposa",
+      "apoyoTurco": "Kelebek",
+      "explicacion": "La mariposa tiene cuatro alas.",
+      "imagenClave": "openmoji_mariposa",
+      "opciones": [
+        {
+          "id": "mariposa_a",
+          "textoEspanol": "Mariposa"
+        },
+        {
+          "id": "mariposa_b",
+          "textoEspanol": "Flor"
+        }
+      ],
+      "respuestaEsperadaId": "mariposa_a",
+      "fuentes": [
+        "https://dle.rae.es/mariposa",
+        "https://sozluk.gov.tr/gts?ara=kelebek"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "abeja",
+      "textoEspanol": "Abeja",
+      "apoyoTurco": "Arı",
+      "explicacion": "La abeja es un insecto.",
+      "imagenClave": "openmoji_abeja",
+      "opciones": [
+        {
+          "id": "abeja_a",
+          "textoEspanol": "Hoja"
+        },
+        {
+          "id": "abeja_b",
+          "textoEspanol": "Abeja"
+        }
+      ],
+      "respuestaEsperadaId": "abeja_b",
+      "fuentes": [
+        "https://dle.rae.es/abeja",
+        "https://sozluk.gov.tr/gts?ara=ar%C4%B1"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "sol",
+      "textoEspanol": "Sol",
+      "apoyoTurco": "Güneş",
+      "explicacion": "El Sol es una estrella.",
+      "imagenClave": "openmoji_sol",
+      "opciones": [
+        {
+          "id": "sol_a",
+          "textoEspanol": "Sol"
+        },
+        {
+          "id": "sol_b",
+          "textoEspanol": "Piedra"
+        }
+      ],
+      "respuestaEsperadaId": "sol_a",
+      "fuentes": [
+        "https://dle.rae.es/sol",
+        "https://sozluk.gov.tr/gts?ara=g%C3%BCne%C5%9F"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "luna",
+      "textoEspanol": "Luna",
+      "apoyoTurco": "Ay",
+      "explicacion": "La Luna es un satélite natural.",
+      "imagenClave": "openmoji_luna",
+      "opciones": [
+        {
+          "id": "luna_a",
+          "textoEspanol": "Fuego"
+        },
+        {
+          "id": "luna_b",
+          "textoEspanol": "Luna"
+        }
+      ],
+      "respuestaEsperadaId": "luna_b",
+      "fuentes": [
+        "https://dle.rae.es/luna",
+        "https://sozluk.gov.tr/gts?ara=ay",
+        "https://sozluk.gov.tr/gts?ara=dolunay"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "estrella",
+      "textoEspanol": "Estrella",
+      "apoyoTurco": "Yıldız",
+      "explicacion": "La figura de estrella tiene puntas.",
+      "imagenClave": "openmoji_estrella",
+      "opciones": [
+        {
+          "id": "estrella_a",
+          "textoEspanol": "Estrella"
+        },
+        {
+          "id": "estrella_b",
+          "textoEspanol": "Arcoíris"
+        }
+      ],
+      "respuestaEsperadaId": "estrella_a",
+      "fuentes": [
+        "https://dle.rae.es/estrella",
+        "https://sozluk.gov.tr/gts?ara=y%C4%B1ld%C4%B1z"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "nube",
+      "textoEspanol": "Nube",
+      "apoyoTurco": "Bulut",
+      "explicacion": "Una nube contiene gotitas o cristales de hielo.",
+      "imagenClave": "openmoji_nube",
+      "opciones": [
+        {
+          "id": "nube_a",
+          "textoEspanol": "Auto"
+        },
+        {
+          "id": "nube_b",
+          "textoEspanol": "Nube"
+        }
+      ],
+      "respuestaEsperadaId": "nube_b",
+      "fuentes": [
+        "https://dle.rae.es/nube",
+        "https://sozluk.gov.tr/gts?ara=bulut"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "arbol",
+      "textoEspanol": "Árbol",
+      "apoyoTurco": "Ağaç",
+      "explicacion": "El árbol tiene un tallo leñoso.",
+      "imagenClave": "openmoji_arbol",
+      "opciones": [
+        {
+          "id": "arbol_a",
+          "textoEspanol": "Árbol"
+        },
+        {
+          "id": "arbol_b",
+          "textoEspanol": "Autobús"
+        }
+      ],
+      "respuestaEsperadaId": "arbol_a",
+      "fuentes": [
+        "https://dle.rae.es/%C3%A1rbol",
+        "https://sozluk.gov.tr/gts?ara=a%C4%9Fa%C3%A7"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "flor",
+      "textoEspanol": "Flor",
+      "apoyoTurco": "Çiçek",
+      "explicacion": "La flor es un órgano reproductor.",
+      "imagenClave": "openmoji_flor",
+      "opciones": [
+        {
+          "id": "flor_a",
+          "textoEspanol": "Tren"
+        },
+        {
+          "id": "flor_b",
+          "textoEspanol": "Flor"
+        }
+      ],
+      "respuestaEsperadaId": "flor_b",
+      "fuentes": [
+        "https://dle.rae.es/flor",
+        "https://sozluk.gov.tr/gts?ara=%C3%A7i%C3%A7ek"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "hoja",
+      "textoEspanol": "Hoja",
+      "apoyoTurco": "Yaprak",
+      "explicacion": "La hoja es un órgano vegetal.",
+      "imagenClave": "openmoji_hoja",
+      "opciones": [
+        {
+          "id": "hoja_a",
+          "textoEspanol": "Hoja"
+        },
+        {
+          "id": "hoja_b",
+          "textoEspanol": "Avión"
+        }
+      ],
+      "respuestaEsperadaId": "hoja_a",
+      "fuentes": [
+        "https://dle.rae.es/hoja",
+        "https://sozluk.gov.tr/gts?ara=yaprak"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "piedra",
+      "textoEspanol": "Piedra",
+      "apoyoTurco": "Taş",
+      "explicacion": "La piedra es una sustancia mineral.",
+      "imagenClave": "openmoji_piedra",
+      "opciones": [
+        {
+          "id": "piedra_a",
+          "textoEspanol": "Barco"
+        },
+        {
+          "id": "piedra_b",
+          "textoEspanol": "Piedra"
+        }
+      ],
+      "respuestaEsperadaId": "piedra_b",
+      "fuentes": [
+        "https://dle.rae.es/piedra",
+        "https://sozluk.gov.tr/gts?ara=ta%C5%9F"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "fuego",
+      "textoEspanol": "Fuego",
+      "apoyoTurco": "Ateş",
+      "explicacion": "El fuego emite calor y luz.",
+      "imagenClave": "openmoji_fuego",
+      "opciones": [
+        {
+          "id": "fuego_a",
+          "textoEspanol": "Fuego"
+        },
+        {
+          "id": "fuego_b",
+          "textoEspanol": "Bicicleta"
+        }
+      ],
+      "respuestaEsperadaId": "fuego_a",
+      "fuentes": [
+        "https://dle.rae.es/fuego",
+        "https://sozluk.gov.tr/gts?ara=ate%C5%9F"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "arcoiris",
+      "textoEspanol": "Arcoíris",
+      "apoyoTurco": "Gökkuşağı",
+      "explicacion": "El arcoíris es un fenómeno óptico.",
+      "imagenClave": "openmoji_arcoiris",
+      "opciones": [
+        {
+          "id": "arcoiris_a",
+          "textoEspanol": "Helicóptero"
+        },
+        {
+          "id": "arcoiris_b",
+          "textoEspanol": "Arcoíris"
+        }
+      ],
+      "respuestaEsperadaId": "arcoiris_b",
+      "fuentes": [
+        "https://dle.rae.es/arco%C3%ADris",
+        "https://sozluk.gov.tr/gts?ara=g%C3%B6kku%C5%9Fa%C4%9F%C4%B1",
+        "https://dle.rae.es/arco",
+        "https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/rainbows"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "auto",
+      "textoEspanol": "Auto",
+      "apoyoTurco": "Otomobil",
+      "explicacion": "El auto transporta personas.",
+      "imagenClave": "openmoji_auto",
+      "opciones": [
+        {
+          "id": "auto_a",
+          "textoEspanol": "Auto"
+        },
+        {
+          "id": "auto_b",
+          "textoEspanol": "Cohete"
+        }
+      ],
+      "respuestaEsperadaId": "auto_a",
+      "fuentes": [
+        "https://dle.rae.es/auto",
+        "https://sozluk.gov.tr/gts?ara=otomobil",
+        "https://dle.rae.es/autom%C3%B3vil",
+        "https://www.consulado.gob.cl/viajar-en-auto-o-vehiculo-particular"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "autobus",
+      "textoEspanol": "Autobús",
+      "apoyoTurco": "Otobüs",
+      "explicacion": "El autobús transporta personas.",
+      "imagenClave": "openmoji_autobus",
+      "opciones": [
+        {
+          "id": "autobus_a",
+          "textoEspanol": "Moto"
+        },
+        {
+          "id": "autobus_b",
+          "textoEspanol": "Autobús"
+        }
+      ],
+      "respuestaEsperadaId": "autobus_b",
+      "fuentes": [
+        "https://dle.rae.es/autob%C3%BAs",
+        "https://sozluk.gov.tr/gts?ara=otob%C3%BCs"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "tren",
+      "textoEspanol": "Tren",
+      "apoyoTurco": "Tren",
+      "explicacion": "El tren circula sobre raíles.",
+      "imagenClave": "openmoji_tren",
+      "opciones": [
+        {
+          "id": "tren_a",
+          "textoEspanol": "Tren"
+        },
+        {
+          "id": "tren_b",
+          "textoEspanol": "Tractor"
+        }
+      ],
+      "respuestaEsperadaId": "tren_a",
+      "fuentes": [
+        "https://dle.rae.es/tren",
+        "https://sozluk.gov.tr/gts?ara=tren"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "avion",
+      "textoEspanol": "Avión",
+      "apoyoTurco": "Uçak",
+      "explicacion": "El avión tiene alas.",
+      "imagenClave": "openmoji_avion",
+      "opciones": [
+        {
+          "id": "avion_a",
+          "textoEspanol": "Elefante"
+        },
+        {
+          "id": "avion_b",
+          "textoEspanol": "Avión"
+        }
+      ],
+      "respuestaEsperadaId": "avion_b",
+      "fuentes": [
+        "https://dle.rae.es/avi%C3%B3n",
+        "https://sozluk.gov.tr/gts?ara=u%C3%A7ak"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "barco",
+      "textoEspanol": "Barco",
+      "apoyoTurco": "Gemi",
+      "explicacion": "El barco es una embarcación generalmente grande.",
+      "imagenClave": "openmoji_barco",
+      "opciones": [
+        {
+          "id": "barco_a",
+          "textoEspanol": "Barco"
+        },
+        {
+          "id": "barco_b",
+          "textoEspanol": "Jirafa"
+        }
+      ],
+      "respuestaEsperadaId": "barco_a",
+      "fuentes": [
+        "https://dle.rae.es/barco",
+        "https://sozluk.gov.tr/gts?ara=gemi"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "bicicleta",
+      "textoEspanol": "Bicicleta",
+      "apoyoTurco": "Bisiklet",
+      "explicacion": "La bicicleta tiene dos ruedas.",
+      "imagenClave": "openmoji_bicicleta",
+      "opciones": [
+        {
+          "id": "bicicleta_a",
+          "textoEspanol": "Cebra"
+        },
+        {
+          "id": "bicicleta_b",
+          "textoEspanol": "Bicicleta"
+        }
+      ],
+      "respuestaEsperadaId": "bicicleta_b",
+      "fuentes": [
+        "https://dle.rae.es/bicicleta",
+        "https://sozluk.gov.tr/gts?ara=bisiklet"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "helicoptero",
+      "textoEspanol": "Helicóptero",
+      "apoyoTurco": "Helikopter",
+      "explicacion": "El helicóptero puede elevarse verticalmente.",
+      "imagenClave": "openmoji_helicoptero",
+      "opciones": [
+        {
+          "id": "helicoptero_a",
+          "textoEspanol": "Helicóptero"
+        },
+        {
+          "id": "helicoptero_b",
+          "textoEspanol": "León"
+        }
+      ],
+      "respuestaEsperadaId": "helicoptero_a",
+      "fuentes": [
+        "https://dle.rae.es/helic%C3%B3ptero",
+        "https://sozluk.gov.tr/gts?ara=helikopter"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "cohete",
+      "textoEspanol": "Cohete",
+      "apoyoTurco": "Roket",
+      "explicacion": "El cohete puede servir para la investigación científica.",
+      "imagenClave": "openmoji_cohete",
+      "opciones": [
+        {
+          "id": "cohete_a",
+          "textoEspanol": "Tigre"
+        },
+        {
+          "id": "cohete_b",
+          "textoEspanol": "Cohete"
+        }
+      ],
+      "respuestaEsperadaId": "cohete_b",
+      "fuentes": [
+        "https://dle.rae.es/cohete",
+        "https://sozluk.gov.tr/gts?ara=roket",
+        "https://sozluk.gov.tr/gts?ara=f%C3%BCze",
+        "https://www.tua.gov.tr/tr/haberler/turkiye-nin-uzay-yolculugu-basliyor"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica",
+      "observacionLexica": "Sentido espacial corroborado por Agencia Espacial Turca; no atribuirlo explícitamente al GTS."
+    },
+    {
+      "palabraId": "moto",
+      "textoEspanol": "Moto",
+      "apoyoTurco": "Motosiklet",
+      "explicacion": "La moto es un vehículo de dos ruedas.",
+      "imagenClave": "openmoji_moto",
+      "opciones": [
+        {
+          "id": "moto_a",
+          "textoEspanol": "Moto"
+        },
+        {
+          "id": "moto_b",
+          "textoEspanol": "Mono"
+        }
+      ],
+      "respuestaEsperadaId": "moto_a",
+      "fuentes": [
+        "https://dle.rae.es/moto",
+        "https://sozluk.gov.tr/gts?ara=motosiklet",
+        "https://dle.rae.es/motocicleta"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica",
+      "observacionLexica": "Motosiklet es apoyo contextual; no se traslada la restricción de cilindrada del GTS al contenido."
+    },
+    {
+      "palabraId": "tractor",
+      "textoEspanol": "Tractor",
+      "apoyoTurco": "Traktör",
+      "explicacion": "El tractor puede arrastrar remolques.",
+      "imagenClave": "openmoji_tractor",
+      "opciones": [
+        {
+          "id": "tractor_a",
+          "textoEspanol": "Tortuga"
+        },
+        {
+          "id": "tractor_b",
+          "textoEspanol": "Tractor"
+        }
+      ],
+      "respuestaEsperadaId": "tractor_b",
+      "fuentes": [
+        "https://dle.rae.es/tractor",
+        "https://sozluk.gov.tr/gts?ara=trakt%C3%B6r"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    }
+  ]
+}

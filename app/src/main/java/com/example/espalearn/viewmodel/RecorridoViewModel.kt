@@ -48,12 +48,15 @@ class RecorridoViewModel(private val repositorio: VerticalRepository) : ViewMode
     }
 
     // Inicio: sin lista de tres cartas válidas no se abre la pantalla de sesión.
-    fun abrir(onLista: () -> Unit) {
-        if (_estado.value.operando || _estado.value.cargando || _estado.value.error != null) return
+    fun abrir(tipo: TipoRecorrido = TipoRecorrido.NORMAL, onLista: () -> Unit) {
+        val actual = _estado.value
+        if (actual.operando || actual.cargando || actual.error != null) return
+        if (tipo == TipoRecorrido.REPASO && (actual.remoto?.progreso?.repasoDisponible != true ||
+                actual.remoto.recorrido?.estado == EstadoRecorrido.ACTIVO)) return
         _estado.update { it.copy(operando = true, error = null, aviso = null) }
         viewModelScope.launch {
             try {
-                val preparada = repositorio.preparar()
+                val preparada = repositorio.preparar(actual.remoto?.mapa?.activo?.recorrido?.tipo ?: tipo)
                 _estado.update { it.copy(preparada = preparada, operando = false) }
                 onLista()
             } catch (error: CancellationException) { throw error }

@@ -11,8 +11,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.espalearn.domain.ev3.EstadoRecorrido
 import com.example.espalearn.domain.ev3.FraseFeedbackEv3
+import com.example.espalearn.domain.ev3.TipoRecorrido
 import com.example.espalearn.model.*
 import com.example.espalearn.ui.components.AvatarImagen
+import com.example.espalearn.ui.components.CreditosIlustraciones
 import com.example.espalearn.ui.components.rememberAvatarPainter
 import com.example.espalearn.ui.screens.sesion.FraseDeCierre
 import com.example.espalearn.viewmodel.RecorridoUiState
@@ -23,7 +25,13 @@ fun RecorridoScreen(perfil: Perfil, estado: RecorridoUiState, resumen: Boolean,
                     puedeConectar: Boolean, marcoLegadoAplicado: Boolean,
                     onPermiso: () -> Unit, onAbrir: () -> Unit, onActualizar: () -> Unit,
                     onPerfil: () -> Unit, onResumen: () -> Unit, onVolver: () -> Unit, onMarco: () -> Unit,
-                    feedbackResumen: FraseFeedbackEv3? = null, onDescartar: ((String) -> Unit)? = null) {
+                    feedbackResumen: FraseFeedbackEv3? = null, onDescartar: ((String) -> Unit)? = null,
+                    onRepasar: (() -> Unit)? = null) {
+    if (!resumen) {
+        MapaRecorridoScreen(perfil, estado, puedeConectar, marcoLegadoAplicado, onPermiso, onAbrir,
+            onActualizar, onPerfil, onResumen, onMarco, onDescartar, onRepasar)
+        return
+    }
     val idActivo = estado.remoto?.recorrido?.takeIf { it.estado == EstadoRecorrido.ACTIVO }?.recorridoId
     var idPorDescartar by rememberSaveable(idActivo) { mutableStateOf<String?>(null) }
     val puedeDescartar = !resumen && puedeConectar && onDescartar != null && idActivo != null &&
@@ -47,8 +55,12 @@ fun RecorridoScreen(perfil: Perfil, estado: RecorridoUiState, resumen: Boolean,
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
         val recorrido = estado.remoto?.recorrido
         val completo = recorrido?.estado == EstadoRecorrido.COMPLETADO
-        Text(if (resumen && completo) "Recorrido completado" else if (resumen) "Resumen del recorrido" else "EspaLearn",
+        val esRepaso = recorrido?.tipo == TipoRecorrido.REPASO
+        Text(if (resumen && completo) { if (esRepaso) "Repaso completado" else "Recorrido completado" }
+            else if (resumen) "Resumen del recorrido" else "EspaLearn",
             style = MaterialTheme.typography.headlineMedium)
+        if (esRepaso) Text("Modo repaso · no suma palabras ni concede otro logro.",
+            modifier = Modifier.testTag("ev3_modo_repaso"))
         Text("Hola, ${perfil.nick}")
         AvatarImagen(painter = rememberAvatarPainter(perfil.avatar),
             marcoAplicado = estado.info?.marcoAplicado ?: marcoLegadoAplicado)
@@ -88,10 +100,15 @@ fun RecorridoScreen(perfil: Perfil, estado: RecorridoUiState, resumen: Boolean,
                 if (puedeAbrir) {
                     Button(onClick = onAbrir, enabled = !estado.operando && estado.error == null,
                         modifier = Modifier.fillMaxWidth().testTag("ev3_abrir")) {
-                        Text(if (recorrido?.estado == EstadoRecorrido.ACTIVO) "Retomar etapa pendiente" else "Comenzar recorrido")
+                        Text(if (recorrido?.estado == EstadoRecorrido.ACTIVO) {
+                            if (esRepaso) "Retomar repaso" else "Retomar etapa pendiente"
+                        } else "Comenzar recorrido")
                     }
-                } else {
-                    Text("Terminaste el catálogo de prueba. El repaso se integrará en la fase correspondiente.")
+                } else if (remoto.progreso.repasoDisponible) {
+                    Text("Terminaste el catálogo. Puedes repasar voluntariamente las mismas tres etapas sin aumentar la cobertura.")
+                    if (onRepasar != null) Button(onClick = onRepasar,
+                        enabled = !estado.operando && estado.error == null,
+                        modifier = Modifier.fillMaxWidth().testTag("ev3_repasar")) { Text("Comenzar repaso") }
                 }
                 if (puedeDescartar) {
                     OutlinedButton(onClick = { idPorDescartar = idActivo },
@@ -101,6 +118,7 @@ fun RecorridoScreen(perfil: Perfil, estado: RecorridoUiState, resumen: Boolean,
             }
             OutlinedButton(onClick = onActualizar, enabled = !estado.operando) { Text("Actualizar desde servidor") }
         }
+        CreditosIlustraciones()
         // Salida: nunca elimina un recorrido ni limpia el perfil por volver a Inicio.
         if (resumen) OutlinedButton(onClick = onVolver, enabled = !estado.operando,
             modifier = Modifier.testTag("ev3_volver")) { Text("Volver a Inicio") }

@@ -34,7 +34,7 @@ class VerticalReaperturaTest {
         try {
             // Primer proceso lógico: perfil ficticio con recompensa EV2 ya obtenida.
             val store = PreferenceDataStoreFactory.create(scope = scope) { archivo }
-            val original = AppContainer(contexto, store, db, RecorridosApi.crear(url))
+            val original = AppContainer(contexto, store, db, RecorridosApi.crear(url), "prueba-3-v1")
             original.repositorio.recargar()
             original.repositorio.guardarPerfil(Perfil("Reapertura", 8, AvatarRef.Predeterminado))
             store.edit {
@@ -50,7 +50,7 @@ class VerticalReaperturaTest {
             scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
             val storeNuevo = PreferenceDataStoreFactory.create(scope = scope) { archivo }
             db = Room.databaseBuilder(contexto, ContenidoDatabase::class.java, nombreDb).build()
-            val restaurado = AppContainer(contexto, storeNuevo, db, RecorridosApi.crear(url))
+            val restaurado = AppContainer(contexto, storeNuevo, db, RecorridosApi.crear(url), "prueba-3-v1")
             val remoto = restaurado.vertical.cargar()
             assertEquals(preparada.recorrido.recorridoId, remoto.recorrido?.recorridoId)
             assertEquals(preparada.recorrido.palabraIds, remoto.recorrido?.palabraIds)

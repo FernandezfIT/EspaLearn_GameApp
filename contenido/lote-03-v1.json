@@ -1,0 +1,734 @@
+{
+  "versionCatalogo": "lote-editorial-03-v1",
+  "estado": "lote_no_activado",
+  "validacionPedagogica": false,
+  "verificacion": "contenido/VERIFICACION-LOTE-03.md",
+  "palabras": [
+    {
+      "palabraId": "llave",
+      "textoEspanol": "Llave",
+      "apoyoTurco": "Anahtar",
+      "explicacion": "La llave sirve para abrir y cerrar una cerradura.",
+      "imagenClave": "openmoji_llave",
+      "opciones": [
+        {
+          "id": "llave_a",
+          "textoEspanol": "Llave"
+        },
+        {
+          "id": "llave_b",
+          "textoEspanol": "Espejo"
+        }
+      ],
+      "respuestaEsperadaId": "llave_a",
+      "fuentes": [
+        "https://dle.rae.es/llave",
+        "https://sozluk.gov.tr/gts?ara=anahtar"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "puerta",
+      "textoEspanol": "Puerta",
+      "apoyoTurco": "Kapı",
+      "explicacion": "La puerta puede ser de madera.",
+      "imagenClave": "openmoji_puerta",
+      "opciones": [
+        {
+          "id": "puerta_a",
+          "textoEspanol": "Escoba"
+        },
+        {
+          "id": "puerta_b",
+          "textoEspanol": "Puerta"
+        }
+      ],
+      "respuestaEsperadaId": "puerta_b",
+      "fuentes": [
+        "https://dle.rae.es/puerta",
+        "https://sozluk.gov.tr/gts?ara=kap%C4%B1"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "ventana",
+      "textoEspanol": "Ventana",
+      "apoyoTurco": "Pencere",
+      "explicacion": "La ventana deja pasar la luz.",
+      "imagenClave": "openmoji_ventana",
+      "opciones": [
+        {
+          "id": "ventana_a",
+          "textoEspanol": "Ventana"
+        },
+        {
+          "id": "ventana_b",
+          "textoEspanol": "Cesta"
+        }
+      ],
+      "respuestaEsperadaId": "ventana_a",
+      "fuentes": [
+        "https://dle.rae.es/ventana",
+        "https://sozluk.gov.tr/gts?ara=pencere"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "silla",
+      "textoEspanol": "Silla",
+      "apoyoTurco": "Sandalye",
+      "explicacion": "La silla tiene respaldo.",
+      "imagenClave": "openmoji_silla",
+      "opciones": [
+        {
+          "id": "silla_a",
+          "textoEspanol": "Jabón"
+        },
+        {
+          "id": "silla_b",
+          "textoEspanol": "Silla"
+        }
+      ],
+      "respuestaEsperadaId": "silla_b",
+      "fuentes": [
+        "https://dle.rae.es/silla",
+        "https://sozluk.gov.tr/gts?ara=sandalye"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "cama",
+      "textoEspanol": "Cama",
+      "apoyoTurco": "Yatak",
+      "explicacion": "La cama es un mueble para acostarse.",
+      "imagenClave": "openmoji_cama",
+      "opciones": [
+        {
+          "id": "cama_a",
+          "textoEspanol": "Cama"
+        },
+        {
+          "id": "cama_b",
+          "textoEspanol": "Esponja"
+        }
+      ],
+      "respuestaEsperadaId": "cama_a",
+      "fuentes": [
+        "https://dle.rae.es/cama",
+        "https://sozluk.gov.tr/gts?ara=yatak"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "espejo",
+      "textoEspanol": "Espejo",
+      "apoyoTurco": "Ayna",
+      "explicacion": "El espejo refleja los objetos que tiene delante.",
+      "imagenClave": "openmoji_espejo",
+      "opciones": [
+        {
+          "id": "espejo_a",
+          "textoEspanol": "Gafas"
+        },
+        {
+          "id": "espejo_b",
+          "textoEspanol": "Espejo"
+        }
+      ],
+      "respuestaEsperadaId": "espejo_b",
+      "fuentes": [
+        "https://dle.rae.es/espejo",
+        "https://sozluk.gov.tr/gts?ara=ayna"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "escoba",
+      "textoEspanol": "Escoba",
+      "apoyoTurco": "Süpürge",
+      "explicacion": "La escoba sirve para limpiar el suelo.",
+      "imagenClave": "openmoji_escoba",
+      "opciones": [
+        {
+          "id": "escoba_a",
+          "textoEspanol": "Escoba"
+        },
+        {
+          "id": "escoba_b",
+          "textoEspanol": "Tijeras"
+        }
+      ],
+      "respuestaEsperadaId": "escoba_a",
+      "fuentes": [
+        "https://dle.rae.es/escoba",
+        "https://sozluk.gov.tr/gts?ara=s%C3%BCp%C3%BCrge"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "cesta",
+      "textoEspanol": "Cesta",
+      "apoyoTurco": "Sepet",
+      "explicacion": "La cesta sirve para llevar frutas.",
+      "imagenClave": "openmoji_cesta",
+      "opciones": [
+        {
+          "id": "cesta_a",
+          "textoEspanol": "Cuchara"
+        },
+        {
+          "id": "cesta_b",
+          "textoEspanol": "Cesta"
+        }
+      ],
+      "respuestaEsperadaId": "cesta_b",
+      "fuentes": [
+        "https://dle.rae.es/cesta",
+        "https://sozluk.gov.tr/gts?ara=sepet"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "jabon",
+      "textoEspanol": "Jabón",
+      "apoyoTurco": "Sabun",
+      "explicacion": "El jabón se usa para lavar.",
+      "imagenClave": "openmoji_jabon",
+      "opciones": [
+        {
+          "id": "jabon_a",
+          "textoEspanol": "Jabón"
+        },
+        {
+          "id": "jabon_b",
+          "textoEspanol": "Biberón"
+        }
+      ],
+      "respuestaEsperadaId": "jabon_a",
+      "fuentes": [
+        "https://dle.rae.es/jab%C3%B3n",
+        "https://sozluk.gov.tr/gts?ara=sabun"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "esponja",
+      "textoEspanol": "Esponja",
+      "apoyoTurco": "Sünger",
+      "explicacion": "La esponja es un utensilio de limpieza.",
+      "imagenClave": "openmoji_esponja",
+      "opciones": [
+        {
+          "id": "esponja_a",
+          "textoEspanol": "Pelota"
+        },
+        {
+          "id": "esponja_b",
+          "textoEspanol": "Esponja"
+        }
+      ],
+      "respuestaEsperadaId": "esponja_b",
+      "fuentes": [
+        "https://dle.rae.es/esponja",
+        "https://sozluk.gov.tr/gts?ara=s%C3%BCnger"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "gafas",
+      "textoEspanol": "Gafas",
+      "apoyoTurco": "Gözlük",
+      "explicacion": "Las gafas tienen dos lentes.",
+      "imagenClave": "openmoji_gafas",
+      "opciones": [
+        {
+          "id": "gafas_a",
+          "textoEspanol": "Gafas"
+        },
+        {
+          "id": "gafas_b",
+          "textoEspanol": "Globo"
+        }
+      ],
+      "respuestaEsperadaId": "gafas_a",
+      "fuentes": [
+        "https://dle.rae.es/gafa",
+        "https://sozluk.gov.tr/gts?ara=g%C3%B6zl%C3%BCk",
+        "https://dle.rae.es/anteojo"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "tijeras",
+      "textoEspanol": "Tijeras",
+      "apoyoTurco": "Makas",
+      "explicacion": "Las tijeras sirven para cortar.",
+      "imagenClave": "openmoji_tijeras",
+      "opciones": [
+        {
+          "id": "tijeras_a",
+          "textoEspanol": "Regla"
+        },
+        {
+          "id": "tijeras_b",
+          "textoEspanol": "Tijeras"
+        }
+      ],
+      "respuestaEsperadaId": "tijeras_b",
+      "fuentes": [
+        "https://dle.rae.es/tijera",
+        "https://sozluk.gov.tr/gts?ara=makas"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "cuchara",
+      "textoEspanol": "Cuchara",
+      "apoyoTurco": "Kaşık",
+      "explicacion": "La cuchara tiene un mango.",
+      "imagenClave": "openmoji_cuchara",
+      "opciones": [
+        {
+          "id": "cuchara_a",
+          "textoEspanol": "Cuchara"
+        },
+        {
+          "id": "cuchara_b",
+          "textoEspanol": "Lápiz"
+        }
+      ],
+      "respuestaEsperadaId": "cuchara_a",
+      "fuentes": [
+        "https://dle.rae.es/cuchara",
+        "https://sozluk.gov.tr/gts?ara=ka%C5%9F%C4%B1k"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "biberon",
+      "textoEspanol": "Biberón",
+      "apoyoTurco": "Biberon",
+      "explicacion": "El biberón es una botella pequeña con tetina.",
+      "imagenClave": "openmoji_biberon",
+      "opciones": [
+        {
+          "id": "biberon_a",
+          "textoEspanol": "Libro"
+        },
+        {
+          "id": "biberon_b",
+          "textoEspanol": "Biberón"
+        }
+      ],
+      "respuestaEsperadaId": "biberon_b",
+      "fuentes": [
+        "https://dle.rae.es/biber%C3%B3n",
+        "https://sozluk.gov.tr/gts?ara=biberon",
+        "https://dle.rae.es/tetina",
+        "https://sozluk.gov.tr/gts?ara=emzik"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pelota",
+      "textoEspanol": "Pelota",
+      "apoyoTurco": "Top",
+      "explicacion": "La pelota se usa para jugar.",
+      "imagenClave": "openmoji_pelota",
+      "opciones": [
+        {
+          "id": "pelota_a",
+          "textoEspanol": "Pelota"
+        },
+        {
+          "id": "pelota_b",
+          "textoEspanol": "Sobre"
+        }
+      ],
+      "respuestaEsperadaId": "pelota_a",
+      "fuentes": [
+        "https://dle.rae.es/pelota",
+        "https://sozluk.gov.tr/gts?ara=top"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "globo",
+      "textoEspanol": "Globo",
+      "apoyoTurco": "Balon",
+      "explicacion": "El globo se usa como juguete.",
+      "imagenClave": "openmoji_globo",
+      "opciones": [
+        {
+          "id": "globo_a",
+          "textoEspanol": "Bufanda"
+        },
+        {
+          "id": "globo_b",
+          "textoEspanol": "Globo"
+        }
+      ],
+      "respuestaEsperadaId": "globo_b",
+      "fuentes": [
+        "https://dle.rae.es/globo",
+        "https://sozluk.gov.tr/gts?ara=balon"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "regla",
+      "textoEspanol": "Regla",
+      "apoyoTurco": "Cetvel",
+      "explicacion": "La regla sirve para trazar líneas rectas.",
+      "imagenClave": "openmoji_regla",
+      "opciones": [
+        {
+          "id": "regla_a",
+          "textoEspanol": "Regla"
+        },
+        {
+          "id": "regla_b",
+          "textoEspanol": "Campana"
+        }
+      ],
+      "respuestaEsperadaId": "regla_a",
+      "fuentes": [
+        "https://dle.rae.es/regla",
+        "https://sozluk.gov.tr/gts?ara=cetvel"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "lapiz",
+      "textoEspanol": "Lápiz",
+      "apoyoTurco": "Kurşun kalem",
+      "explicacion": "El lápiz sirve para escribir o dibujar.",
+      "imagenClave": "openmoji_lapiz",
+      "opciones": [
+        {
+          "id": "lapiz_a",
+          "textoEspanol": "Linterna"
+        },
+        {
+          "id": "lapiz_b",
+          "textoEspanol": "Lápiz"
+        }
+      ],
+      "respuestaEsperadaId": "lapiz_b",
+      "fuentes": [
+        "https://dle.rae.es/l%C3%A1piz",
+        "https://sozluk.gov.tr/gts?ara=kur%C5%9Fun%20kalem",
+        "https://sozluk.gov.tr/gts?ara=kalem"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "libro",
+      "textoEspanol": "Libro",
+      "apoyoTurco": "Kitap",
+      "explicacion": "El libro tiene hojas encuadernadas.",
+      "imagenClave": "openmoji_libro",
+      "opciones": [
+        {
+          "id": "libro_a",
+          "textoEspanol": "Libro"
+        },
+        {
+          "id": "libro_b",
+          "textoEspanol": "Imán"
+        }
+      ],
+      "respuestaEsperadaId": "libro_a",
+      "fuentes": [
+        "https://dle.rae.es/libro",
+        "https://sozluk.gov.tr/gts?ara=kitap"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "sobre",
+      "textoEspanol": "Sobre",
+      "apoyoTurco": "Zarf",
+      "explicacion": "El sobre sirve para guardar cartas.",
+      "imagenClave": "openmoji_sobre",
+      "opciones": [
+        {
+          "id": "sobre_a",
+          "textoEspanol": "Paraguas"
+        },
+        {
+          "id": "sobre_b",
+          "textoEspanol": "Sobre"
+        }
+      ],
+      "respuestaEsperadaId": "sobre_b",
+      "fuentes": [
+        "https://dle.rae.es/sobre",
+        "https://sozluk.gov.tr/gts?ara=zarf"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "bufanda",
+      "textoEspanol": "Bufanda",
+      "apoyoTurco": "Atkı",
+      "explicacion": "La bufanda abriga el cuello.",
+      "imagenClave": "openmoji_bufanda",
+      "opciones": [
+        {
+          "id": "bufanda_a",
+          "textoEspanol": "Bufanda"
+        },
+        {
+          "id": "bufanda_b",
+          "textoEspanol": "Sombrero"
+        }
+      ],
+      "respuestaEsperadaId": "bufanda_a",
+      "fuentes": [
+        "https://dle.rae.es/bufanda",
+        "https://sozluk.gov.tr/gts?ara=atk%C4%B1",
+        "https://sozluk.gov.tr/gts?ara=ka%C5%9Fkol"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "campana",
+      "textoEspanol": "Campana",
+      "apoyoTurco": "Çan",
+      "explicacion": "El badajo hace sonar la campana.",
+      "imagenClave": "openmoji_campana",
+      "opciones": [
+        {
+          "id": "campana_a",
+          "textoEspanol": "Zapato"
+        },
+        {
+          "id": "campana_b",
+          "textoEspanol": "Campana"
+        }
+      ],
+      "respuestaEsperadaId": "campana_b",
+      "fuentes": [
+        "https://dle.rae.es/campana",
+        "https://sozluk.gov.tr/gts?ara=%C3%A7an",
+        "https://dle.rae.es/badajo"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "linterna",
+      "textoEspanol": "Linterna",
+      "apoyoTurco": "El feneri",
+      "explicacion": "La linterna es un aparato eléctrico portátil.",
+      "imagenClave": "openmoji_linterna",
+      "opciones": [
+        {
+          "id": "linterna_a",
+          "textoEspanol": "Linterna"
+        },
+        {
+          "id": "linterna_b",
+          "textoEspanol": "Calcetín"
+        }
+      ],
+      "respuestaEsperadaId": "linterna_a",
+      "fuentes": [
+        "https://dle.rae.es/linterna",
+        "https://sozluk.gov.tr/gts?ara=el%20feneri"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "iman",
+      "textoEspanol": "Imán",
+      "apoyoTurco": "Mıknatıs",
+      "explicacion": "El imán atrae el hierro.",
+      "imagenClave": "openmoji_iman",
+      "opciones": [
+        {
+          "id": "iman_a",
+          "textoEspanol": "Pantalón"
+        },
+        {
+          "id": "iman_b",
+          "textoEspanol": "Imán"
+        }
+      ],
+      "respuestaEsperadaId": "iman_b",
+      "fuentes": [
+        "https://dle.rae.es/im%C3%A1n",
+        "https://sozluk.gov.tr/gts?ara=m%C4%B1knat%C4%B1s"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "paraguas",
+      "textoEspanol": "Paraguas",
+      "apoyoTurco": "Şemsiye",
+      "explicacion": "El paraguas sirve para protegerse de la lluvia.",
+      "imagenClave": "openmoji_paraguas",
+      "opciones": [
+        {
+          "id": "paraguas_a",
+          "textoEspanol": "Paraguas"
+        },
+        {
+          "id": "paraguas_b",
+          "textoEspanol": "Vestido"
+        }
+      ],
+      "respuestaEsperadaId": "paraguas_a",
+      "fuentes": [
+        "https://dle.rae.es/paraguas",
+        "https://sozluk.gov.tr/gts?ara=%C5%9Femsiye"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "sombrero",
+      "textoEspanol": "Sombrero",
+      "apoyoTurco": "Şapka",
+      "explicacion": "El sombrero tiene copa y ala.",
+      "imagenClave": "openmoji_sombrero",
+      "opciones": [
+        {
+          "id": "sombrero_a",
+          "textoEspanol": "Llave"
+        },
+        {
+          "id": "sombrero_b",
+          "textoEspanol": "Sombrero"
+        }
+      ],
+      "respuestaEsperadaId": "sombrero_b",
+      "fuentes": [
+        "https://dle.rae.es/sombrero",
+        "https://sozluk.gov.tr/gts?ara=%C5%9Fapka"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "zapato",
+      "textoEspanol": "Zapato",
+      "apoyoTurco": "Ayakkabı",
+      "explicacion": "El zapato no pasa del tobillo.",
+      "imagenClave": "openmoji_zapato",
+      "opciones": [
+        {
+          "id": "zapato_a",
+          "textoEspanol": "Zapato"
+        },
+        {
+          "id": "zapato_b",
+          "textoEspanol": "Puerta"
+        }
+      ],
+      "respuestaEsperadaId": "zapato_a",
+      "fuentes": [
+        "https://dle.rae.es/zapato",
+        "https://sozluk.gov.tr/gts?ara=ayakkab%C4%B1"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "calcetin",
+      "textoEspanol": "Calcetín",
+      "apoyoTurco": "Çorap",
+      "explicacion": "El calcetín cubre el pie y parte de la pierna.",
+      "imagenClave": "openmoji_calcetin",
+      "opciones": [
+        {
+          "id": "calcetin_a",
+          "textoEspanol": "Ventana"
+        },
+        {
+          "id": "calcetin_b",
+          "textoEspanol": "Calcetín"
+        }
+      ],
+      "respuestaEsperadaId": "calcetin_b",
+      "fuentes": [
+        "https://dle.rae.es/calcet%C3%ADn",
+        "https://sozluk.gov.tr/gts?ara=%C3%A7orap"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pantalon",
+      "textoEspanol": "Pantalón",
+      "apoyoTurco": "Pantolon",
+      "explicacion": "El pantalón cubre cada pierna por separado.",
+      "imagenClave": "openmoji_pantalon",
+      "opciones": [
+        {
+          "id": "pantalon_a",
+          "textoEspanol": "Pantalón"
+        },
+        {
+          "id": "pantalon_b",
+          "textoEspanol": "Silla"
+        }
+      ],
+      "respuestaEsperadaId": "pantalon_a",
+      "fuentes": [
+        "https://dle.rae.es/pantal%C3%B3n",
+        "https://sozluk.gov.tr/gts?ara=pantolon"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "vestido",
+      "textoEspanol": "Vestido",
+      "apoyoTurco": "Elbise",
+      "explicacion": "El vestido es una prenda de una pieza terminada en falda.",
+      "imagenClave": "openmoji_vestido",
+      "opciones": [
+        {
+          "id": "vestido_a",
+          "textoEspanol": "Cama"
+        },
+        {
+          "id": "vestido_b",
+          "textoEspanol": "Vestido"
+        }
+      ],
+      "respuestaEsperadaId": "vestido_b",
+      "fuentes": [
+        "https://dle.rae.es/vestido",
+        "https://sozluk.gov.tr/gts?ara=elbise"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    }
+  ]
+}

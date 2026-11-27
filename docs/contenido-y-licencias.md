@@ -2,6 +2,16 @@
 
 [README](../README.md) · [Alcance](alcance-y-decisiones.md) · [Contratos](contratos.md)
 
+## EV3 — 150 fichas preparadas y150 activadas, 26/11/2026
+
+Se conservan el [piloto de diez](f5-catalogo-piloto.md), [veinte del lote02](f5-catalogo-lote02.md), [treinta del lote03](f5-catalogo-lote03.md) y [treinta del lote04](f5-catalogo-lote04.md), y se completan [sesenta del lote05](f5-catalogo-lote05.md): sentidos españoles/turcos cotejados, opciones por ID y150PNG originales OpenMoji17.0.0. [Índice explícito](../contenido/inventario-v1.json) y [referencias de verificación por lote](../contenido/VERIFICACION-INVENTARIO.md); cada lote conserva su manifiesto gráfico, autores y SHA-256. Gráficos CC BY-SA 4.0, autores/avisos/licencia retenidos y consultables offline en la app compilada; no se atribuye LGPL al arte ni CC BY-SA al código propio. No hay validación pedagógica, traducción certificada ni revisión humana/nativa de150entradas. Se corrigieron naranja→mandarina por identidad 1F34A y gallina→pez por ambigüedad de chicken; oveja usa el apoyo explícitamente femenino Dişi koyun.
+
+Tras [V10/provisional60](integracion-catalogo60.md), se[integraron150/50nodos enV11](integracion-catalogo150.md), después de pruebas aisladas yclonreal. Incompleto60 descartado con decisión expresa y respaldo anterior, datos restantes conservados. Cartas antiguas, historialcompletado/feedback/perfil yclavesCanvas no se reescriben; nuevos recorridos usan`openmoji_*`. APK/JARactualizados coordinadamente con otro respaldo frescoPOSTdescarte, sin desinstalar/limpiar. V10/V11ysnapshots quedancongelados,150fichas activadas, sin90pendientesdeintegración. El control offline --publicable no certifica traducción nativa/pedagogía ni activa por sísolo elbackend. Ampolleta se elige por el sentido chileno; se documentan límites de subtipos/apoyos anatómicos/geográficos e instrumentos y frases corregidas de arroz/huevo/televisor/pulpo. Se registran los límites de roket/motosiklet y la equivalenciaUnicode de autoría sin quitar diacríticos. El lote 03 reserva mochila por cotejo TDK incompleto, camiseta por cuello/botones del arte y cuaderno por rótulos NOTE/NOTES; los reemplazos bufanda, vestido y sobre se verificaron aparte. Los paquetes editoriales no fijan los tríos del juego.
+
+## Histórico EV2
+
+Los apartados siguientes conservan el estado de contenido del cierre EV2; «ninguna traducción verificada» y «sin imágenes externas» no describen el piloto EV3 anterior.
+
 **Cierre EV2 — rama `feature/cierre-ev2`:** cuatro ilustraciones geométricas incorporadas en Compose por elección explícita de Felipe, creadas con asistencia de IA para este proyecto, sin imágenes externas. Compilación y revisión visual del recorrido en Xiaomi confirmadas por Felipe; ver R10 en pruebas.md. Traducciones y adecuación educativa aún no verificadas; incorporar dibujos no acredita revisión lingüística ni pedagógica.
 
 ## Catálogo técnico implementado — 20/10

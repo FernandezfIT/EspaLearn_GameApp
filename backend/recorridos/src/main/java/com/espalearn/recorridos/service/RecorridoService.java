@@ -64,22 +64,28 @@ public class RecorridoService {
             return new Inicio(RecorridoResponse.desde(existente), false);
         }
 
-        // Alcance F1: no simular repaso/progreso antes de implementar sus reglas completas.
-        if (entrada.tipo() == Recorrido.Tipo.REPASO) {
-            throw conflicto("REPASO_NO_DISPONIBLE", "El repaso estará disponible al completar el catálogo.");
-        }
         if (!palabras.existsByVersionCatalogo(entrada.versionCatalogo())) {
             throw conflicto("CATALOGO_INCOMPATIBLE", "La versión de catálogo solicitada no está disponible.");
         }
-        var candidatas = new ArrayList<>(palabras.candidatasNormales(aprendiz, entrada.versionCatalogo()));
+        var pendientes = palabras.candidatasNormales(aprendiz, entrada.versionCatalogo());
+        // Repaso explícito: sólo después de cubrir TODA esta versión mediante recorridos normales.
+        // El mismo bloqueo por aprendiz conserva la exclusión e idempotencia de F4.
+        if (entrada.tipo() == Recorrido.Tipo.REPASO && !pendientes.isEmpty()) {
+            throw conflicto("REPASO_NO_DISPONIBLE", "El repaso estará disponible al completar el catálogo.");
+        }
+        var candidatas = new ArrayList<>(entrada.tipo() == Recorrido.Tipo.REPASO
+                ? palabras.findByVersionCatalogoOrderByPalabraId(entrada.versionCatalogo()) : pendientes);
         if (candidatas.size() < 3) {
-            throw conflicto("PALABRAS_INSUFICIENTES", "No hay tres palabras pendientes para otro recorrido normal.");
+            throw conflicto("PALABRAS_INSUFICIENTES", "No hay tres palabras elegibles para este recorrido.");
         }
 
         // Selección y escritura: sortear una vez, guardar el orden y asociar la solicitud atómicamente.
         Collections.shuffle(candidatas);
-        var nuevo = recorridos.save(new Recorrido(aprendiz, entrada.versionCatalogo(), entrada.tipo(),
-                candidatas.subList(0, 3)));
+        var nuevo = new Recorrido(aprendiz, entrada.versionCatalogo(), entrada.tipo(), candidatas.subList(0, 3));
+        if (entrada.tipo() == Recorrido.Tipo.NORMAL) {
+            nuevo.asignarOrdenMapa(Math.addExact(recorridos.ultimoOrdenMapa(aprendiz), 1));
+        }
+        nuevo = recorridos.save(nuevo);
         registrar(aprendiz, solicitud, entrada, nuevo);
         return new Inicio(RecorridoResponse.desde(nuevo), true);
     }

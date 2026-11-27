@@ -32,6 +32,9 @@ android {
     buildTypes {
         debug {
             buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8080/\"")
+            // Sólo -Pcobertura=true: nunca instrumentar/reinstalar la demo por medir pruebas.
+            enableUnitTestCoverage = providers.gradleProperty("cobertura").map { it.toBooleanStrict() }.getOrElse(false)
+            enableAndroidTestCoverage = providers.gradleProperty("cobertura").map { it.toBooleanStrict() }.getOrElse(false)
         }
         release {
             optimization {
@@ -47,6 +50,8 @@ android {
         compose = true
         buildConfig = true
     }
+    // Compatible con el daemon Java25 existente; sin migrar AGP/Kotlin/Gradle.
+    testCoverage { jacocoVersion = "0.8.14" }
 }
 
 // Dependencias: ViewModels no conocen Retrofit ni el DAO; se inyectan mediante repositorios.
@@ -75,4 +80,37 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.navigation.compose)
+}
+
+// AGP9.3 no tiene la agregación experimental de AGP9.5. Unión JaCoCo explícita,
+// sin promediar porcentajes ni seleccionar sólo clases ejecutadas. No es dependencia del APK.
+val coberturaCli by configurations.creating
+dependencies {
+    add(coberturaCli.name, "org.jacoco:org.jacoco.cli:0.8.14:nodeps")
+}
+if (providers.gradleProperty("cobertura").map { it.toBooleanStrict() }.getOrElse(false)) {
+    tasks.register<JavaExec>("informeCoberturaCombinada") {
+        group = "verification"
+        description = "Une unitarias e instrumentadas5556 del MISMO bytecode; no conecta a dispositivos."
+        dependsOn("createDebugUnitTestCoverageReport")
+        classpath = coberturaCli
+        mainClass.set("org.jacoco.cli.internal.Main")
+        val unitarias = layout.buildDirectory.file("outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec").get().asFile
+        val instrumentadas = layout.buildDirectory.file("outputs/code_coverage/manual5556/coverage.ec").get().asFile
+        val kotlin = layout.buildDirectory.dir("intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes").get().asFile
+        val java = layout.buildDirectory.dir("intermediates/javac/debug/compileDebugJavaWithJavac/classes").get().asFile
+        val informe = layout.buildDirectory.dir("reports/coverage/combinada").get().asFile
+        inputs.files(unitarias, instrumentadas)
+        inputs.dir(kotlin)
+        inputs.dir(java)
+        outputs.dir(informe)
+        // Siempre conservar diagnóstico de IDs incompatibles, no aceptar un informe antiguo.
+        outputs.upToDateWhen { false }
+        args("report", unitarias.absolutePath, instrumentadas.absolutePath,
+            "--classfiles", kotlin.absolutePath, "--classfiles", java.absolutePath,
+            "--sourcefiles", file("src/main/java").absolutePath,
+            "--xml", informe.resolve("report.xml").absolutePath,
+            "--html", informe.resolve("html").absolutePath,
+            "--name", "EspaLearn debug JVM+5556")
+    }
 }

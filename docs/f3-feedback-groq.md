@@ -1,5 +1,7 @@
 # F3 — feedback opcional de vocabulario
 
+> **27/11/2026: panel real confirmado.** [Prueba manual autorizada](f3-panel-groq-real.md): Felipe cerróDescubrirdesdeAndroid, vio«FrasegeneradaconIA», captura inspeccionada yGROQpersistido/GETsinregenerar. Unintento259tokensinternos, GroqrestauradoOFF. Los resultados yla frase«falta comprobar» delcorte inicial abajo son históricos. No se repite generación ni se habilita por defecto.
+
 ## Qué hace el backend
 
 El `PUT` que confirma la etapa de F2 no llama a Groq. Después del cierre, el recurso `/api/v1/aprendices/{aprendizId}/recorridos/{recorridoId}/etapas/{etapaId}/feedback` permite:

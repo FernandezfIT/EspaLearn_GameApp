@@ -42,7 +42,8 @@ class SesionViewModel(
     idSesion: String = UUID.randomUUID().toString(),
     // F2 inyecta cierre remoto; las pruebas/previews EV2 conservan el contrato local por defecto.
     private val confirmarCierre: (suspend (List<ResultadoPalabra>) -> Resultado<Progreso>)? = null,
-    private val solicitarFeedbackCierre: (suspend () -> FraseFeedbackEv3?)? = null
+    private val solicitarFeedbackCierre: (suspend () -> FraseFeedbackEv3?)? = null,
+    private val esRepaso: Boolean = false
 ) : ViewModel() {
 
     // Instantánea previa al guardado: el estado global ya estará completado al finalizar.
@@ -151,7 +152,7 @@ class SesionViewModel(
                         it.copy(
                             guardandoFinalizacion = false,
                             etapaCompletada = true,
-                            moduloCompletadoPorPrimeraVez = etapa == Etapa.MENOS_APOYO &&
+                            moduloCompletadoPorPrimeraVez = !esRepaso && etapa == Etapa.MENOS_APOYO &&
                                 !moduloCompletadoAlIniciar && resultado.valor.moduloCompletado,
                             feedbackCierre = solicitarFeedbackCierre?.let {
                                 FraseFeedbackEv3(OrigenFeedback.LOCAL, "¡Etapa completada! Puedes seguir practicando.")
@@ -256,7 +257,7 @@ class SesionViewModel(
         }
     }
 
-    private fun tituloDeEtapa(etapa: Etapa): String = when (etapa) {
+    private fun tituloDeEtapa(etapa: Etapa): String = (if (esRepaso) "Repaso · " else "") + when (etapa) {
         Etapa.DESCUBRIR -> "Descubrir"
         Etapa.CON_APOYO -> "Con apoyo"
         Etapa.MENOS_APOYO -> "Menos apoyo"

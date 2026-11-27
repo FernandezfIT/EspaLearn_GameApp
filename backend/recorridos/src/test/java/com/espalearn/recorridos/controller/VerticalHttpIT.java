@@ -62,6 +62,88 @@ class VerticalHttpIT {
         return pedir("PUT", ruta(a) + "/recorridos/" + r.path("recorridoId").asText() + "/etapas/" + c.etapa(), c);
     }
 
+    private void completar(UUID aprendiz, JsonNode recorrido) throws Exception {
+        for (String etapa : List.of("descubrir", "con_apoyo", "menos_apoyo")) {
+            assertEquals(200, cerrar(aprendiz, recorrido, cierre(recorrido, etapa, UUID.randomUUID())).status());
+        }
+    }
+    private Respuesta repasar(UUID aprendiz, UUID solicitud) throws Exception {
+        return pedir("POST", ruta(aprendiz) + "/recorridos", Map.of("solicitudId", solicitud,
+                "tipo", "REPASO", "versionCatalogo", "prueba-3-v1"));
+    }
+
+    @Test void repasoCompletaTresEtapasSinCambiarCoberturaLogroNiHistoriaNormal() throws Exception {
+        UUID a = UUID.randomUUID();
+        JsonNode normal = crear(a); completar(a, normal);
+        String raiz = ruta(a) + "/recorridos";
+        var historia = pedir("GET", raiz + "/" + normal.path("recorridoId").asText(), null);
+        var progreso = pedir("GET", ruta(a) + "/progreso?version=prueba-3-v1", null);
+        UUID solicitud = UUID.randomUUID();
+        var nuevo = repasar(a, solicitud);
+        assertEquals(201, nuevo.status());
+        assertEquals("REPASO", nuevo.cuerpo().path("tipo").asText());
+        assertNotEquals(normal.path("recorridoId"), nuevo.cuerpo().path("recorridoId"));
+        var ids = new HashSet<String>(); nuevo.cuerpo().path("palabraIds").forEach(id -> ids.add(id.asText()));
+        assertEquals(Set.of("pan", "manzana", "pera"), ids);
+        assertEquals(new Respuesta(200, nuevo.cuerpo()), repasar(a, solicitud));
+        for (String etapa : List.of("descubrir", "con_apoyo", "menos_apoyo")) {
+            var c = cierre(nuevo.cuerpo(), etapa, UUID.randomUUID());
+            var aceptado = cerrar(a, nuevo.cuerpo(), c);
+            assertEquals(200, aceptado.status());
+            assertEquals(aceptado, cerrar(a, nuevo.cuerpo(), c));
+            assertEquals(progreso, pedir("GET", ruta(a) + "/progreso?version=prueba-3-v1", null));
+        }
+        var original = repasar(a, solicitud);
+        assertEquals(200, original.status());
+        assertEquals("COMPLETADO", original.cuerpo().path("estado").asText());
+        assertEquals(nuevo.cuerpo().path("recorridoId"), original.cuerpo().path("recorridoId"));
+        assertEquals(historia, pedir("GET", raiz + "/" + normal.path("recorridoId").asText(), null));
+        assertEquals(409, pedir("DELETE", raiz + "/" + nuevo.cuerpo().path("recorridoId").asText(), null).status());
+        assertEquals("PALABRAS_INSUFICIENTES", pedir("POST", raiz, Map.of("solicitudId", UUID.randomUUID(),
+                "tipo", "NORMAL", "versionCatalogo", "prueba-3-v1")).cuerpo().path("codigo").asText());
+        assertEquals(201, repasar(a, UUID.randomUUID()).status());
+        assertEquals(3L, sql.queryForObject("SELECT COUNT(*) FROM cierres_etapa WHERE recorrido_id=?", Long.class,
+                nuevo.cuerpo().path("recorridoId").asText()));
+    }
+
+    @Test void repasosConcurrentesRecuperanUnActivoYDescartarloNoBorraCobertura() throws Exception {
+        UUID a = UUID.randomUUID(); var normal = crear(a); completar(a, normal);
+        var progreso = pedir("GET", ruta(a) + "/progreso?version=prueba-3-v1", null);
+        UUID solicitud = UUID.randomUUID();
+        JsonNode repaso;
+        try (var pool = Executors.newFixedThreadPool(4)) {
+            var futuros = new ArrayList<Future<Respuesta>>();
+            for (int i = 0; i < 4; i++) futuros.add(pool.submit(() -> repasar(a, solicitud)));
+            var respuestas = new ArrayList<Respuesta>();
+            for (var futuro : futuros) respuestas.add(futuro.get(30, TimeUnit.SECONDS));
+            assertEquals(1, respuestas.stream().filter(r -> r.status() == 201).count());
+            assertEquals(1, respuestas.stream().map(Respuesta::cuerpo).distinct().count());
+            assertTrue(respuestas.stream().allMatch(r -> r.status() == 200 || r.status() == 201));
+            repaso = respuestas.getFirst().cuerpo();
+        }
+        assertEquals(200, cerrar(a, repaso, cierre(repaso, "descubrir", UUID.randomUUID())).status());
+        assertEquals(204, pedir("DELETE", ruta(a) + "/recorridos/" + repaso.path("recorridoId").asText(), null).status());
+        assertEquals(progreso, pedir("GET", ruta(a) + "/progreso?version=prueba-3-v1", null));
+        assertEquals("SOLICITUD_DESCARTADA", repasar(a, solicitud).cuerpo().path("codigo").asText());
+        assertEquals(201, repasar(a, UUID.randomUUID()).status());
+        assertEquals("COMPLETADO", pedir("GET", ruta(a) + "/recorridos/" + normal.path("recorridoId").asText(), null).cuerpo().path("estado").asText());
+    }
+
+    @Test void coberturaSeLimitaALasPalabrasDeLaVersionConsultada() throws Exception {
+        UUID a = UUID.randomUUID(); var normal = crear(a); completar(a, normal);
+        String version = "test-" + UUID.randomUUID().toString().substring(0, 20);
+        try {
+            sql.update("INSERT INTO palabras(palabra_id, version_catalogo, texto_espanol) VALUES ('pan', ?, 'Pan'), ('nuevo', ?, 'Nuevo')", version, version);
+            var progreso = pedir("GET", ruta(a) + "/progreso?version=" + version, null).cuerpo();
+            assertEquals(1, progreso.path("completadasUnicas").asInt());
+            assertEquals(2, progreso.path("totalPalabras").asInt());
+            assertTrue(progreso.path("primerRecorridoCompletado").asBoolean());
+            var rechazo = pedir("POST", ruta(a) + "/recorridos", Map.of("solicitudId", UUID.randomUUID(), "tipo", "REPASO", "versionCatalogo", version));
+            assertEquals(409, rechazo.status());
+            assertEquals("REPASO_NO_DISPONIBLE", rechazo.cuerpo().path("codigo").asText());
+        } finally { sql.update("DELETE FROM palabras WHERE version_catalogo=?", version); }
+    }
+
     // Vertical: nueve presentaciones/seis elecciones; equivocarse no bloquea la finalización.
     @Test void confirmaTresEtapasYCuentaTresPalabrasUnaVez() throws Exception {
         UUID a = UUID.randomUUID(); JsonNode r = crear(a);

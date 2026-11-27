@@ -1,0 +1,33 @@
+{
+  "versionCatalogo": "editorial-150-v1",
+  "estado": "integrado_demo150",
+  "activacion": {
+    "versionCatalogo": "catalogo-150-v1",
+    "schema": "V11",
+    "tipo": "demo150_no_certificacion_pedagogica"
+  },
+  "validacionPedagogica": false,
+  "verificacion": "contenido/VERIFICACION-INVENTARIO.md",
+  "lotes": [
+    {
+      "catalogo": "contenido/catalogo-piloto-v1.json",
+      "arte": "contenido/openmoji-manifest.json"
+    },
+    {
+      "catalogo": "contenido/lote-02-v1.json",
+      "arte": "contenido/openmoji-lote02-manifest.json"
+    },
+    {
+      "catalogo": "contenido/lote-03-v1.json",
+      "arte": "contenido/openmoji-lote03-manifest.json"
+    },
+    {
+      "catalogo": "contenido/lote-04-v1.json",
+      "arte": "contenido/openmoji-lote04-manifest.json"
+    },
+    {
+      "catalogo": "contenido/lote-05-v1.json",
+      "arte": "contenido/openmoji-lote05-manifest.json"
+    }
+  ]
+}

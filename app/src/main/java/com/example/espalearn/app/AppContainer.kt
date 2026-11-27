@@ -12,6 +12,7 @@ import com.example.espalearn.repository.ContenidoRoom
 import com.example.espalearn.repository.VerticalRepository
 import com.example.espalearn.repository.VerticalRepositoryReal
 import com.example.espalearn.ui.mapping.IlustracionUnidadUi
+import com.example.espalearn.ui.mapping.IlustracionOpenMojiUi
 import com.example.espalearn.repository.AppPreferencesStore
 import com.example.espalearn.repository.AppRepository
 import com.example.espalearn.repository.LocalAppRepository
@@ -29,7 +30,8 @@ class AppContainer(
     // Inyección para verificar la vertical con almacenes y servidor de prueba aislados.
     private val storeOverride: DataStore<Preferences>? = null,
     private val databaseOverride: ContenidoDatabase? = null,
-    private val apiOverride: RecorridosApi? = null
+    private val apiOverride: RecorridosApi? = null,
+    private val versionCatalogo: String = "catalogo-150-v1"
 ) {
 
     private val applicationContext = context.applicationContext
@@ -44,7 +46,7 @@ class AppContainer(
     val vertical: VerticalRepository by lazy {
         VerticalRepositoryReal(apiOverride ?: RecorridosApi.crear(BuildConfig.API_BASE_URL),
             ContenidoRoom(contenidoDatabase.contenidoDao()), PreferenciasEv3(dataStore),
-            IlustracionUnidadUi.entries.map { it.recurso }.toSet())
+            (IlustracionUnidadUi.entries.map { it.recurso } + IlustracionOpenMojiUi.entries.map { it.recurso }).toSet(), version = versionCatalogo)
     }
 
     val repositorio: AppRepository by lazy {

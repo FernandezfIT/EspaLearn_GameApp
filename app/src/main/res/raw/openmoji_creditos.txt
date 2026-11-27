@@ -1,0 +1,80 @@
+Ilustraciones OpenMoji 17.0.0
+
+Todos estos iconos fueron diseñados por OpenMoji, el proyecto abierto de emojis e iconos de HfG Schwäbisch Gmünd, Benedikt Groß, Daniel Utz y sus colaboradores.
+
+Proyecto y fuentes: https://openmoji.org/
+Versión: https://github.com/hfg-gmuend/openmoji/tree/17.0.0
+Commit de origen: f9fc506a3f913be9897ab0181d611d4c910a4104
+Archivos originales: color/618x618/{código}.png
+
+Autoría de los ciento cincuenta recursos incorporados.
+Primeros treinta (piloto y lote 02):
+• Miriam Vollmeier: pan (1F35E) y queso (1F9C0).
+• Liz Bravo: manzana roja (1F34E), mandarina (1F34A), fresa (1F353) y pepino (1F952).
+• Marius Schnabel: pera (1F350), plátano (1F34C), limón (1F34B), zanahoria (1F955), tomate (1F345), papa (1F954), sandía (1F349), cereza (1F352), piña (1F34D), kiwi (1F95D), durazno (1F351), palta (1F951) y brócoli (1F966).
+• Hend Hourani: uva (1F347).
+• Sofie Ascherl: perro (1F415), gato (1F408), conejo (1F407), ratón (1F401), vaca (1F404), caballo (1F40E), oveja (1F411) y cerdo (1F416).
+• Selina Bauder: pez (1F41F) y pato (1F986).
+
+Lote 03, treinta recursos adicionales:
+• Jonas Roßner: gafas (1F453), cuchara (1F944), libro (1F4D6), sombrero (1F3A9), zapato (1F45E), pantalón (1F456) y vestido (1F457).
+• Laura Humpfer: biberón (1F37C) y globo (1F388).
+• Laura Schießer: bufanda (1F9E3) y calcetín (1F9E6).
+• Lisa Schulz: llave (1F511), puerta (1F6AA) y cama (1F6CF).
+• Liz Bravo: ventana (1FA9F) y espejo (1FA9E).
+• Marius Schnabel: sobre (2709).
+• Rana Cakir: lápiz (270F) y campana (1F514).
+• Sam Eckert: silla (1FA91).
+• Sina Schulz: tijeras (2702), regla (1F4CF) y linterna (1F526).
+• Tonia Reinhardt: escoba (1F9F9), cesta (1F9FA), jabón (1F9FC), esponja (1F9FD) e imán (1F9F2).
+• Vanessa Boutzikoudi: pelota (26BD) y paraguas (2602).
+
+Lote 04, treinta recursos adicionales:
+• Guemil Project: fuego (1F525).
+• Hilda Kalyoncu: árbol (1F333) y flor (1F33C).
+• Johanna Wellnitz: moto (1F3CD).
+• Kris Kowal: cohete (1F680).
+• Liz Bravo: piedra (1FAA8).
+• Lois Proksch: luna (1F315).
+• Nadja Grün: tren (1F686).
+• Ricarda Krejci: hoja (1F343).
+• Robert Winslow: tortuga (1F422) y mariposa (1F98B).
+• Ronja Bäurlen: auto (1F697), autobús (1F68C), avión (2708), barco (1F6A2), bicicleta (1F6B2), helicóptero (1F681) y tractor (1F69C).
+• Selina Bauder: serpiente (1F40D) y abeja (1F41D).
+• Sofie Ascherl: elefante (1F418), jirafa (1F992), cebra (1F993), león (1F981), tigre (1F405) y mono (1F412).
+• Vanessa Boutzikoudi: sol (2600), estrella (2B50), nube (2601) y arcoíris (1F308).
+
+Lote 05, sesenta recursos adicionales:
+• Daniel Utz: pie (1F9B6).
+• Evelyn Soos: mantequilla (1F9C8).
+• Guemil Project: volcán (1F30B).
+• Hilda Kalyoncu: martillo (1F528).
+• Jonas Dunkel: maleta (1F9F3).
+• Jonas Roßner: pila (1F50B) y enchufe (1F50C).
+• Julian Grüneberg: ojo (1F441), oreja (1F442), nariz (1F443), boca (1F444), lengua (1F445), mano (270B) y brazo (1F4AA).
+• Kai Wanschura: teléfono (260E).
+• Kris Kowal: delfín (1F42C) y ballena (1F40B).
+• Laura Humpfer: leche (1F95B).
+• Laura Schießer: diente (1F9B7) y pierna (1F9B5).
+• Lisa Schulz: candado (1F512).
+• Liz Bravo: destornillador (1FA9B), serrucho (1FA9A), escalera (1FA9C), pimiento (1FAD1) y planeta (1FA90).
+• Marius Schnabel: maíz (1F33D), berenjena (1F346) y coco (1F965).
+• Martin Wehl: montaña (26F0), isla (1F3DD), playa (1F3D6) y desierto (1F3DC).
+• Miriam Vollmeier: arroz (1F35A).
+• Niklas Kuntz: huevo (1F95A).
+• Rana Cakir: reloj (231A).
+• Sam Eckert: hacha (1FA93).
+• Selina Bauder: pingüino (1F427), tiburón (1F988) y pulpo (1F419).
+• Sina Schulz: ampolleta (1F4A1), guitarra (1F3B8), tambor (1F941), trompeta (1F3BA), violín (1F3BB), saxofón (1F3B7), televisor (1F4FA), radio (1F4FB) y cámara (1F4F7).
+• Sofie Ascherl: zorro (1F98A), lobo (1F43A), oso (1F43B), panda (1F43C) y koala (1F428).
+• Vanessa Boutzikoudi: ola (1F30A), nieve (2744), lluvia (1F327) y rayo (26A1).
+• Yasmin Abdullahi: cebolla (1F9C5) y ajo (1F9C4).
+
+Licencia de los gráficos: Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Se incorporan los PNG originales sin modificaciones artísticas. Se ajustan de tamaño al dibujarlos en pantalla. Los archivos y sus huellas se identifican en los manifiestos declarados por contenido/inventario-v1.json del repositorio de EspaLearn (openmoji-manifest.json, openmoji-lote02-manifest.json, openmoji-lote03-manifest.json, openmoji-lote04-manifest.json y openmoji-lote05-manifest.json).
+
+Los gráficos se ofrecen tal cual, sin garantías, de acuerdo con su licencia. No se afirma patrocinio ni aprobación de OpenMoji sobre EspaLearn. La licencia gráfica no se atribuye al código ni a las ilustraciones Canvas propias anteriores.
+
+Esta incorporación no acredita revisión pedagógica ni que todas estas palabras ya estén activadas en el servidor.

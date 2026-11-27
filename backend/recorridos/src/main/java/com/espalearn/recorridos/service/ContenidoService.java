@@ -34,8 +34,8 @@ public class ContenidoService {
     public ProgresoResponse progreso(UUID aprendiz, String version) {
         int total = palabras.countByVersionCatalogo(version);
         if (total == 0) throw conflicto("CATALOGO_INCOMPATIBLE", "El catálogo no está disponible.");
-        return new ProgresoResponse(recorridos.completadasUnicas(aprendiz.toString()), total,
-                recorridos.existsByAprendizIdAndEstado(aprendiz.toString(), Recorrido.Estado.COMPLETADO));
+        return new ProgresoResponse(recorridos.completadasUnicas(aprendiz.toString(), version), total,
+                recorridos.existsByAprendizIdAndEstadoAndTipo(aprendiz.toString(), Recorrido.Estado.COMPLETADO, Recorrido.Tipo.NORMAL));
     }
     private ReglaNegocioException conflicto(String codigo, String mensaje) {
         return new ReglaNegocioException(codigo, mensaje, false);

@@ -1,0 +1,168 @@
+{
+  "versionCatalogo": "lote-editorial-02-v1",
+  "estado": "lote_no_activado",
+  "validacionPedagogica": false,
+  "verificacion": "contenido/VERIFICACION-LOTE-02.md",
+  "palabras": [
+    {
+      "palabraId": "uva", "textoEspanol": "Uva", "apoyoTurco": "Üzüm",
+      "explicacion": "La uva es el fruto de la vid.", "imagenClave": "openmoji_uva",
+      "opciones": [{"id": "uva_a", "textoEspanol": "Uva"}, {"id": "uva_b", "textoEspanol": "Queso"}],
+      "respuestaEsperadaId": "uva_a",
+      "fuentes": ["https://dle.rae.es/uva", "https://sozluk.gov.tr/gts?ara=%C3%BCz%C3%BCm"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "sandia", "textoEspanol": "Sandía", "apoyoTurco": "Karpuz",
+      "explicacion": "La sandía tiene pulpa dulce y aguanosa.", "imagenClave": "openmoji_sandia",
+      "opciones": [{"id": "sandia_a", "textoEspanol": "Limón"}, {"id": "sandia_b", "textoEspanol": "Sandía"}],
+      "respuestaEsperadaId": "sandia_b",
+      "fuentes": ["https://dle.rae.es/sand%C3%ADa", "https://sozluk.gov.tr/gts?ara=karpuz"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "fresa", "textoEspanol": "Fresa", "apoyoTurco": "Çilek",
+      "explicacion": "La fresa es un fruto fragante.", "imagenClave": "openmoji_fresa",
+      "opciones": [{"id": "fresa_a", "textoEspanol": "Fresa"}, {"id": "fresa_b", "textoEspanol": "Plátano"}],
+      "respuestaEsperadaId": "fresa_a",
+      "fuentes": ["https://dle.rae.es/fresa", "https://sozluk.gov.tr/gts?ara=%C3%A7ilek"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "cereza", "textoEspanol": "Cereza", "apoyoTurco": "Kiraz",
+      "explicacion": "La cereza tiene pulpa jugosa.", "imagenClave": "openmoji_cereza",
+      "opciones": [{"id": "cereza_a", "textoEspanol": "Pera"}, {"id": "cereza_b", "textoEspanol": "Cereza"}],
+      "respuestaEsperadaId": "cereza_b",
+      "fuentes": ["https://dle.rae.es/cereza", "https://sozluk.gov.tr/gts?ara=kiraz"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pina", "textoEspanol": "Piña", "apoyoTurco": "Ananas",
+      "explicacion": "La piña termina en un penacho de hojas.", "imagenClave": "openmoji_pina",
+      "opciones": [{"id": "pina_a", "textoEspanol": "Piña"}, {"id": "pina_b", "textoEspanol": "Manzana"}],
+      "respuestaEsperadaId": "pina_a",
+      "fuentes": ["https://dle.rae.es/pi%C3%B1a", "https://sozluk.gov.tr/gts?ara=ananas"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "kiwi", "textoEspanol": "Kiwi", "apoyoTurco": "Kivi",
+      "explicacion": "El kiwi tiene piel ligeramente vellosa.", "imagenClave": "openmoji_kiwi",
+      "opciones": [{"id": "kiwi_a", "textoEspanol": "Zanahoria"}, {"id": "kiwi_b", "textoEspanol": "Kiwi"}],
+      "respuestaEsperadaId": "kiwi_b",
+      "fuentes": ["https://dle.rae.es/kiwi", "https://sozluk.gov.tr/gts?ara=kivi"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "durazno", "textoEspanol": "Durazno", "apoyoTurco": "Şeftali",
+      "explicacion": "El durazno tiene un surco longitudinal.", "imagenClave": "openmoji_durazno",
+      "opciones": [{"id": "durazno_a", "textoEspanol": "Durazno"}, {"id": "durazno_b", "textoEspanol": "Papa"}],
+      "respuestaEsperadaId": "durazno_a",
+      "fuentes": ["https://dle.rae.es/durazno", "https://sozluk.gov.tr/gts?ara=%C5%9Feftali", "https://www.asale.org/damer/durazno"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "palta", "textoEspanol": "Palta", "apoyoTurco": "Avokado",
+      "explicacion": "La palta es el fruto del palto.", "imagenClave": "openmoji_palta",
+      "opciones": [{"id": "palta_a", "textoEspanol": "Tomate"}, {"id": "palta_b", "textoEspanol": "Palta"}],
+      "respuestaEsperadaId": "palta_b",
+      "fuentes": ["https://dle.rae.es/palta", "https://sozluk.gov.tr/gts?ara=avokado", "https://dle.rae.es/palto"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pepino", "textoEspanol": "Pepino", "apoyoTurco": "Salatalık",
+      "explicacion": "El pepino es un fruto comestible.", "imagenClave": "openmoji_pepino",
+      "opciones": [{"id": "pepino_a", "textoEspanol": "Pepino"}, {"id": "pepino_b", "textoEspanol": "Mandarina"}],
+      "respuestaEsperadaId": "pepino_a",
+      "fuentes": ["https://dle.rae.es/pepino", "https://sozluk.gov.tr/gts?ara=salatal%C4%B1k", "https://sozluk.gov.tr/gts?ara=h%C4%B1yar"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "brocoli", "textoEspanol": "Brócoli", "apoyoTurco": "Brokoli",
+      "explicacion": "El brócoli es una variedad de col.", "imagenClave": "openmoji_brocoli",
+      "opciones": [{"id": "brocoli_a", "textoEspanol": "Pan"}, {"id": "brocoli_b", "textoEspanol": "Brócoli"}],
+      "respuestaEsperadaId": "brocoli_b",
+      "fuentes": ["https://dle.rae.es/br%C3%B3coli", "https://sozluk.gov.tr/gts?ara=brokoli", "https://dle.rae.es/br%C3%A9col"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "perro", "textoEspanol": "Perro", "apoyoTurco": "Köpek",
+      "explicacion": "El perro tiene buen olfato.", "imagenClave": "openmoji_perro",
+      "opciones": [{"id": "perro_a", "textoEspanol": "Perro"}, {"id": "perro_b", "textoEspanol": "Pato"}],
+      "respuestaEsperadaId": "perro_a",
+      "fuentes": ["https://dle.rae.es/perro", "https://sozluk.gov.tr/gts?ara=k%C3%B6pek"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "gato", "textoEspanol": "Gato", "apoyoTurco": "Kedi",
+      "explicacion": "El gato tiene lengua áspera.", "imagenClave": "openmoji_gato",
+      "opciones": [{"id": "gato_a", "textoEspanol": "Vaca"}, {"id": "gato_b", "textoEspanol": "Gato"}],
+      "respuestaEsperadaId": "gato_b",
+      "fuentes": ["https://dle.rae.es/gato", "https://sozluk.gov.tr/gts?ara=kedi"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "conejo", "textoEspanol": "Conejo", "apoyoTurco": "Tavşan",
+      "explicacion": "El conejo tiene orejas largas.", "imagenClave": "openmoji_conejo",
+      "opciones": [{"id": "conejo_a", "textoEspanol": "Conejo"}, {"id": "conejo_b", "textoEspanol": "Caballo"}],
+      "respuestaEsperadaId": "conejo_a",
+      "fuentes": ["https://dle.rae.es/conejo", "https://sozluk.gov.tr/gts?ara=tav%C5%9Fan", "https://sozluk.gov.tr/gts?ara=ada%20tav%C5%9Fan%C4%B1", "https://www.pau.edu.tr/hadek/tr/sayfa/hadyek-yonergesi", "https://www.seslisozluk.net/rabbit-nedir-ne-demek/"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "raton", "textoEspanol": "Ratón", "apoyoTurco": "Fare",
+      "explicacion": "El ratón tiene cola larga.", "imagenClave": "openmoji_raton",
+      "opciones": [{"id": "raton_a", "textoEspanol": "Cerdo"}, {"id": "raton_b", "textoEspanol": "Ratón"}],
+      "respuestaEsperadaId": "raton_b",
+      "fuentes": ["https://dle.rae.es/rat%C3%B3n", "https://sozluk.gov.tr/gts?ara=fare", "https://sozluk.gov.tr/gts?ara=s%C4%B1%C3%A7an"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "vaca", "textoEspanol": "Vaca", "apoyoTurco": "İnek",
+      "explicacion": "La vaca es hembra del toro.", "imagenClave": "openmoji_vaca",
+      "opciones": [{"id": "vaca_a", "textoEspanol": "Vaca"}, {"id": "vaca_b", "textoEspanol": "Pez"}],
+      "respuestaEsperadaId": "vaca_a",
+      "fuentes": ["https://dle.rae.es/vaca", "https://sozluk.gov.tr/gts?ara=inek", "https://sozluk.gov.tr/gts?ara=%C3%B6k%C3%BCz", "https://sozluk.gov.tr/gts?ara=manda"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "caballo", "textoEspanol": "Caballo", "apoyoTurco": "At",
+      "explicacion": "El caballo tiene patas largas.", "imagenClave": "openmoji_caballo",
+      "opciones": [{"id": "caballo_a", "textoEspanol": "Gato"}, {"id": "caballo_b", "textoEspanol": "Caballo"}],
+      "respuestaEsperadaId": "caballo_b",
+      "fuentes": ["https://dle.rae.es/caballo", "https://sozluk.gov.tr/gts?ara=at"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "oveja", "textoEspanol": "Oveja", "apoyoTurco": "Dişi koyun",
+      "explicacion": "La oveja tiene lana.", "imagenClave": "openmoji_oveja",
+      "opciones": [{"id": "oveja_a", "textoEspanol": "Oveja"}, {"id": "oveja_b", "textoEspanol": "Perro"}],
+      "respuestaEsperadaId": "oveja_a",
+      "fuentes": ["https://dle.rae.es/oveja", "https://sozluk.gov.tr/gts?ara=koyun", "https://sozluk.gov.tr/gts?ara=di%C5%9Fi"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "cerdo", "textoEspanol": "Cerdo", "apoyoTurco": "Domuz",
+      "explicacion": "El cerdo tiene patas cortas.", "imagenClave": "openmoji_cerdo",
+      "opciones": [{"id": "cerdo_a", "textoEspanol": "Conejo"}, {"id": "cerdo_b", "textoEspanol": "Cerdo"}],
+      "respuestaEsperadaId": "cerdo_b",
+      "fuentes": ["https://dle.rae.es/cerdo", "https://sozluk.gov.tr/gts?ara=domuz"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pez", "textoEspanol": "Pez", "apoyoTurco": "Balık",
+      "explicacion": "El pez es un animal acuático.", "imagenClave": "openmoji_pez",
+      "opciones": [{"id": "pez_a", "textoEspanol": "Pez"}, {"id": "pez_b", "textoEspanol": "Oveja"}],
+      "respuestaEsperadaId": "pez_a",
+      "fuentes": ["https://dle.rae.es/pez", "https://sozluk.gov.tr/gts?ara=bal%C4%B1k"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pato", "textoEspanol": "Pato", "apoyoTurco": "Ördek",
+      "explicacion": "El pato es un ave acuática.", "imagenClave": "openmoji_pato",
+      "opciones": [{"id": "pato_a", "textoEspanol": "Ratón"}, {"id": "pato_b", "textoEspanol": "Pato"}],
+      "respuestaEsperadaId": "pato_b",
+      "fuentes": ["https://dle.rae.es/pato", "https://sozluk.gov.tr/gts?ara=%C3%B6rdek"],
+      "revisionLexica": "cotejo_dle_tdk", "revisionVisual": "inspeccion_tecnica"
+    }
+  ]
+}

@@ -57,6 +57,21 @@ class SesionRemotaTest {
         assertTrue(cuerpos.last().all { it.ayudaUsada })
         assertTrue(vm.etapaFinalizada.value)
     }
+    @Test fun `repaso se identifica en cada paso y no anuncia otro primer logro`() = runTest(dispatcher) {
+        val local = perfil()
+        val vm = SesionViewModel(local, Etapa.MENOS_APOYO, unidades,
+            confirmarCierre = { Resultado.Exito(Progreso(Etapa.entries.toSet())) }, esRepaso = true)
+        unidades.forEach {
+            assertEquals("Repaso · Menos apoyo", vm.estado.value.tituloEtapa)
+            vm.verAyuda(); vm.elegir(it.respuestaEsperadaId); vm.continuar()
+        }
+        advanceUntilIdle()
+        assertTrue(vm.estado.value.etapaCompletada)
+        assertFalse(vm.estado.value.moduloCompletadoPorPrimeraVez)
+        assertTrue((local.estadoAplicacion.value as com.example.espalearn.model.state.AppUiState.ListoConPerfil)
+            .progreso.etapasCompletadas.isEmpty())
+    }
+
     @Test fun `explicacion editorial no revela respuesta antes de elegir`() = runTest(dispatcher) {
         val vm = SesionViewModel(perfil(), Etapa.CON_APOYO, unidades)
         assertNull(MapeoPresentacion.sesionParaPresentacion(vm.estado.value).explicacion)

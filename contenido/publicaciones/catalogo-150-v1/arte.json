@@ -1,0 +1,2110 @@
+{
+  "proyecto": "OpenMoji",
+  "version": "17.0.0",
+  "commit": "f9fc506a3f913be9897ab0181d611d4c910a4104",
+  "licencia": "CC-BY-SA-4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "modificaciones": "Ninguna: PNG originales sin editar.",
+  "imagenes": [
+    {
+      "imagenClave": "openmoji_pan",
+      "codigo": "1F35E",
+      "anotacion": "bread",
+      "autor": "Miriam Vollmeier",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pan.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F35E.png",
+      "sha256": "6d6486d4d63a3feb01b75791dd8592712acd178ca5ee62248d42a4570402d2f5",
+      "bytes": 4182,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_manzana",
+      "codigo": "1F34E",
+      "anotacion": "red apple",
+      "autor": "Liz Bravo",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_manzana.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F34E.png",
+      "sha256": "8534c1bec8bde9d9641656508ab9476ad46acac394bd2de25bc0e6eeca4f5a72",
+      "bytes": 9919,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_pera",
+      "codigo": "1F350",
+      "anotacion": "pear",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pera.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F350.png",
+      "sha256": "af7cb6bc9c4b811eefb39ec1eb066a90537eb8d04021c43cdc7a34e50e2a1f71",
+      "bytes": 8732,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_platano",
+      "codigo": "1F34C",
+      "anotacion": "banana",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_platano.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F34C.png",
+      "sha256": "27bd3c262ba8a9e2b7a96d7f43ef710c7309c3f2773a8c9001b5cafbdf47330b",
+      "bytes": 10005,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_limon",
+      "codigo": "1F34B",
+      "anotacion": "lemon",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_limon.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F34B.png",
+      "sha256": "d2f2bc2bdf10ba4e10f73631cf3ff8a134ce6ebb42b6b5b9e1683ca958d7a1db",
+      "bytes": 8695,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_mandarina",
+      "codigo": "1F34A",
+      "anotacion": "tangerine",
+      "autor": "Liz Bravo",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_mandarina.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F34A.png",
+      "sha256": "76da2e1e6538a571c1a1d80e4a41b3afb7fc67d9d0f68a5d0ca2c8dca9690391",
+      "bytes": 9726,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_zanahoria",
+      "codigo": "1F955",
+      "anotacion": "carrot",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_zanahoria.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F955.png",
+      "sha256": "fe0116d2048b118010126186feb27caccfd8ac5c574163ef13d83de4e265bdf2",
+      "bytes": 8410,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_tomate",
+      "codigo": "1F345",
+      "anotacion": "tomato",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_tomate.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F345.png",
+      "sha256": "a38a4a6ec5a54955ea85df00f2b64025c680bf10412e59a9d8f25d6aee498e96",
+      "bytes": 11072,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_papa",
+      "codigo": "1F954",
+      "anotacion": "potato",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_papa.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F954.png",
+      "sha256": "77dbc9884c062300ea4b3756986d03d9458dce09cd06bad7ceb75960102ff676",
+      "bytes": 8900,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_queso",
+      "codigo": "1F9C0",
+      "anotacion": "cheese wedge",
+      "autor": "Miriam Vollmeier",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_queso.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9C0.png",
+      "sha256": "aeb039f3a4f1f43e3e87001762f42d3253e16796431b4485107309bb21837115",
+      "bytes": 9617,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_uva",
+      "codigo": "1F347",
+      "anotacion": "grapes",
+      "autor": "Hend Hourani",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_uva.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F347.png",
+      "sha256": "f61e4d0d30eac0383481c5e2b50f27c8ae4a66238d4ef82da459635420bd70e4",
+      "bytes": 15017,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_sandia",
+      "codigo": "1F349",
+      "anotacion": "watermelon",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_sandia.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F349.png",
+      "sha256": "93f95535b3fd36979137a4097be89436579097e1df49e671504381cbc2161bcf",
+      "bytes": 10682,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_fresa",
+      "codigo": "1F353",
+      "anotacion": "strawberry",
+      "autor": "Liz Bravo",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_fresa.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F353.png",
+      "sha256": "9e80cb897208f4657c56a1ac1b90f1c17efa730233cbfebda77465bb1de56e0c",
+      "bytes": 12094,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_cereza",
+      "codigo": "1F352",
+      "anotacion": "cherries",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_cereza.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F352.png",
+      "sha256": "4883c87e1b94729d2de1a784237d7bc2fb9f686187032ac7ef6e33b985d68dc5",
+      "bytes": 11628,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_pina",
+      "codigo": "1F34D",
+      "anotacion": "pineapple",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pina.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F34D.png",
+      "sha256": "e5010a6dd9d95e6eb4ed90833f405a91556978580017b2998e8282528a90e8d9",
+      "bytes": 10214,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_kiwi",
+      "codigo": "1F95D",
+      "anotacion": "kiwi fruit",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_kiwi.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F95D.png",
+      "sha256": "6e98bd0f674d1ae8e31f3ea6e3c03c8d4311e4bf1db5034f69b63ebcf2802475",
+      "bytes": 13903,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_durazno",
+      "codigo": "1F351",
+      "anotacion": "peach",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_durazno.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F351.png",
+      "sha256": "0d0f6f6176cb09daa697550d6f2536b5749a417450d21157e0fa25eea463b872",
+      "bytes": 12998,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_palta",
+      "codigo": "1F951",
+      "anotacion": "avocado",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_palta.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F951.png",
+      "sha256": "77842f3abddd33a632b11c5d66e56fe928f07baf0d242a537e48921d4d7deb90",
+      "bytes": 10725,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_pepino",
+      "codigo": "1F952",
+      "anotacion": "cucumber",
+      "autor": "Liz Bravo",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pepino.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F952.png",
+      "sha256": "60ef61232c530bb03f8a5a568e0819e0e1918e9635de96e73fd885d1638fecee",
+      "bytes": 9691,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_brocoli",
+      "codigo": "1F966",
+      "anotacion": "broccoli",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_brocoli.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F966.png",
+      "sha256": "83b85a7c28016be867dd0111943cc8b32cf4e866d129c4a6aa4891aa47a0dcd4",
+      "bytes": 8413,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_perro",
+      "codigo": "1F415",
+      "anotacion": "dog",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_perro.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F415.png",
+      "sha256": "3d0549a4b10cd13b4d60588484e73c553dee94a436cd328935d31594d550e3aa",
+      "bytes": 14450,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_gato",
+      "codigo": "1F408",
+      "anotacion": "cat",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_gato.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F408.png",
+      "sha256": "07bda0a7581705970eb8939ba77dd1d3cbf7c10a2aeda61048226d5299512844",
+      "bytes": 12886,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_conejo",
+      "codigo": "1F407",
+      "anotacion": "rabbit",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_conejo.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F407.png",
+      "sha256": "83385bcd6bbedb319f33ef73333b1dad5cd22dae32a785eb31621da4d8238cc2",
+      "bytes": 12275,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_raton",
+      "codigo": "1F401",
+      "anotacion": "mouse",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_raton.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F401.png",
+      "sha256": "88f6b19dd9f0596df1627234bd3bda0abd515c7678b6afc6073ec434a5cb8640",
+      "bytes": 11415,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_vaca",
+      "codigo": "1F404",
+      "anotacion": "cow",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_vaca.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F404.png",
+      "sha256": "babacc0d13ba696fc93a5955bb861f99fe62360007093416a87fe27228ba2c67",
+      "bytes": 12614,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_caballo",
+      "codigo": "1F40E",
+      "anotacion": "horse",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_caballo.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F40E.png",
+      "sha256": "1f1c388f284dce75b0c5d114e884287e3e800a9db8d113c90c7dda31f1e02731",
+      "bytes": 15440,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_oveja",
+      "codigo": "1F411",
+      "anotacion": "ewe",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_oveja.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F411.png",
+      "sha256": "30bc03b3c05a985d3c9c01d6dfe9371eaf626ce3449e57d5b08b7d0fe6b99286",
+      "bytes": 13105,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_cerdo",
+      "codigo": "1F416",
+      "anotacion": "pig",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_cerdo.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F416.png",
+      "sha256": "7b5beb827b9a59000a0609a874da6cff5d998a00743d189c7912a40fbbc39041",
+      "bytes": 11850,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_pez",
+      "codigo": "1F41F",
+      "anotacion": "fish",
+      "autor": "Selina Bauder",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pez.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F41F.png",
+      "sha256": "acc0c7d2069c80320bb2aca68e432463fadf2df357cb3a05dc74ecb9fac129ff",
+      "bytes": 9948,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_pato",
+      "codigo": "1F986",
+      "anotacion": "duck",
+      "autor": "Selina Bauder",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pato.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F986.png",
+      "sha256": "ed4479df65668ed139e182eedf74d5b893d630eb642d936f95f70e01186cd160",
+      "bytes": 12209,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_llave",
+      "codigo": "1F511",
+      "anotacion": "key",
+      "autor": "Lisa Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_llave.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F511.png",
+      "sha256": "33eb430f2263b9aedd4ea2cc618c4af9c064b00a12b9680ed249291e95fd3e22",
+      "bytes": 8253,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_puerta",
+      "codigo": "1F6AA",
+      "anotacion": "door",
+      "autor": "Lisa Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_puerta.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F6AA.png",
+      "sha256": "4db56a33a362a325f919dbf6b817f2a5607f234b0eb4a826d38a0012ee21930f",
+      "bytes": 3053,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_ventana",
+      "codigo": "1FA9F",
+      "anotacion": "window",
+      "autor": "Liz Bravo",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_ventana.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1FA9F.png",
+      "sha256": "20bac729d9bb1b02db66a5eab8638019c38eecfee5b7402656306e4c6e8f1ce7",
+      "bytes": 3872,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_silla",
+      "codigo": "1FA91",
+      "anotacion": "chair",
+      "autor": "Sam Eckert",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_silla.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1FA91.png",
+      "sha256": "244f8362b50ce0b225b9a8c25c824b116bc63add97b2e92c707b2ffd5079aab4",
+      "bytes": 9231,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_cama",
+      "codigo": "1F6CF",
+      "anotacion": "bed",
+      "autor": "Lisa Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_cama.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F6CF.png",
+      "sha256": "becdece392f1e9b65d0a6add7393eb72e77cae187e9e517ce7b0f26f42dfcade",
+      "bytes": 3357,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_espejo",
+      "codigo": "1FA9E",
+      "anotacion": "mirror",
+      "autor": "Liz Bravo",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_espejo.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1FA9E.png",
+      "sha256": "8d6ed9b7ef145438d5f5de214d06dd245d00fb41f6ac0046017d40796e0a9554",
+      "bytes": 14225,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_escoba",
+      "codigo": "1F9F9",
+      "anotacion": "broom",
+      "autor": "Tonia Reinhardt",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_escoba.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9F9.png",
+      "sha256": "bf4034ff412cb4584b00a9aeefbf0e8ff049b37fb3a5a31f394ff0cd88179d65",
+      "bytes": 9066,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_cesta",
+      "codigo": "1F9FA",
+      "anotacion": "basket",
+      "autor": "Tonia Reinhardt",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_cesta.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9FA.png",
+      "sha256": "6963454abf1e38804b0ad90e3bed42e2d8d94c22357bfc6bb94775b10292ab54",
+      "bytes": 10698,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_jabon",
+      "codigo": "1F9FC",
+      "anotacion": "soap",
+      "autor": "Tonia Reinhardt",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_jabon.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9FC.png",
+      "sha256": "d03e97c0c6629a332a2806ee966fdb0dc15c175b156137a1b2648805fd6c9e57",
+      "bytes": 7846,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_esponja",
+      "codigo": "1F9FD",
+      "anotacion": "sponge",
+      "autor": "Tonia Reinhardt",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_esponja.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9FD.png",
+      "sha256": "f27c3e98e86b7ef6568463d3b5882ddd3dc27c13dc8100a9161b43e05f41ad0f",
+      "bytes": 10668,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_gafas",
+      "codigo": "1F453",
+      "anotacion": "glasses",
+      "autor": "Jonas Roßner",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_gafas.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F453.png",
+      "sha256": "7ea56c80ce5c706afa051f6feb7620040b7f58a6042077a9aadbd4a8be36194c",
+      "bytes": 13134,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_tijeras",
+      "codigo": "2702",
+      "anotacion": "scissors",
+      "autor": "Sina Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_tijeras.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/2702.png",
+      "sha256": "0623ab4ad252f9208c898dc65e417a1a6e757758c0e2e3723bdc87bc35aa5548",
+      "bytes": 13662,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_cuchara",
+      "codigo": "1F944",
+      "anotacion": "spoon",
+      "autor": "Jonas Roßner",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_cuchara.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F944.png",
+      "sha256": "3ac9afd1187ea55cb48afa6bf6d4e772856a8233267452793fa1ea6db7f36550",
+      "bytes": 5478,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_biberon",
+      "codigo": "1F37C",
+      "anotacion": "baby bottle",
+      "autor": "Laura Humpfer",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_biberon.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F37C.png",
+      "sha256": "cb97fcea4e9dab8db1687c7585ad2497cd0bff1cd5baa0e72f08bbdba10550d8",
+      "bytes": 7561,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_pelota",
+      "codigo": "26BD",
+      "anotacion": "soccer ball",
+      "autor": "Vanessa Boutzikoudi",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pelota.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/26BD.png",
+      "sha256": "0bf8507b43d1ee579af04a3917e26dd6d6f04d2db84aeb93c160fd65cbe0290d",
+      "bytes": 13764,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_globo",
+      "codigo": "1F388",
+      "anotacion": "balloon",
+      "autor": "Laura Humpfer",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_globo.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F388.png",
+      "sha256": "4774f80e4d5c5b516c42dbb22aed945bb421bb856fdf088e3d782e2f7d622f92",
+      "bytes": 11009,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_regla",
+      "codigo": "1F4CF",
+      "anotacion": "straight ruler",
+      "autor": "Sina Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_regla.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F4CF.png",
+      "sha256": "3c51fc244aaabe553599dd8f2f12269f112a62dbbaefd46fb1e9c1681c2b5baa",
+      "bytes": 10702,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_lapiz",
+      "codigo": "270F",
+      "anotacion": "pencil",
+      "autor": "Rana Cakir",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_lapiz.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/270F.png",
+      "sha256": "c4c22a4e1e054a855af88d58164d0b491eda1acc26f303e45ca27dfd2bf89aef",
+      "bytes": 4583,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_libro",
+      "codigo": "1F4D6",
+      "anotacion": "open book",
+      "autor": "Jonas Roßner",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_libro.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F4D6.png",
+      "sha256": "1c2ea5590075e2b4d39435bcf4020a487c6c2474e40d746cf7afc12cafd80d5c",
+      "bytes": 3926,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_sobre",
+      "codigo": "2709",
+      "anotacion": "envelope",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_sobre.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/2709.png",
+      "sha256": "fca043cb04687e9d22a32f60da59bde4596a9e5254a8b81c3020e325879d2071",
+      "bytes": 5669,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_bufanda",
+      "codigo": "1F9E3",
+      "anotacion": "scarf",
+      "autor": "Laura Schießer",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_bufanda.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9E3.png",
+      "sha256": "5a5c8f70b2454ddc1ce3d699b0429d8d91c9b043d8289ab3738de984cb7226e7",
+      "bytes": 9379,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_campana",
+      "codigo": "1F514",
+      "anotacion": "bell",
+      "autor": "Rana Cakir",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_campana.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F514.png",
+      "sha256": "255b0e114c6b0278fbe861da4343ebf7befa7f9bdc1da68a23b1cd35a5fd91f4",
+      "bytes": 8026,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_linterna",
+      "codigo": "1F526",
+      "anotacion": "flashlight",
+      "autor": "Sina Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_linterna.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F526.png",
+      "sha256": "f32ef1ede596a88908a5eaadff1118409b93689f4b9b56906c7daa6609616bc0",
+      "bytes": 6093,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_iman",
+      "codigo": "1F9F2",
+      "anotacion": "magnet",
+      "autor": "Tonia Reinhardt",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_iman.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9F2.png",
+      "sha256": "eb53f2cfdc3119ce795b6ae836a0d209cc8be8a6f1006689d3e292fb2dbc9c19",
+      "bytes": 8429,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_paraguas",
+      "codigo": "2602",
+      "anotacion": "umbrella",
+      "autor": "Vanessa Boutzikoudi",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_paraguas.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/2602.png",
+      "sha256": "f45023bb4678581dffb8c08eb37140f35b8e68f9dc0b8249dc5864085952c1c7",
+      "bytes": 13889,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_sombrero",
+      "codigo": "1F3A9",
+      "anotacion": "top hat",
+      "autor": "Jonas Roßner",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_sombrero.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F3A9.png",
+      "sha256": "f2e9bca510d68ed487f34a5ec757d36266c392d8687dabb213e929350c0c4cb2",
+      "bytes": 8298,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_zapato",
+      "codigo": "1F45E",
+      "anotacion": "man’s shoe",
+      "autor": "Jonas Roßner",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_zapato.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F45E.png",
+      "sha256": "8589e8514ca2f2980adfdc8e296808061ed8000dbc514e7172e54e8933c4fbbd",
+      "bytes": 7246,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_calcetin",
+      "codigo": "1F9E6",
+      "anotacion": "socks",
+      "autor": "Laura Schießer",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_calcetin.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9E6.png",
+      "sha256": "c119364d7e8ee3446477c77b8985bbf3f991f9c928cc6ee4730f7c87d64d57a2",
+      "bytes": 11323,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_pantalon",
+      "codigo": "1F456",
+      "anotacion": "jeans",
+      "autor": "Jonas Roßner",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pantalon.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F456.png",
+      "sha256": "6a869d9557b6e40ad6569e002c983d927687bae40ec91892ad2fdf7836a0d31a",
+      "bytes": 8255,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_vestido",
+      "codigo": "1F457",
+      "anotacion": "dress",
+      "autor": "Jonas Roßner",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_vestido.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F457.png",
+      "sha256": "5a4b5577a7db9680e5d11b23fa775c3a42bcfee60beec97c97696d7230e6e798",
+      "bytes": 7465,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_elefante",
+      "codigo": "1F418",
+      "anotacion": "elephant",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_elefante.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F418.png",
+      "sha256": "61d7e5c2d217333211907e599f1ddcf9b16f644b9cd284cd7b050423cd820548",
+      "bytes": 13961,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_jirafa",
+      "codigo": "1F992",
+      "anotacion": "giraffe",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_jirafa.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F992.png",
+      "sha256": "626e19bcbf83314220207f47bdd29ca909c311f29100a829d9606f5624f40409",
+      "bytes": 12600,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_cebra",
+      "codigo": "1F993",
+      "anotacion": "zebra",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_cebra.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F993.png",
+      "sha256": "1afa0d7d56dd9fe3b09eaadd57889cf30f8d02e385fd77dff7afe9b00a5b2f1e",
+      "bytes": 16190,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_leon",
+      "codigo": "1F981",
+      "anotacion": "lion",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_leon.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F981.png",
+      "sha256": "0c457dfac6be0a65fba599749098db67b41f70af8c45574841411458a025e5c3",
+      "bytes": 19051,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_tigre",
+      "codigo": "1F405",
+      "anotacion": "tiger",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_tigre.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F405.png",
+      "sha256": "e70a6eca4b1761062f328df13d4a2e4d0f00dcb8fb9df41a93a44fad84d274c6",
+      "bytes": 14980,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_mono",
+      "codigo": "1F412",
+      "anotacion": "monkey",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_mono.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F412.png",
+      "sha256": "3c1bb43754d415494778f57d4eb79c12100cc1cc1864d61efd9f2d57a0ad7e15",
+      "bytes": 16050,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_tortuga",
+      "codigo": "1F422",
+      "anotacion": "turtle",
+      "autor": "Robert Winslow",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_tortuga.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F422.png",
+      "sha256": "9c5c2dfd0d52ebb310d0a5d935b2b94ddbcaf5a3c7e3ac57326dab8ca09baab2",
+      "bytes": 15266,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_serpiente",
+      "codigo": "1F40D",
+      "anotacion": "snake",
+      "autor": "Selina Bauder",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_serpiente.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F40D.png",
+      "sha256": "be85cd77b61a0c4b6399ed46e078ddc43dfde2048f00fc55571a38061b5fc495",
+      "bytes": 10447,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_mariposa",
+      "codigo": "1F98B",
+      "anotacion": "butterfly",
+      "autor": "Robert Winslow",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_mariposa.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F98B.png",
+      "sha256": "e39f9a559798544beda6015dbef6b3d03353367d6d9aa8c334b03c9b99d9f563",
+      "bytes": 13348,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_abeja",
+      "codigo": "1F41D",
+      "anotacion": "honeybee",
+      "autor": "Selina Bauder",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_abeja.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F41D.png",
+      "sha256": "b7dcc930cca754aabacb4a7e4b3eec9866133fab6a325ce819d2cfde07b625f0",
+      "bytes": 11330,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_sol",
+      "codigo": "2600",
+      "anotacion": "sun",
+      "autor": "Vanessa Boutzikoudi",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_sol.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/2600.png",
+      "sha256": "95e8808f6e211704945b9fdeb70df31b0ef0e632f845c0e3bce37a4605a3f5ff",
+      "bytes": 16237,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_luna",
+      "codigo": "1F315",
+      "anotacion": "full moon",
+      "autor": "Lois Proksch",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_luna.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F315.png",
+      "sha256": "68ef1b4bfe90c9a6c58228fef3ec65b8ea669b866a04a6529148d40362fcf12b",
+      "bytes": 9493,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_estrella",
+      "codigo": "2B50",
+      "anotacion": "star",
+      "autor": "Vanessa Boutzikoudi",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_estrella.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/2B50.png",
+      "sha256": "d8303ca5eac30dd96cc6cff9ade3d1f177865e91777b132ac668c1b9f67c556d",
+      "bytes": 9013,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_nube",
+      "codigo": "2601",
+      "anotacion": "cloud",
+      "autor": "Vanessa Boutzikoudi",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_nube.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/2601.png",
+      "sha256": "6022fcfe4ccca41dce4c0488a3293096c7e902a40714d913be44576c765075e1",
+      "bytes": 6901,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_arbol",
+      "codigo": "1F333",
+      "anotacion": "deciduous tree",
+      "autor": "Hilda Kalyoncu",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_arbol.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F333.png",
+      "sha256": "1056977c645099dba66a92950989acfcffe48f3f21aed17b013602625de61cc7",
+      "bytes": 9258,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_flor",
+      "codigo": "1F33C",
+      "anotacion": "blossom",
+      "autor": "Hilda Kalyoncu",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_flor.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F33C.png",
+      "sha256": "b261d7944575ed6c077c25c6107329d9eb7f938da6a83fec932aecaf0ba82333",
+      "bytes": 11229,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_hoja",
+      "codigo": "1F343",
+      "anotacion": "leaf fluttering in wind",
+      "autor": "Ricarda Krejci",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_hoja.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F343.png",
+      "sha256": "d470470bc6c3af5f349c49cd0996a2e58f1aa55e712bf31f628e9338a3804de4",
+      "bytes": 8395,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_piedra",
+      "codigo": "1FAA8",
+      "anotacion": "rock",
+      "autor": "Liz Bravo",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_piedra.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1FAA8.png",
+      "sha256": "e95e51a43e14f3b0963f3cab07ceac9daf91fe89417555543647cd60efcd87cc",
+      "bytes": 7799,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_fuego",
+      "codigo": "1F525",
+      "anotacion": "fire",
+      "autor": "Guemil Project",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_fuego.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F525.png",
+      "sha256": "6e453c2798b7841089720f0d8a07d81a9439b22c9cd54cae4adf2b898ddadb43",
+      "bytes": 12602,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_arcoiris",
+      "codigo": "1F308",
+      "anotacion": "rainbow",
+      "autor": "Vanessa Boutzikoudi",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_arcoiris.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F308.png",
+      "sha256": "e64d4d09858960c0b09e3c7c6568ddff14db3207bec2d9d1d41d8cbf250085f2",
+      "bytes": 17296,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_auto",
+      "codigo": "1F697",
+      "anotacion": "automobile",
+      "autor": "Ronja Bäurlen",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_auto.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F697.png",
+      "sha256": "3ddc07e24158d60fce27eb2fc739e08edb19ae6f8a24a58ca8d327b37e4b6e76",
+      "bytes": 8510,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_autobus",
+      "codigo": "1F68C",
+      "anotacion": "bus",
+      "autor": "Ronja Bäurlen",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_autobus.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F68C.png",
+      "sha256": "bf8a77071473d2e07350afe1c11d5cda612b2c1f19417f6bd3f08364eb681003",
+      "bytes": 7116,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_tren",
+      "codigo": "1F686",
+      "anotacion": "train",
+      "autor": "Nadja Grün",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_tren.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F686.png",
+      "sha256": "78e16d32e05d560e84abbe54353d13b7c4edb7bf488c1423f2e1bd1078a3a93e",
+      "bytes": 4844,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_avion",
+      "codigo": "2708",
+      "anotacion": "airplane",
+      "autor": "Ronja Bäurlen",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_avion.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/2708.png",
+      "sha256": "0b9be62336906b48496dda6baa7c82e0b55a5e0b3d3f1e54932ecb683138b58c",
+      "bytes": 8465,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_barco",
+      "codigo": "1F6A2",
+      "anotacion": "ship",
+      "autor": "Ronja Bäurlen",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_barco.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F6A2.png",
+      "sha256": "842379eadd0dd816ca137773d367604e6327a84ede10185b7d20840d369f340a",
+      "bytes": 6266,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_bicicleta",
+      "codigo": "1F6B2",
+      "anotacion": "bicycle",
+      "autor": "Ronja Bäurlen",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_bicicleta.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F6B2.png",
+      "sha256": "364fe4a27c4322f722d01e183fc4cfc7d6c88dcefdb8a4c98df0134b0fc22244",
+      "bytes": 11954,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_helicoptero",
+      "codigo": "1F681",
+      "anotacion": "helicopter",
+      "autor": "Ronja Bäurlen",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_helicoptero.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F681.png",
+      "sha256": "f5e58f2a67cb0866b5da8bbd966b63bbb66d4ea82712928b4d8d6ec135107e03",
+      "bytes": 7874,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_cohete",
+      "codigo": "1F680",
+      "anotacion": "rocket",
+      "autor": "Kris Kowal",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_cohete.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F680.png",
+      "sha256": "35c13f8c667410e9f6e7dde6eb96e84ee00bbe3e95287bab83e4fbea52807140",
+      "bytes": 13012,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_moto",
+      "codigo": "1F3CD",
+      "anotacion": "motorcycle",
+      "autor": "Johanna Wellnitz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_moto.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F3CD.png",
+      "sha256": "2da3d484cfc929f1e734d74d4cea80b13251e0362abdbbf28f179fc7b2081465",
+      "bytes": 13007,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_tractor",
+      "codigo": "1F69C",
+      "anotacion": "tractor",
+      "autor": "Ronja Bäurlen",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_tractor.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F69C.png",
+      "sha256": "af9310d7ddb52041a4b0e4c86a22dff9aabd27bdbe7d143a53ae31c153b9d1e9",
+      "bytes": 11525,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_ojo",
+      "codigo": "1F441",
+      "anotacion": "eye",
+      "autor": "Julian Grüneberg",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_ojo.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F441.png",
+      "sha256": "30422d4b55554d4cd9b921ac239c0779587331146341a0bb464df6955e4a87a2",
+      "bytes": 13613,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_oreja",
+      "codigo": "1F442",
+      "anotacion": "ear",
+      "autor": "Julian Grüneberg",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_oreja.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F442.png",
+      "sha256": "70679f94fa7dc353e9eae24d2e34e07e016d91e1eee456f1a2d3ddb3be444595",
+      "bytes": 12056,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_nariz",
+      "codigo": "1F443",
+      "anotacion": "nose",
+      "autor": "Julian Grüneberg",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_nariz.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F443.png",
+      "sha256": "108c699795655712c9915f0c2a8afc17eeb06c32e54746520321e40e68c49b4b",
+      "bytes": 8092,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_boca",
+      "codigo": "1F444",
+      "anotacion": "mouth",
+      "autor": "Julian Grüneberg",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_boca.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F444.png",
+      "sha256": "e08e5d3d4366531e971c492e7cf8ec262055420da7b23cb153e26071243ecfa6",
+      "bytes": 8865,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_lengua",
+      "codigo": "1F445",
+      "anotacion": "tongue",
+      "autor": "Julian Grüneberg",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_lengua.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F445.png",
+      "sha256": "dbf1cb7c03ffd75038377ae77629da3f574dbb552ebc3deaa83e911fbce6219a",
+      "bytes": 9030,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_diente",
+      "codigo": "1F9B7",
+      "anotacion": "tooth",
+      "autor": "Laura Schießer",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_diente.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9B7.png",
+      "sha256": "9e546b069da79b61cf1db2c2d3b2780ef2532666bb359bfedd72eca074ba7bec",
+      "bytes": 11579,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_mano",
+      "codigo": "270B",
+      "anotacion": "raised hand",
+      "autor": "Julian Grüneberg",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_mano.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/270B.png",
+      "sha256": "460fb5ba25dc2036e9b5f7bb2bede0197b073f127b4135829962a0e067ff3eb9",
+      "bytes": 10812,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_pie",
+      "codigo": "1F9B6",
+      "anotacion": "foot",
+      "autor": "Daniel Utz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pie.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9B6.png",
+      "sha256": "5a6c79fc1fc8e8817e4c28b6c6fe462b92a9fc8aca5d9f417badaacd14e5a3a6",
+      "bytes": 8194,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_pierna",
+      "codigo": "1F9B5",
+      "anotacion": "leg",
+      "autor": "Laura Schießer",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pierna.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9B5.png",
+      "sha256": "e5957c9c62cbbf92b0a92e82ae5543ec3509ad8229b31543b29d07ba4124f0e3",
+      "bytes": 9647,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_brazo",
+      "codigo": "1F4AA",
+      "anotacion": "flexed biceps",
+      "autor": "Julian Grüneberg",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_brazo.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F4AA.png",
+      "sha256": "613b76658195cab3b9ff6442378368c712a7fb9e683e9f8d80d09e55a221497e",
+      "bytes": 14869,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_martillo",
+      "codigo": "1F528",
+      "anotacion": "hammer",
+      "autor": "Hilda Kalyoncu",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_martillo.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F528.png",
+      "sha256": "1c50c61edf8003f058837eec1837ac8955709e95a23157d9262cf89d66a0146b",
+      "bytes": 5011,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_hacha",
+      "codigo": "1FA93",
+      "anotacion": "axe",
+      "autor": "Sam Eckert",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_hacha.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1FA93.png",
+      "sha256": "88169411131e6f0cd800b2897167b66183f0892505bb5a8d7aa8f6e1e95b68de",
+      "bytes": 4332,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_destornillador",
+      "codigo": "1FA9B",
+      "anotacion": "screwdriver",
+      "autor": "Liz Bravo",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_destornillador.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1FA9B.png",
+      "sha256": "2085569743d25f4fc40c7f80b6cfd350d88fd03ccbf4ce6d3909233411bd2ef6",
+      "bytes": 5517,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_serrucho",
+      "codigo": "1FA9A",
+      "anotacion": "carpentry saw",
+      "autor": "Liz Bravo",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_serrucho.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1FA9A.png",
+      "sha256": "d1608c131b9e7828882e650f89a979c4f0f360b2f030dbbc657e8de6a3c348f2",
+      "bytes": 9855,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_escalera",
+      "codigo": "1FA9C",
+      "anotacion": "ladder",
+      "autor": "Liz Bravo",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_escalera.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1FA9C.png",
+      "sha256": "ff26308989648b37138a532cc81df5d4e5e9757f687d17a3a64be9a10a0f220b",
+      "bytes": 8560,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_ampolleta",
+      "codigo": "1F4A1",
+      "anotacion": "light bulb",
+      "autor": "Sina Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_ampolleta.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F4A1.png",
+      "sha256": "6751fa6b5b1bfbe5ca7b604b74e0b22be3f61f00ee63dfd5f64d72f237ed7c8a",
+      "bytes": 9595,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_pila",
+      "codigo": "1F50B",
+      "anotacion": "battery",
+      "autor": "Jonas Roßner",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pila.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F50B.png",
+      "sha256": "2ec589b9000d0e82e2b9dc51789126b8209984f8e3b3c88edfe2ad1ebe5d32d8",
+      "bytes": 2628,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_enchufe",
+      "codigo": "1F50C",
+      "anotacion": "electric plug",
+      "autor": "Jonas Roßner",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_enchufe.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F50C.png",
+      "sha256": "153858f96d16ecdacdb4f683770982fe74f525c6222cbab4ce03786d9532a564",
+      "bytes": 7081,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_candado",
+      "codigo": "1F512",
+      "anotacion": "locked",
+      "autor": "Lisa Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_candado.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F512.png",
+      "sha256": "ef4559c0240a65b67a46761e745aa0071bfe13a10ef2936873851b504676d9eb",
+      "bytes": 7259,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_reloj",
+      "codigo": "231A",
+      "anotacion": "watch",
+      "autor": "Rana Cakir",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_reloj.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/231A.png",
+      "sha256": "4417eda78ddea917400c01cc8724f9401fb26c72de462fe29b920daebed59ad8",
+      "bytes": 3727,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_huevo",
+      "codigo": "1F95A",
+      "anotacion": "egg",
+      "autor": "Niklas Kuntz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_huevo.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F95A.png",
+      "sha256": "24c7f48c935d86e8f6efa8ec198779a62a8759434dc17ec5ef74b98fcec85d01",
+      "bytes": 10747,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_leche",
+      "codigo": "1F95B",
+      "anotacion": "glass of milk",
+      "autor": "Laura Humpfer",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_leche.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F95B.png",
+      "sha256": "3472291c53ec62431193bd87be18e14aae2b5c5b242cb76c3cc32ff9d708a25a",
+      "bytes": 5784,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_mantequilla",
+      "codigo": "1F9C8",
+      "anotacion": "butter",
+      "autor": "Evelyn Soos",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_mantequilla.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9C8.png",
+      "sha256": "c93d011d27918e761f2d40cb8c526f670e541992aba20508d969f14edc4fdef7",
+      "bytes": 3909,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_arroz",
+      "codigo": "1F35A",
+      "anotacion": "cooked rice",
+      "autor": "Miriam Vollmeier",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_arroz.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F35A.png",
+      "sha256": "015cfa76a99eec6aad5ce3a3033c3980b49314f3674c7ca52ec3faba4b9c704e",
+      "bytes": 10992,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_maiz",
+      "codigo": "1F33D",
+      "anotacion": "ear of corn",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_maiz.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F33D.png",
+      "sha256": "b32420a62403b33237a918d4d01fc72495d0461941307642521119acffb3f887",
+      "bytes": 9551,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_pimiento",
+      "codigo": "1FAD1",
+      "anotacion": "bell pepper",
+      "autor": "Liz Bravo",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pimiento.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1FAD1.png",
+      "sha256": "e0a3e530f610fa6fc9aa6f59d476a567ed1bf4439c3e4e105e92bbde97af664b",
+      "bytes": 9870,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_berenjena",
+      "codigo": "1F346",
+      "anotacion": "eggplant",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_berenjena.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F346.png",
+      "sha256": "64387edaf8fbde3a55ee0429c6bf708b438607d8a67b18437be6cb9ae4fed8de",
+      "bytes": 10111,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_cebolla",
+      "codigo": "1F9C5",
+      "anotacion": "onion",
+      "autor": "Yasmin Abdullahi",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_cebolla.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9C5.png",
+      "sha256": "b54b47bf5ecb055c9386c1816af6b6e243ed82eb722a2f3556583330b982f62a",
+      "bytes": 14404,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_ajo",
+      "codigo": "1F9C4",
+      "anotacion": "garlic",
+      "autor": "Yasmin Abdullahi",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_ajo.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9C4.png",
+      "sha256": "6c582721f8d0d7132fdc1cb8ced7294d1778c347d30163bfb93a6a1169f22c9a",
+      "bytes": 12374,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_coco",
+      "codigo": "1F965",
+      "anotacion": "coconut",
+      "autor": "Marius Schnabel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_coco.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F965.png",
+      "sha256": "17f8b5bf1f56b87a34f8e76e8619ff5d29fbcc6d36deb503964d5c289d294e73",
+      "bytes": 13587,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_montana",
+      "codigo": "26F0",
+      "anotacion": "mountain",
+      "autor": "Martin Wehl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_montana.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/26F0.png",
+      "sha256": "c113522771abb88a087e7343c3c2480dd0998d2143f26d203d5a9fa8bddb3cd7",
+      "bytes": 6013,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_volcan",
+      "codigo": "1F30B",
+      "anotacion": "volcano",
+      "autor": "Guemil Project",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_volcan.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F30B.png",
+      "sha256": "097d21de9cf420487c34ccd0831f4e8f8b9beacab735643e4db4510f4f63ac1d",
+      "bytes": 12498,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_isla",
+      "codigo": "1F3DD",
+      "anotacion": "desert island",
+      "autor": "Martin Wehl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_isla.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F3DD.png",
+      "sha256": "1eeab281eb1b1ce52ef971b6f3bdac0feccfc50927048d37208987c043e8b4ec",
+      "bytes": 15310,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_playa",
+      "codigo": "1F3D6",
+      "anotacion": "beach with umbrella",
+      "autor": "Martin Wehl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_playa.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F3D6.png",
+      "sha256": "e6fb4cffcbfbb081396dcaaf8d4fe03f17229b15ec7ef0ecdb7ececfad0d14cb",
+      "bytes": 9271,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_desierto",
+      "codigo": "1F3DC",
+      "anotacion": "desert",
+      "autor": "Martin Wehl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_desierto.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F3DC.png",
+      "sha256": "89c07fed5bf3edc1baff7b48a4a6840ce13e188ff91f8a40f7973c2e2088bcb0",
+      "bytes": 9975,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_ola",
+      "codigo": "1F30A",
+      "anotacion": "water wave",
+      "autor": "Vanessa Boutzikoudi",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_ola.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F30A.png",
+      "sha256": "609bbeeaefbd972e8460c0df4d7cce930ba07ba6535426d2f169b116742645f9",
+      "bytes": 13122,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_nieve",
+      "codigo": "2744",
+      "anotacion": "snowflake",
+      "autor": "Vanessa Boutzikoudi",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_nieve.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/2744.png",
+      "sha256": "3c77229d03a1aa63138bb34bfda8bd9ffeac7fe726279c879d0bf6f69a6d2ef4",
+      "bytes": 9913,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_lluvia",
+      "codigo": "1F327",
+      "anotacion": "cloud with rain",
+      "autor": "Vanessa Boutzikoudi",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_lluvia.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F327.png",
+      "sha256": "33a874b42c75d71f3a5911219ddc9be76169200f2416a72cd9374c41072b5143",
+      "bytes": 10623,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_rayo",
+      "codigo": "26A1",
+      "anotacion": "high voltage",
+      "autor": "Vanessa Boutzikoudi",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_rayo.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/26A1.png",
+      "sha256": "84a2134fe71902e980e8087865dc75990cf0e8bdb1177499b4ad37608ed76532",
+      "bytes": 8359,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_planeta",
+      "codigo": "1FA90",
+      "anotacion": "ringed planet",
+      "autor": "Liz Bravo",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_planeta.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1FA90.png",
+      "sha256": "73d4510ca4e5ff096f483dea6889448912351064379e60ff088854234b8b8c3f",
+      "bytes": 12903,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_zorro",
+      "codigo": "1F98A",
+      "anotacion": "fox",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_zorro.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F98A.png",
+      "sha256": "8fbcc7cac7b0c3c617cf4033d856757293753bfae6a02ff6fb22774015df803a",
+      "bytes": 16713,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_lobo",
+      "codigo": "1F43A",
+      "anotacion": "wolf",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_lobo.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F43A.png",
+      "sha256": "41fa7168a10eb041c496d3d7d54c370836adff69eb994cbe1269a8aa7a83471f",
+      "bytes": 17276,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_oso",
+      "codigo": "1F43B",
+      "anotacion": "bear",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_oso.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F43B.png",
+      "sha256": "cae4f4ef9fe808c4c3f1b9b3c4b31596a6fd5b8fd29fb84e6883759ede44572a",
+      "bytes": 15098,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_panda",
+      "codigo": "1F43C",
+      "anotacion": "panda",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_panda.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F43C.png",
+      "sha256": "0735d0e783c7d920dd442441373c043707524832a806d5426eb21c28cafa6c1b",
+      "bytes": 16266,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_koala",
+      "codigo": "1F428",
+      "anotacion": "koala",
+      "autor": "Sofie Ascherl",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_koala.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F428.png",
+      "sha256": "bcf62172b5034b2c3aac283a362e5bf94c1480de51b57799756bbac57fff9c6c",
+      "bytes": 12104,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_pinguino",
+      "codigo": "1F427",
+      "anotacion": "penguin",
+      "autor": "Selina Bauder",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pinguino.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F427.png",
+      "sha256": "461825b5c8685213a0c4c1a480fdd6e5c30d2e1d0932b92a087fa60677991ad3",
+      "bytes": 13683,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_delfin",
+      "codigo": "1F42C",
+      "anotacion": "dolphin",
+      "autor": "Kris Kowal",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_delfin.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F42C.png",
+      "sha256": "2a0d5f06cf8eb38baea491d924558da4b1e237a3b8694512567d29ac7a024c04",
+      "bytes": 10522,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_ballena",
+      "codigo": "1F40B",
+      "anotacion": "whale",
+      "autor": "Kris Kowal",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_ballena.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F40B.png",
+      "sha256": "e6249bf1701e4a0db60a22de3fd02f3de34ce9f5c1ddcbac270fd83ca4d26efa",
+      "bytes": 11632,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_tiburon",
+      "codigo": "1F988",
+      "anotacion": "shark",
+      "autor": "Selina Bauder",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_tiburon.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F988.png",
+      "sha256": "aa12bfe90dc70d91b23f1c213d9d429a3df7ddfa225a0452cf688785b4d6c782",
+      "bytes": 9884,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_pulpo",
+      "codigo": "1F419",
+      "anotacion": "octopus",
+      "autor": "Selina Bauder",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_pulpo.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F419.png",
+      "sha256": "d222b453acff5c560fd61b99a69a1156afe756c4f5abbd4b44474ba31727759e",
+      "bytes": 15917,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_guitarra",
+      "codigo": "1F3B8",
+      "anotacion": "guitar",
+      "autor": "Sina Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_guitarra.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F3B8.png",
+      "sha256": "1e891ba56941ead277457918ae8ee62429ac7626e2b18b6e4c104491211e0ae8",
+      "bytes": 10003,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_tambor",
+      "codigo": "1F941",
+      "anotacion": "drum",
+      "autor": "Sina Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_tambor.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F941.png",
+      "sha256": "3d43dd0d6dee22b62de214bfee93081a1d08179a7b3d529a54f92b361a4b7524",
+      "bytes": 5383,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_trompeta",
+      "codigo": "1F3BA",
+      "anotacion": "trumpet",
+      "autor": "Sina Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_trompeta.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F3BA.png",
+      "sha256": "77394fe6f5df5b7915c19ecb0037e5d67c92a89d037861996759f6aabc0ba42d",
+      "bytes": 11758,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_violin",
+      "codigo": "1F3BB",
+      "anotacion": "violin",
+      "autor": "Sina Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_violin.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F3BB.png",
+      "sha256": "1f154fe08336cb979f1411fc418777c090cf15c4e91008b2c2dd2efc2ef72931",
+      "bytes": 10568,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_saxofon",
+      "codigo": "1F3B7",
+      "anotacion": "saxophone",
+      "autor": "Sina Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_saxofon.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F3B7.png",
+      "sha256": "7a1d8be59616f9ac7a8c88f11125ed1979ac000d9b7233c75ffd889c8a82adfb",
+      "bytes": 10801,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_telefono",
+      "codigo": "260E",
+      "anotacion": "telephone",
+      "autor": "Kai Wanschura",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_telefono.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/260E.png",
+      "sha256": "49e279c6761e7f9fb53a5bf7865857af298edd7cc972ad58a5f8f7515187befa",
+      "bytes": 9689,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_televisor",
+      "codigo": "1F4FA",
+      "anotacion": "television",
+      "autor": "Sina Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_televisor.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F4FA.png",
+      "sha256": "927f904ba170c5860c3a703bbac258e9bcf1b9dfe93844d6baf8b00ed584bf42",
+      "bytes": 3015,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_radio",
+      "codigo": "1F4FB",
+      "anotacion": "radio",
+      "autor": "Sina Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_radio.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F4FB.png",
+      "sha256": "577de1157c46787cbf0566a91b07071ec96e22a278e2c6bebc1261fe71bb44a1",
+      "bytes": 5619,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_camara",
+      "codigo": "1F4F7",
+      "anotacion": "camera",
+      "autor": "Sina Schulz",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_camara.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F4F7.png",
+      "sha256": "ee17ba0331b70ff4f52d3392f9bc1ee600032fc450e7773eb0561f7780f566da",
+      "bytes": 6648,
+      "dimensiones": [
+        618,
+        618
+      ]
+    },
+    {
+      "imagenClave": "openmoji_maleta",
+      "codigo": "1F9F3",
+      "anotacion": "luggage",
+      "autor": "Jonas Dunkel",
+      "archivo": "app/src/main/res/drawable-nodpi/openmoji_maleta.png",
+      "urlOriginal": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/618x618/1F9F3.png",
+      "sha256": "711d5ef8966339ba77b7b75689cc8f4a74acbc94ac2b76c981192b1883850252",
+      "bytes": 7820,
+      "dimensiones": [
+        618,
+        618
+      ]
+    }
+  ]
+}

@@ -27,6 +27,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.espalearn.app.AppContainer
 import com.example.espalearn.domain.ev3.FraseFeedbackEv3
+import com.example.espalearn.domain.ev3.TipoRecorrido
 import com.example.espalearn.model.AvatarRef
 import com.example.espalearn.model.state.AppUiState
 import com.example.espalearn.model.state.AvatarDraft
@@ -107,7 +108,10 @@ fun AppNavHost(
                         onActualizar = recorrido::recargar,
                         onPerfil = { navController.navigate(AppDestination.PERFIL.route) { launchSingleTop = true } },
                         onResumen = { navController.navigate(AppDestination.RESUMEN.route) { launchSingleTop = true } },
-                        onVolver = {}, onMarco = recorrido::cambiarMarco, onDescartar = recorrido::descartar)
+                        onVolver = {}, onMarco = recorrido::cambiarMarco, onDescartar = recorrido::descartar,
+                        onRepasar = { recorrido.abrir(TipoRecorrido.REPASO) {
+                            navController.navigate(AppDestination.SESION.route) { launchSingleTop = true }
+                        } })
                 }
             }
         }
@@ -297,7 +301,12 @@ fun AppNavHost(
                     onPerfil = { navController.navigate(AppDestination.PERFIL.route) { launchSingleTop = true } },
                     onResumen = {},
                     onVolver = { navController.popBackStack(AppDestination.INICIO.route, false) },
-                    onMarco = recorrido::cambiarMarco, feedbackResumen = frase)
+                    onMarco = recorrido::cambiarMarco, feedbackResumen = frase,
+                    onRepasar = { recorrido.abrir(TipoRecorrido.REPASO) {
+                        navController.navigate(AppDestination.SESION.route) {
+                            popUpTo(AppDestination.INICIO.route) { inclusive = false }; launchSingleTop = true
+                        }
+                    } })
             }
         }
     }

@@ -1,0 +1,1465 @@
+{
+  "versionCatalogo": "editorial-60-v1",
+  "estado": "inventario_no_activado",
+  "validacionPedagogica": false,
+  "verificacion": "contenido/VERIFICACION-INVENTARIO.md",
+  "palabras": [
+    {
+      "palabraId": "pan",
+      "textoEspanol": "Pan",
+      "apoyoTurco": "Ekmek",
+      "explicacion": "El pan se elabora con una masa de harina.",
+      "imagenClave": "openmoji_pan",
+      "opciones": [
+        {
+          "id": "pan_a",
+          "textoEspanol": "Pan"
+        },
+        {
+          "id": "pan_b",
+          "textoEspanol": "Queso"
+        }
+      ],
+      "respuestaEsperadaId": "pan_a",
+      "fuentes": [
+        "https://dle.rae.es/pan",
+        "https://sozluk.gov.tr/gts?ara=ekmek"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "manzana",
+      "textoEspanol": "Manzana",
+      "apoyoTurco": "Elma",
+      "explicacion": "La manzana es el fruto del manzano.",
+      "imagenClave": "openmoji_manzana",
+      "opciones": [
+        {
+          "id": "manzana_a",
+          "textoEspanol": "Pera"
+        },
+        {
+          "id": "manzana_b",
+          "textoEspanol": "Manzana"
+        }
+      ],
+      "respuestaEsperadaId": "manzana_b",
+      "fuentes": [
+        "https://dle.rae.es/manzana",
+        "https://sozluk.gov.tr/gts?ara=elma"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pera",
+      "textoEspanol": "Pera",
+      "apoyoTurco": "Armut",
+      "explicacion": "La pera es el fruto del peral.",
+      "imagenClave": "openmoji_pera",
+      "opciones": [
+        {
+          "id": "pera_a",
+          "textoEspanol": "Pera"
+        },
+        {
+          "id": "pera_b",
+          "textoEspanol": "Manzana"
+        }
+      ],
+      "respuestaEsperadaId": "pera_a",
+      "fuentes": [
+        "https://dle.rae.es/pera",
+        "https://sozluk.gov.tr/gts?ara=armut"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "platano",
+      "textoEspanol": "Plátano",
+      "apoyoTurco": "Muz",
+      "explicacion": "El plátano es un fruto comestible.",
+      "imagenClave": "openmoji_platano",
+      "opciones": [
+        {
+          "id": "platano_a",
+          "textoEspanol": "Zanahoria"
+        },
+        {
+          "id": "platano_b",
+          "textoEspanol": "Plátano"
+        }
+      ],
+      "respuestaEsperadaId": "platano_b",
+      "fuentes": [
+        "https://dle.rae.es/pl%C3%A1tano",
+        "https://sozluk.gov.tr/gts?ara=muz"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "limon",
+      "textoEspanol": "Limón",
+      "apoyoTurco": "Limon",
+      "explicacion": "El limón tiene pulpa ácida.",
+      "imagenClave": "openmoji_limon",
+      "opciones": [
+        {
+          "id": "limon_a",
+          "textoEspanol": "Limón"
+        },
+        {
+          "id": "limon_b",
+          "textoEspanol": "Mandarina"
+        }
+      ],
+      "respuestaEsperadaId": "limon_a",
+      "fuentes": [
+        "https://dle.rae.es/lim%C3%B3n",
+        "https://sozluk.gov.tr/gts?ara=limon"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "mandarina",
+      "textoEspanol": "Mandarina",
+      "apoyoTurco": "Mandalina",
+      "explicacion": "La mandarina es el fruto del mandarino.",
+      "imagenClave": "openmoji_mandarina",
+      "opciones": [
+        {
+          "id": "mandarina_a",
+          "textoEspanol": "Limón"
+        },
+        {
+          "id": "mandarina_b",
+          "textoEspanol": "Mandarina"
+        }
+      ],
+      "respuestaEsperadaId": "mandarina_b",
+      "fuentes": [
+        "https://dle.rae.es/mandar%C3%ADn",
+        "https://sozluk.gov.tr/gts?ara=mandalina"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "zanahoria",
+      "textoEspanol": "Zanahoria",
+      "apoyoTurco": "Havuç",
+      "explicacion": "La zanahoria que se consume como alimento es una raíz.",
+      "imagenClave": "openmoji_zanahoria",
+      "opciones": [
+        {
+          "id": "zanahoria_a",
+          "textoEspanol": "Zanahoria"
+        },
+        {
+          "id": "zanahoria_b",
+          "textoEspanol": "Papa"
+        }
+      ],
+      "respuestaEsperadaId": "zanahoria_a",
+      "fuentes": [
+        "https://dle.rae.es/zanahoria",
+        "https://sozluk.gov.tr/gts?ara=havu%C3%A7"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "tomate",
+      "textoEspanol": "Tomate",
+      "apoyoTurco": "Domates",
+      "explicacion": "El tomate es el fruto comestible de la tomatera.",
+      "imagenClave": "openmoji_tomate",
+      "opciones": [
+        {
+          "id": "tomate_a",
+          "textoEspanol": "Manzana"
+        },
+        {
+          "id": "tomate_b",
+          "textoEspanol": "Tomate"
+        }
+      ],
+      "respuestaEsperadaId": "tomate_b",
+      "fuentes": [
+        "https://dle.rae.es/tomate",
+        "https://sozluk.gov.tr/gts?ara=domates"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "papa",
+      "textoEspanol": "Papa",
+      "apoyoTurco": "Patates",
+      "explicacion": "La papa es un tubérculo comestible.",
+      "imagenClave": "openmoji_papa",
+      "opciones": [
+        {
+          "id": "papa_a",
+          "textoEspanol": "Papa"
+        },
+        {
+          "id": "papa_b",
+          "textoEspanol": "Pan"
+        }
+      ],
+      "respuestaEsperadaId": "papa_a",
+      "fuentes": [
+        "https://dle.rae.es/papa",
+        "https://sozluk.gov.tr/gts?ara=patates"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "queso",
+      "textoEspanol": "Queso",
+      "apoyoTurco": "Peynir",
+      "explicacion": "El queso se obtiene al cuajar la leche y separar el suero.",
+      "imagenClave": "openmoji_queso",
+      "opciones": [
+        {
+          "id": "queso_a",
+          "textoEspanol": "Pan"
+        },
+        {
+          "id": "queso_b",
+          "textoEspanol": "Queso"
+        }
+      ],
+      "respuestaEsperadaId": "queso_b",
+      "fuentes": [
+        "https://dle.rae.es/queso",
+        "https://sozluk.gov.tr/gts?ara=peynir"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "uva",
+      "textoEspanol": "Uva",
+      "apoyoTurco": "Üzüm",
+      "explicacion": "La uva es el fruto de la vid.",
+      "imagenClave": "openmoji_uva",
+      "opciones": [
+        {
+          "id": "uva_a",
+          "textoEspanol": "Uva"
+        },
+        {
+          "id": "uva_b",
+          "textoEspanol": "Queso"
+        }
+      ],
+      "respuestaEsperadaId": "uva_a",
+      "fuentes": [
+        "https://dle.rae.es/uva",
+        "https://sozluk.gov.tr/gts?ara=%C3%BCz%C3%BCm"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "sandia",
+      "textoEspanol": "Sandía",
+      "apoyoTurco": "Karpuz",
+      "explicacion": "La sandía tiene pulpa dulce y aguanosa.",
+      "imagenClave": "openmoji_sandia",
+      "opciones": [
+        {
+          "id": "sandia_a",
+          "textoEspanol": "Limón"
+        },
+        {
+          "id": "sandia_b",
+          "textoEspanol": "Sandía"
+        }
+      ],
+      "respuestaEsperadaId": "sandia_b",
+      "fuentes": [
+        "https://dle.rae.es/sand%C3%ADa",
+        "https://sozluk.gov.tr/gts?ara=karpuz"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "fresa",
+      "textoEspanol": "Fresa",
+      "apoyoTurco": "Çilek",
+      "explicacion": "La fresa es un fruto fragante.",
+      "imagenClave": "openmoji_fresa",
+      "opciones": [
+        {
+          "id": "fresa_a",
+          "textoEspanol": "Fresa"
+        },
+        {
+          "id": "fresa_b",
+          "textoEspanol": "Plátano"
+        }
+      ],
+      "respuestaEsperadaId": "fresa_a",
+      "fuentes": [
+        "https://dle.rae.es/fresa",
+        "https://sozluk.gov.tr/gts?ara=%C3%A7ilek"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "cereza",
+      "textoEspanol": "Cereza",
+      "apoyoTurco": "Kiraz",
+      "explicacion": "La cereza tiene pulpa jugosa.",
+      "imagenClave": "openmoji_cereza",
+      "opciones": [
+        {
+          "id": "cereza_a",
+          "textoEspanol": "Pera"
+        },
+        {
+          "id": "cereza_b",
+          "textoEspanol": "Cereza"
+        }
+      ],
+      "respuestaEsperadaId": "cereza_b",
+      "fuentes": [
+        "https://dle.rae.es/cereza",
+        "https://sozluk.gov.tr/gts?ara=kiraz"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pina",
+      "textoEspanol": "Piña",
+      "apoyoTurco": "Ananas",
+      "explicacion": "La piña termina en un penacho de hojas.",
+      "imagenClave": "openmoji_pina",
+      "opciones": [
+        {
+          "id": "pina_a",
+          "textoEspanol": "Piña"
+        },
+        {
+          "id": "pina_b",
+          "textoEspanol": "Manzana"
+        }
+      ],
+      "respuestaEsperadaId": "pina_a",
+      "fuentes": [
+        "https://dle.rae.es/pi%C3%B1a",
+        "https://sozluk.gov.tr/gts?ara=ananas"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "kiwi",
+      "textoEspanol": "Kiwi",
+      "apoyoTurco": "Kivi",
+      "explicacion": "El kiwi tiene piel ligeramente vellosa.",
+      "imagenClave": "openmoji_kiwi",
+      "opciones": [
+        {
+          "id": "kiwi_a",
+          "textoEspanol": "Zanahoria"
+        },
+        {
+          "id": "kiwi_b",
+          "textoEspanol": "Kiwi"
+        }
+      ],
+      "respuestaEsperadaId": "kiwi_b",
+      "fuentes": [
+        "https://dle.rae.es/kiwi",
+        "https://sozluk.gov.tr/gts?ara=kivi"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "durazno",
+      "textoEspanol": "Durazno",
+      "apoyoTurco": "Şeftali",
+      "explicacion": "El durazno tiene un surco longitudinal.",
+      "imagenClave": "openmoji_durazno",
+      "opciones": [
+        {
+          "id": "durazno_a",
+          "textoEspanol": "Durazno"
+        },
+        {
+          "id": "durazno_b",
+          "textoEspanol": "Papa"
+        }
+      ],
+      "respuestaEsperadaId": "durazno_a",
+      "fuentes": [
+        "https://dle.rae.es/durazno",
+        "https://sozluk.gov.tr/gts?ara=%C5%9Feftali",
+        "https://www.asale.org/damer/durazno"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "palta",
+      "textoEspanol": "Palta",
+      "apoyoTurco": "Avokado",
+      "explicacion": "La palta es el fruto del palto.",
+      "imagenClave": "openmoji_palta",
+      "opciones": [
+        {
+          "id": "palta_a",
+          "textoEspanol": "Tomate"
+        },
+        {
+          "id": "palta_b",
+          "textoEspanol": "Palta"
+        }
+      ],
+      "respuestaEsperadaId": "palta_b",
+      "fuentes": [
+        "https://dle.rae.es/palta",
+        "https://sozluk.gov.tr/gts?ara=avokado",
+        "https://dle.rae.es/palto"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pepino",
+      "textoEspanol": "Pepino",
+      "apoyoTurco": "Salatalık",
+      "explicacion": "El pepino es un fruto comestible.",
+      "imagenClave": "openmoji_pepino",
+      "opciones": [
+        {
+          "id": "pepino_a",
+          "textoEspanol": "Pepino"
+        },
+        {
+          "id": "pepino_b",
+          "textoEspanol": "Mandarina"
+        }
+      ],
+      "respuestaEsperadaId": "pepino_a",
+      "fuentes": [
+        "https://dle.rae.es/pepino",
+        "https://sozluk.gov.tr/gts?ara=salatal%C4%B1k",
+        "https://sozluk.gov.tr/gts?ara=h%C4%B1yar"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "brocoli",
+      "textoEspanol": "Brócoli",
+      "apoyoTurco": "Brokoli",
+      "explicacion": "El brócoli es una variedad de col.",
+      "imagenClave": "openmoji_brocoli",
+      "opciones": [
+        {
+          "id": "brocoli_a",
+          "textoEspanol": "Pan"
+        },
+        {
+          "id": "brocoli_b",
+          "textoEspanol": "Brócoli"
+        }
+      ],
+      "respuestaEsperadaId": "brocoli_b",
+      "fuentes": [
+        "https://dle.rae.es/br%C3%B3coli",
+        "https://sozluk.gov.tr/gts?ara=brokoli",
+        "https://dle.rae.es/br%C3%A9col"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "perro",
+      "textoEspanol": "Perro",
+      "apoyoTurco": "Köpek",
+      "explicacion": "El perro tiene buen olfato.",
+      "imagenClave": "openmoji_perro",
+      "opciones": [
+        {
+          "id": "perro_a",
+          "textoEspanol": "Perro"
+        },
+        {
+          "id": "perro_b",
+          "textoEspanol": "Pato"
+        }
+      ],
+      "respuestaEsperadaId": "perro_a",
+      "fuentes": [
+        "https://dle.rae.es/perro",
+        "https://sozluk.gov.tr/gts?ara=k%C3%B6pek"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "gato",
+      "textoEspanol": "Gato",
+      "apoyoTurco": "Kedi",
+      "explicacion": "El gato tiene lengua áspera.",
+      "imagenClave": "openmoji_gato",
+      "opciones": [
+        {
+          "id": "gato_a",
+          "textoEspanol": "Vaca"
+        },
+        {
+          "id": "gato_b",
+          "textoEspanol": "Gato"
+        }
+      ],
+      "respuestaEsperadaId": "gato_b",
+      "fuentes": [
+        "https://dle.rae.es/gato",
+        "https://sozluk.gov.tr/gts?ara=kedi"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "conejo",
+      "textoEspanol": "Conejo",
+      "apoyoTurco": "Tavşan",
+      "explicacion": "El conejo tiene orejas largas.",
+      "imagenClave": "openmoji_conejo",
+      "opciones": [
+        {
+          "id": "conejo_a",
+          "textoEspanol": "Conejo"
+        },
+        {
+          "id": "conejo_b",
+          "textoEspanol": "Caballo"
+        }
+      ],
+      "respuestaEsperadaId": "conejo_a",
+      "fuentes": [
+        "https://dle.rae.es/conejo",
+        "https://sozluk.gov.tr/gts?ara=tav%C5%9Fan",
+        "https://sozluk.gov.tr/gts?ara=ada%20tav%C5%9Fan%C4%B1",
+        "https://www.pau.edu.tr/hadek/tr/sayfa/hadyek-yonergesi",
+        "https://www.seslisozluk.net/rabbit-nedir-ne-demek/"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "raton",
+      "textoEspanol": "Ratón",
+      "apoyoTurco": "Fare",
+      "explicacion": "El ratón tiene cola larga.",
+      "imagenClave": "openmoji_raton",
+      "opciones": [
+        {
+          "id": "raton_a",
+          "textoEspanol": "Cerdo"
+        },
+        {
+          "id": "raton_b",
+          "textoEspanol": "Ratón"
+        }
+      ],
+      "respuestaEsperadaId": "raton_b",
+      "fuentes": [
+        "https://dle.rae.es/rat%C3%B3n",
+        "https://sozluk.gov.tr/gts?ara=fare",
+        "https://sozluk.gov.tr/gts?ara=s%C4%B1%C3%A7an"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "vaca",
+      "textoEspanol": "Vaca",
+      "apoyoTurco": "İnek",
+      "explicacion": "La vaca es hembra del toro.",
+      "imagenClave": "openmoji_vaca",
+      "opciones": [
+        {
+          "id": "vaca_a",
+          "textoEspanol": "Vaca"
+        },
+        {
+          "id": "vaca_b",
+          "textoEspanol": "Pez"
+        }
+      ],
+      "respuestaEsperadaId": "vaca_a",
+      "fuentes": [
+        "https://dle.rae.es/vaca",
+        "https://sozluk.gov.tr/gts?ara=inek",
+        "https://sozluk.gov.tr/gts?ara=%C3%B6k%C3%BCz",
+        "https://sozluk.gov.tr/gts?ara=manda"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "caballo",
+      "textoEspanol": "Caballo",
+      "apoyoTurco": "At",
+      "explicacion": "El caballo tiene patas largas.",
+      "imagenClave": "openmoji_caballo",
+      "opciones": [
+        {
+          "id": "caballo_a",
+          "textoEspanol": "Gato"
+        },
+        {
+          "id": "caballo_b",
+          "textoEspanol": "Caballo"
+        }
+      ],
+      "respuestaEsperadaId": "caballo_b",
+      "fuentes": [
+        "https://dle.rae.es/caballo",
+        "https://sozluk.gov.tr/gts?ara=at"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "oveja",
+      "textoEspanol": "Oveja",
+      "apoyoTurco": "Dişi koyun",
+      "explicacion": "La oveja tiene lana.",
+      "imagenClave": "openmoji_oveja",
+      "opciones": [
+        {
+          "id": "oveja_a",
+          "textoEspanol": "Oveja"
+        },
+        {
+          "id": "oveja_b",
+          "textoEspanol": "Perro"
+        }
+      ],
+      "respuestaEsperadaId": "oveja_a",
+      "fuentes": [
+        "https://dle.rae.es/oveja",
+        "https://sozluk.gov.tr/gts?ara=koyun",
+        "https://sozluk.gov.tr/gts?ara=di%C5%9Fi"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "cerdo",
+      "textoEspanol": "Cerdo",
+      "apoyoTurco": "Domuz",
+      "explicacion": "El cerdo tiene patas cortas.",
+      "imagenClave": "openmoji_cerdo",
+      "opciones": [
+        {
+          "id": "cerdo_a",
+          "textoEspanol": "Conejo"
+        },
+        {
+          "id": "cerdo_b",
+          "textoEspanol": "Cerdo"
+        }
+      ],
+      "respuestaEsperadaId": "cerdo_b",
+      "fuentes": [
+        "https://dle.rae.es/cerdo",
+        "https://sozluk.gov.tr/gts?ara=domuz"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pez",
+      "textoEspanol": "Pez",
+      "apoyoTurco": "Balık",
+      "explicacion": "El pez es un animal acuático.",
+      "imagenClave": "openmoji_pez",
+      "opciones": [
+        {
+          "id": "pez_a",
+          "textoEspanol": "Pez"
+        },
+        {
+          "id": "pez_b",
+          "textoEspanol": "Oveja"
+        }
+      ],
+      "respuestaEsperadaId": "pez_a",
+      "fuentes": [
+        "https://dle.rae.es/pez",
+        "https://sozluk.gov.tr/gts?ara=bal%C4%B1k"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pato",
+      "textoEspanol": "Pato",
+      "apoyoTurco": "Ördek",
+      "explicacion": "El pato es un ave acuática.",
+      "imagenClave": "openmoji_pato",
+      "opciones": [
+        {
+          "id": "pato_a",
+          "textoEspanol": "Ratón"
+        },
+        {
+          "id": "pato_b",
+          "textoEspanol": "Pato"
+        }
+      ],
+      "respuestaEsperadaId": "pato_b",
+      "fuentes": [
+        "https://dle.rae.es/pato",
+        "https://sozluk.gov.tr/gts?ara=%C3%B6rdek"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "llave",
+      "textoEspanol": "Llave",
+      "apoyoTurco": "Anahtar",
+      "explicacion": "La llave sirve para abrir y cerrar una cerradura.",
+      "imagenClave": "openmoji_llave",
+      "opciones": [
+        {
+          "id": "llave_a",
+          "textoEspanol": "Llave"
+        },
+        {
+          "id": "llave_b",
+          "textoEspanol": "Espejo"
+        }
+      ],
+      "respuestaEsperadaId": "llave_a",
+      "fuentes": [
+        "https://dle.rae.es/llave",
+        "https://sozluk.gov.tr/gts?ara=anahtar"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "puerta",
+      "textoEspanol": "Puerta",
+      "apoyoTurco": "Kapı",
+      "explicacion": "La puerta puede ser de madera.",
+      "imagenClave": "openmoji_puerta",
+      "opciones": [
+        {
+          "id": "puerta_a",
+          "textoEspanol": "Escoba"
+        },
+        {
+          "id": "puerta_b",
+          "textoEspanol": "Puerta"
+        }
+      ],
+      "respuestaEsperadaId": "puerta_b",
+      "fuentes": [
+        "https://dle.rae.es/puerta",
+        "https://sozluk.gov.tr/gts?ara=kap%C4%B1"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "ventana",
+      "textoEspanol": "Ventana",
+      "apoyoTurco": "Pencere",
+      "explicacion": "La ventana deja pasar la luz.",
+      "imagenClave": "openmoji_ventana",
+      "opciones": [
+        {
+          "id": "ventana_a",
+          "textoEspanol": "Ventana"
+        },
+        {
+          "id": "ventana_b",
+          "textoEspanol": "Cesta"
+        }
+      ],
+      "respuestaEsperadaId": "ventana_a",
+      "fuentes": [
+        "https://dle.rae.es/ventana",
+        "https://sozluk.gov.tr/gts?ara=pencere"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "silla",
+      "textoEspanol": "Silla",
+      "apoyoTurco": "Sandalye",
+      "explicacion": "La silla tiene respaldo.",
+      "imagenClave": "openmoji_silla",
+      "opciones": [
+        {
+          "id": "silla_a",
+          "textoEspanol": "Jabón"
+        },
+        {
+          "id": "silla_b",
+          "textoEspanol": "Silla"
+        }
+      ],
+      "respuestaEsperadaId": "silla_b",
+      "fuentes": [
+        "https://dle.rae.es/silla",
+        "https://sozluk.gov.tr/gts?ara=sandalye"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "cama",
+      "textoEspanol": "Cama",
+      "apoyoTurco": "Yatak",
+      "explicacion": "La cama es un mueble para acostarse.",
+      "imagenClave": "openmoji_cama",
+      "opciones": [
+        {
+          "id": "cama_a",
+          "textoEspanol": "Cama"
+        },
+        {
+          "id": "cama_b",
+          "textoEspanol": "Esponja"
+        }
+      ],
+      "respuestaEsperadaId": "cama_a",
+      "fuentes": [
+        "https://dle.rae.es/cama",
+        "https://sozluk.gov.tr/gts?ara=yatak"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "espejo",
+      "textoEspanol": "Espejo",
+      "apoyoTurco": "Ayna",
+      "explicacion": "El espejo refleja los objetos que tiene delante.",
+      "imagenClave": "openmoji_espejo",
+      "opciones": [
+        {
+          "id": "espejo_a",
+          "textoEspanol": "Gafas"
+        },
+        {
+          "id": "espejo_b",
+          "textoEspanol": "Espejo"
+        }
+      ],
+      "respuestaEsperadaId": "espejo_b",
+      "fuentes": [
+        "https://dle.rae.es/espejo",
+        "https://sozluk.gov.tr/gts?ara=ayna"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "escoba",
+      "textoEspanol": "Escoba",
+      "apoyoTurco": "Süpürge",
+      "explicacion": "La escoba sirve para limpiar el suelo.",
+      "imagenClave": "openmoji_escoba",
+      "opciones": [
+        {
+          "id": "escoba_a",
+          "textoEspanol": "Escoba"
+        },
+        {
+          "id": "escoba_b",
+          "textoEspanol": "Tijeras"
+        }
+      ],
+      "respuestaEsperadaId": "escoba_a",
+      "fuentes": [
+        "https://dle.rae.es/escoba",
+        "https://sozluk.gov.tr/gts?ara=s%C3%BCp%C3%BCrge"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "cesta",
+      "textoEspanol": "Cesta",
+      "apoyoTurco": "Sepet",
+      "explicacion": "La cesta sirve para llevar frutas.",
+      "imagenClave": "openmoji_cesta",
+      "opciones": [
+        {
+          "id": "cesta_a",
+          "textoEspanol": "Cuchara"
+        },
+        {
+          "id": "cesta_b",
+          "textoEspanol": "Cesta"
+        }
+      ],
+      "respuestaEsperadaId": "cesta_b",
+      "fuentes": [
+        "https://dle.rae.es/cesta",
+        "https://sozluk.gov.tr/gts?ara=sepet"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "jabon",
+      "textoEspanol": "Jabón",
+      "apoyoTurco": "Sabun",
+      "explicacion": "El jabón se usa para lavar.",
+      "imagenClave": "openmoji_jabon",
+      "opciones": [
+        {
+          "id": "jabon_a",
+          "textoEspanol": "Jabón"
+        },
+        {
+          "id": "jabon_b",
+          "textoEspanol": "Biberón"
+        }
+      ],
+      "respuestaEsperadaId": "jabon_a",
+      "fuentes": [
+        "https://dle.rae.es/jab%C3%B3n",
+        "https://sozluk.gov.tr/gts?ara=sabun"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "esponja",
+      "textoEspanol": "Esponja",
+      "apoyoTurco": "Sünger",
+      "explicacion": "La esponja es un utensilio de limpieza.",
+      "imagenClave": "openmoji_esponja",
+      "opciones": [
+        {
+          "id": "esponja_a",
+          "textoEspanol": "Pelota"
+        },
+        {
+          "id": "esponja_b",
+          "textoEspanol": "Esponja"
+        }
+      ],
+      "respuestaEsperadaId": "esponja_b",
+      "fuentes": [
+        "https://dle.rae.es/esponja",
+        "https://sozluk.gov.tr/gts?ara=s%C3%BCnger"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "gafas",
+      "textoEspanol": "Gafas",
+      "apoyoTurco": "Gözlük",
+      "explicacion": "Las gafas tienen dos lentes.",
+      "imagenClave": "openmoji_gafas",
+      "opciones": [
+        {
+          "id": "gafas_a",
+          "textoEspanol": "Gafas"
+        },
+        {
+          "id": "gafas_b",
+          "textoEspanol": "Globo"
+        }
+      ],
+      "respuestaEsperadaId": "gafas_a",
+      "fuentes": [
+        "https://dle.rae.es/gafa",
+        "https://sozluk.gov.tr/gts?ara=g%C3%B6zl%C3%BCk",
+        "https://dle.rae.es/anteojo"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "tijeras",
+      "textoEspanol": "Tijeras",
+      "apoyoTurco": "Makas",
+      "explicacion": "Las tijeras sirven para cortar.",
+      "imagenClave": "openmoji_tijeras",
+      "opciones": [
+        {
+          "id": "tijeras_a",
+          "textoEspanol": "Regla"
+        },
+        {
+          "id": "tijeras_b",
+          "textoEspanol": "Tijeras"
+        }
+      ],
+      "respuestaEsperadaId": "tijeras_b",
+      "fuentes": [
+        "https://dle.rae.es/tijera",
+        "https://sozluk.gov.tr/gts?ara=makas"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "cuchara",
+      "textoEspanol": "Cuchara",
+      "apoyoTurco": "Kaşık",
+      "explicacion": "La cuchara tiene un mango.",
+      "imagenClave": "openmoji_cuchara",
+      "opciones": [
+        {
+          "id": "cuchara_a",
+          "textoEspanol": "Cuchara"
+        },
+        {
+          "id": "cuchara_b",
+          "textoEspanol": "Lápiz"
+        }
+      ],
+      "respuestaEsperadaId": "cuchara_a",
+      "fuentes": [
+        "https://dle.rae.es/cuchara",
+        "https://sozluk.gov.tr/gts?ara=ka%C5%9F%C4%B1k"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "biberon",
+      "textoEspanol": "Biberón",
+      "apoyoTurco": "Biberon",
+      "explicacion": "El biberón es una botella pequeña con tetina.",
+      "imagenClave": "openmoji_biberon",
+      "opciones": [
+        {
+          "id": "biberon_a",
+          "textoEspanol": "Libro"
+        },
+        {
+          "id": "biberon_b",
+          "textoEspanol": "Biberón"
+        }
+      ],
+      "respuestaEsperadaId": "biberon_b",
+      "fuentes": [
+        "https://dle.rae.es/biber%C3%B3n",
+        "https://sozluk.gov.tr/gts?ara=biberon",
+        "https://dle.rae.es/tetina",
+        "https://sozluk.gov.tr/gts?ara=emzik"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pelota",
+      "textoEspanol": "Pelota",
+      "apoyoTurco": "Top",
+      "explicacion": "La pelota se usa para jugar.",
+      "imagenClave": "openmoji_pelota",
+      "opciones": [
+        {
+          "id": "pelota_a",
+          "textoEspanol": "Pelota"
+        },
+        {
+          "id": "pelota_b",
+          "textoEspanol": "Sobre"
+        }
+      ],
+      "respuestaEsperadaId": "pelota_a",
+      "fuentes": [
+        "https://dle.rae.es/pelota",
+        "https://sozluk.gov.tr/gts?ara=top"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "globo",
+      "textoEspanol": "Globo",
+      "apoyoTurco": "Balon",
+      "explicacion": "El globo se usa como juguete.",
+      "imagenClave": "openmoji_globo",
+      "opciones": [
+        {
+          "id": "globo_a",
+          "textoEspanol": "Bufanda"
+        },
+        {
+          "id": "globo_b",
+          "textoEspanol": "Globo"
+        }
+      ],
+      "respuestaEsperadaId": "globo_b",
+      "fuentes": [
+        "https://dle.rae.es/globo",
+        "https://sozluk.gov.tr/gts?ara=balon"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "regla",
+      "textoEspanol": "Regla",
+      "apoyoTurco": "Cetvel",
+      "explicacion": "La regla sirve para trazar líneas rectas.",
+      "imagenClave": "openmoji_regla",
+      "opciones": [
+        {
+          "id": "regla_a",
+          "textoEspanol": "Regla"
+        },
+        {
+          "id": "regla_b",
+          "textoEspanol": "Campana"
+        }
+      ],
+      "respuestaEsperadaId": "regla_a",
+      "fuentes": [
+        "https://dle.rae.es/regla",
+        "https://sozluk.gov.tr/gts?ara=cetvel"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "lapiz",
+      "textoEspanol": "Lápiz",
+      "apoyoTurco": "Kurşun kalem",
+      "explicacion": "El lápiz sirve para escribir o dibujar.",
+      "imagenClave": "openmoji_lapiz",
+      "opciones": [
+        {
+          "id": "lapiz_a",
+          "textoEspanol": "Linterna"
+        },
+        {
+          "id": "lapiz_b",
+          "textoEspanol": "Lápiz"
+        }
+      ],
+      "respuestaEsperadaId": "lapiz_b",
+      "fuentes": [
+        "https://dle.rae.es/l%C3%A1piz",
+        "https://sozluk.gov.tr/gts?ara=kur%C5%9Fun%20kalem",
+        "https://sozluk.gov.tr/gts?ara=kalem"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "libro",
+      "textoEspanol": "Libro",
+      "apoyoTurco": "Kitap",
+      "explicacion": "El libro tiene hojas encuadernadas.",
+      "imagenClave": "openmoji_libro",
+      "opciones": [
+        {
+          "id": "libro_a",
+          "textoEspanol": "Libro"
+        },
+        {
+          "id": "libro_b",
+          "textoEspanol": "Imán"
+        }
+      ],
+      "respuestaEsperadaId": "libro_a",
+      "fuentes": [
+        "https://dle.rae.es/libro",
+        "https://sozluk.gov.tr/gts?ara=kitap"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "sobre",
+      "textoEspanol": "Sobre",
+      "apoyoTurco": "Zarf",
+      "explicacion": "El sobre sirve para guardar cartas.",
+      "imagenClave": "openmoji_sobre",
+      "opciones": [
+        {
+          "id": "sobre_a",
+          "textoEspanol": "Paraguas"
+        },
+        {
+          "id": "sobre_b",
+          "textoEspanol": "Sobre"
+        }
+      ],
+      "respuestaEsperadaId": "sobre_b",
+      "fuentes": [
+        "https://dle.rae.es/sobre",
+        "https://sozluk.gov.tr/gts?ara=zarf"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "bufanda",
+      "textoEspanol": "Bufanda",
+      "apoyoTurco": "Atkı",
+      "explicacion": "La bufanda abriga el cuello.",
+      "imagenClave": "openmoji_bufanda",
+      "opciones": [
+        {
+          "id": "bufanda_a",
+          "textoEspanol": "Bufanda"
+        },
+        {
+          "id": "bufanda_b",
+          "textoEspanol": "Sombrero"
+        }
+      ],
+      "respuestaEsperadaId": "bufanda_a",
+      "fuentes": [
+        "https://dle.rae.es/bufanda",
+        "https://sozluk.gov.tr/gts?ara=atk%C4%B1",
+        "https://sozluk.gov.tr/gts?ara=ka%C5%9Fkol"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "campana",
+      "textoEspanol": "Campana",
+      "apoyoTurco": "Çan",
+      "explicacion": "El badajo hace sonar la campana.",
+      "imagenClave": "openmoji_campana",
+      "opciones": [
+        {
+          "id": "campana_a",
+          "textoEspanol": "Zapato"
+        },
+        {
+          "id": "campana_b",
+          "textoEspanol": "Campana"
+        }
+      ],
+      "respuestaEsperadaId": "campana_b",
+      "fuentes": [
+        "https://dle.rae.es/campana",
+        "https://sozluk.gov.tr/gts?ara=%C3%A7an",
+        "https://dle.rae.es/badajo"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "linterna",
+      "textoEspanol": "Linterna",
+      "apoyoTurco": "El feneri",
+      "explicacion": "La linterna es un aparato eléctrico portátil.",
+      "imagenClave": "openmoji_linterna",
+      "opciones": [
+        {
+          "id": "linterna_a",
+          "textoEspanol": "Linterna"
+        },
+        {
+          "id": "linterna_b",
+          "textoEspanol": "Calcetín"
+        }
+      ],
+      "respuestaEsperadaId": "linterna_a",
+      "fuentes": [
+        "https://dle.rae.es/linterna",
+        "https://sozluk.gov.tr/gts?ara=el%20feneri"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "iman",
+      "textoEspanol": "Imán",
+      "apoyoTurco": "Mıknatıs",
+      "explicacion": "El imán atrae el hierro.",
+      "imagenClave": "openmoji_iman",
+      "opciones": [
+        {
+          "id": "iman_a",
+          "textoEspanol": "Pantalón"
+        },
+        {
+          "id": "iman_b",
+          "textoEspanol": "Imán"
+        }
+      ],
+      "respuestaEsperadaId": "iman_b",
+      "fuentes": [
+        "https://dle.rae.es/im%C3%A1n",
+        "https://sozluk.gov.tr/gts?ara=m%C4%B1knat%C4%B1s"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "paraguas",
+      "textoEspanol": "Paraguas",
+      "apoyoTurco": "Şemsiye",
+      "explicacion": "El paraguas sirve para protegerse de la lluvia.",
+      "imagenClave": "openmoji_paraguas",
+      "opciones": [
+        {
+          "id": "paraguas_a",
+          "textoEspanol": "Paraguas"
+        },
+        {
+          "id": "paraguas_b",
+          "textoEspanol": "Vestido"
+        }
+      ],
+      "respuestaEsperadaId": "paraguas_a",
+      "fuentes": [
+        "https://dle.rae.es/paraguas",
+        "https://sozluk.gov.tr/gts?ara=%C5%9Femsiye"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "sombrero",
+      "textoEspanol": "Sombrero",
+      "apoyoTurco": "Şapka",
+      "explicacion": "El sombrero tiene copa y ala.",
+      "imagenClave": "openmoji_sombrero",
+      "opciones": [
+        {
+          "id": "sombrero_a",
+          "textoEspanol": "Llave"
+        },
+        {
+          "id": "sombrero_b",
+          "textoEspanol": "Sombrero"
+        }
+      ],
+      "respuestaEsperadaId": "sombrero_b",
+      "fuentes": [
+        "https://dle.rae.es/sombrero",
+        "https://sozluk.gov.tr/gts?ara=%C5%9Fapka"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "zapato",
+      "textoEspanol": "Zapato",
+      "apoyoTurco": "Ayakkabı",
+      "explicacion": "El zapato no pasa del tobillo.",
+      "imagenClave": "openmoji_zapato",
+      "opciones": [
+        {
+          "id": "zapato_a",
+          "textoEspanol": "Zapato"
+        },
+        {
+          "id": "zapato_b",
+          "textoEspanol": "Puerta"
+        }
+      ],
+      "respuestaEsperadaId": "zapato_a",
+      "fuentes": [
+        "https://dle.rae.es/zapato",
+        "https://sozluk.gov.tr/gts?ara=ayakkab%C4%B1"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "calcetin",
+      "textoEspanol": "Calcetín",
+      "apoyoTurco": "Çorap",
+      "explicacion": "El calcetín cubre el pie y parte de la pierna.",
+      "imagenClave": "openmoji_calcetin",
+      "opciones": [
+        {
+          "id": "calcetin_a",
+          "textoEspanol": "Ventana"
+        },
+        {
+          "id": "calcetin_b",
+          "textoEspanol": "Calcetín"
+        }
+      ],
+      "respuestaEsperadaId": "calcetin_b",
+      "fuentes": [
+        "https://dle.rae.es/calcet%C3%ADn",
+        "https://sozluk.gov.tr/gts?ara=%C3%A7orap"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "pantalon",
+      "textoEspanol": "Pantalón",
+      "apoyoTurco": "Pantolon",
+      "explicacion": "El pantalón cubre cada pierna por separado.",
+      "imagenClave": "openmoji_pantalon",
+      "opciones": [
+        {
+          "id": "pantalon_a",
+          "textoEspanol": "Pantalón"
+        },
+        {
+          "id": "pantalon_b",
+          "textoEspanol": "Silla"
+        }
+      ],
+      "respuestaEsperadaId": "pantalon_a",
+      "fuentes": [
+        "https://dle.rae.es/pantal%C3%B3n",
+        "https://sozluk.gov.tr/gts?ara=pantolon"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    },
+    {
+      "palabraId": "vestido",
+      "textoEspanol": "Vestido",
+      "apoyoTurco": "Elbise",
+      "explicacion": "El vestido es una prenda de una pieza terminada en falda.",
+      "imagenClave": "openmoji_vestido",
+      "opciones": [
+        {
+          "id": "vestido_a",
+          "textoEspanol": "Cama"
+        },
+        {
+          "id": "vestido_b",
+          "textoEspanol": "Vestido"
+        }
+      ],
+      "respuestaEsperadaId": "vestido_b",
+      "fuentes": [
+        "https://dle.rae.es/vestido",
+        "https://sozluk.gov.tr/gts?ara=elbise"
+      ],
+      "revisionLexica": "cotejo_dle_tdk",
+      "revisionVisual": "inspeccion_tecnica"
+    }
+  ]
+}

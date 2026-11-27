@@ -1,6 +1,7 @@
 package com.example.espalearn.ui.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,14 +19,23 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.espalearn.ui.mapping.IlustracionUnidadUi
+import com.example.espalearn.ui.mapping.IlustracionOpenMojiUi
 
-/** Dibujos geométricos creados para EspaLearn con asistencia de IA, sin arte externo. */
+/** Canvas legado y PNG locales de OpenMoji; nunca descargar ni deducir una imagen por el texto. */
 @Composable
 fun IlustracionVocabulario(recurso: String?, modifier: Modifier = Modifier) {
+    val local = IlustracionOpenMojiUi.desdeRecurso(recurso)
+    if (local != null) {
+        Image(painter = painterResource(local.drawable), contentDescription = local.descripcion,
+            modifier = modifier.fillMaxWidth().height(200.dp).clip(RoundedCornerShape(20.dp))
+                .background(Color(0xFFF2F7FC)))
+        return
+    }
     val ilustracion = IlustracionUnidadUi.desdeRecurso(recurso)
     if (ilustracion == null) {
         IlustracionPlaceholder(descripcion = "recurso no disponible", modifier = modifier)

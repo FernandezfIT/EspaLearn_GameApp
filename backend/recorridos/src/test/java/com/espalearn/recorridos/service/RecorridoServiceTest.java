@@ -54,6 +54,20 @@ class RecorridoServiceTest {
         orden.verify(solicitudes).findByAprendizIdAndSolicitudId(anyString(), anyString());
     }
 
+    @Test void repasoSeleccionaTresPalabrasDelCatalogoCubierto() {
+        when(palabras.existsByVersionCatalogo(anyString())).thenReturn(true);
+        when(palabras.candidatasNormales(anyString(), anyString())).thenReturn(List.of());
+        var cubiertas = lote();
+        when(palabras.findByVersionCatalogoOrderByPalabraId(anyString())).thenReturn(cubiertas);
+        when(recorridos.save(any())).thenAnswer(i -> i.getArgument(0));
+        var resultado = servicio.crearORecuperar(aprendiz,
+                new CrearRecorridoRequest(UUID.randomUUID(), Recorrido.Tipo.REPASO, "prueba-3-v1"));
+        assertTrue(resultado.creado());
+        assertEquals(Recorrido.Tipo.REPASO, resultado.recorrido().tipo());
+        assertEquals(Set.of("pan", "manzana", "pera"), new HashSet<>(resultado.recorrido().palabraIds()));
+        verify(solicitudes).save(any(SolicitudInicio.class));
+    }
+
     // Recuperación: conservar lote y detectar cambios de contenido en una solicitud aceptada.
     @Test void nuevaSolicitudRecuperaActivoSinConsultarCatalogo() {
         var activo = existente();
@@ -100,7 +114,9 @@ class RecorridoServiceTest {
         assertEquals("PALABRAS_INSUFICIENTES", assertThrows(ReglaNegocioException.class,
                 () -> servicio.crearORecuperar(aprendiz, entrada)).getCodigo());
     }
-    @Test void repasoNoSeSimulaEnF1() {
+    @Test void repasoEsperaACubrirTodoElCatalogo() {
+        when(palabras.existsByVersionCatalogo(anyString())).thenReturn(true);
+        when(palabras.candidatasNormales(anyString(), anyString())).thenReturn(List.of(mock(Palabra.class)));
         assertEquals("REPASO_NO_DISPONIBLE", assertThrows(ReglaNegocioException.class,
                 () -> servicio.crearORecuperar(aprendiz, new CrearRecorridoRequest(UUID.randomUUID(), Recorrido.Tipo.REPASO, "prueba-3-v1"))).getCodigo());
     }

@@ -243,6 +243,71 @@ class VerticalRepositoryTest {
         assertEquals(listOf(Etapa.DESCUBRIR), repo.cargar().recorrido!!.etapasConfirmadas)
     }
 
+    @Test fun `repaso explicito envia su tipo y reutiliza el activo sin otro POST`() = runTest {
+        val repaso = repo.preparar(TipoRecorrido.REPASO)
+        assertEquals(TipoRecorrido.REPASO, repaso.recorrido.tipo)
+        assertEquals(listOf("REPASO"), api.tiposInicio)
+        assertEquals(repaso, repo.preparar()) // Retomar no cambia el tipo del activo.
+        assertEquals(1, api.creaciones)
+    }
+
+    @Test fun `repaso con respuesta perdida recupera su clave y tipo sin repetir POST`() = runTest {
+        api.perderInicioConfirmado = true
+        val repaso = repo.preparar(TipoRecorrido.REPASO)
+        assertEquals(TipoRecorrido.REPASO, repaso.recorrido.tipo)
+        assertEquals(api.clavesInicio, api.consultasInicio)
+        assertEquals(1, api.creaciones)
+        assertNull(prefs.inicioConTipo())
+    }
+
+    @Test fun `repaso sin commit conserva clave y tipo para reintento incluso con otro repositorio`() = runTest {
+        api.noRegistrarInicio = true
+        try { repo.preparar(TipoRecorrido.REPASO); fail("Debe quedar incierto") }
+        catch (_: FalloOperacionEv3) { }
+        val pendiente = requireNotNull(prefs.inicioConTipo())
+        assertEquals(TipoRecorrido.REPASO, pendiente.tipo)
+        // Una acción NORMAL no puede reciclar la clave como otro tipo de petición.
+        try { repo.preparar(); fail("No debe cambiar de tipo") }
+        catch (e: FalloOperacionEv3) { assertTrue(e.mensajePublico.contains("otro tipo")) }
+        assertEquals(1, api.creaciones)
+        api.noRegistrarInicio = false
+        val otro = VerticalRepositoryReal(api, cache, PreferenciasEv3(store), setOf("ilustracion_pan", "ilustracion_manzana", "ilustracion_pera"))
+        assertEquals(TipoRecorrido.REPASO, otro.preparar(TipoRecorrido.REPASO).recorrido.tipo)
+        assertEquals(listOf(pendiente.solicitudId, pendiente.solicitudId), api.clavesInicio)
+        assertEquals(listOf("REPASO", "REPASO"), api.tiposInicio)
+    }
+
+    @Test fun `recargar reconcilia repaso registrado sin convertirlo en normal`() = runTest {
+        api.perderInicioConfirmado = true
+        api.fallarConsultaInicio = true
+        try { repo.preparar(TipoRecorrido.REPASO); fail("Debe quedar incierto") }
+        catch (_: FalloOperacionEv3) { }
+        api.fallarConsultaInicio = false
+        assertEquals(TipoRecorrido.REPASO, repo.cargar().recorrido?.tipo)
+        assertNull(prefs.inicioConTipo())
+        assertEquals(1, api.creaciones)
+    }
+
+    @Test fun `inicio antiguo sin tipo sigue siendo normal y no se convierte en repaso`() = runTest {
+        val clave = UUID.randomUUID().toString()
+        store.edit { it[stringPreferencesKey("ev3_inicio_pendiente")] = clave }
+        assertEquals(PreferenciasEv3.InicioPendiente(clave, TipoRecorrido.NORMAL), prefs.inicioConTipo())
+        try { repo.preparar(TipoRecorrido.REPASO); fail("No debe convertir una clave antigua") }
+        catch (_: FalloOperacionEv3) { }
+        assertEquals(0, api.creaciones)
+        repo.preparar()
+        assertEquals(listOf(clave), api.clavesInicio)
+        assertEquals(listOf("NORMAL"), api.tiposInicio)
+    }
+
+    @Test fun `respuesta de otro tipo no resuelve una solicitud de repaso`() = runTest {
+        api.tipoRespuesta = TipoRecorrido.NORMAL
+        try { repo.preparar(TipoRecorrido.REPASO); fail("No debe atribuir otro tipo") }
+        catch (_: FalloOperacionEv3) { }
+        assertEquals(TipoRecorrido.REPASO, prefs.inicioConTipo()?.tipo)
+        assertNull(prefs.leer().ultimoRecorridoId)
+    }
+
     // Legado: mantener identidad/recompensa y no convertir etapas antiguas en cobertura remota.
     @Test fun `marco obtenido pero desactivado se conserva sin sumar palabras`() = runTest {
         store.edit {
@@ -266,6 +331,87 @@ class VerticalRepositoryTest {
         assertTrue(prefs.leer().marcoAplicado)
     }
 
+    @Test fun `cargar usa instantanea del mapa sin abrir recorrido ni pedir feedback`() = runTest {
+        val estado = repo.cargar()
+        assertNotNull(estado.mapa)
+        assertEquals(1, estado.mapa!!.bloques.size)
+        assertEquals(1, api.mapas)
+        assertEquals(0, api.creaciones)
+        assertTrue(api.feedbackPost.isEmpty())
+    }
+
+    @Test fun `fallo del mapa no se convierte en camino vacio ni crea solicitudes`() = runTest {
+        api.falloMapa = 503
+        try { repo.cargar(); fail("Debe informar error de lectura") }
+        catch (e: FalloOperacionEv3) { assertTrue(e.cause is HttpException) }
+        assertEquals(0, api.creaciones)
+        assertNull(prefs.inicioPendiente())
+    }
+
+    @Test fun `servidor sin endpoint da aviso de actualizacion no ausencia de historial`() = runTest {
+        api.falloMapa = 404
+        try { repo.cargar(); fail("No debe fingir mapa nuevo") }
+        catch (e: FalloOperacionEv3) { assertTrue(e.mensajePublico.contains("backend esté actualizado")) }
+        assertEquals(0, api.creaciones)
+    }
+
+    @Test fun `historico de version previa no cambia la referencia al consultar el mapa`() = runTest {
+        val ids = listOf("pan", "manzana", "pera")
+        val historico = RecorridoDto(UUID.randomUUID().toString(), "anterior", TipoRecorrido.NORMAL,
+            EstadoRecorrido.COMPLETADO, ids, Etapa.entries.map { it.id })
+        prefs.recordarRecorrido(requireNotNull(historico.recorridoId))
+        api.mapaFijo = MapaDto("prueba-3-v1", 3, 3, true,
+            listOf(BloqueMapaDto(1, EstadoBloqueMapa.COMPLETADO, AsignacionMapaDto(historico,
+                ids.map { PalabraMapaDto(it, it, "ilustracion_$it") }))), true, null)
+        val estado = repo.cargar()
+        assertEquals("anterior", estado.mapa!!.bloques.first().asignacion!!.recorrido.versionCatalogo)
+        assertEquals(historico.recorridoId, prefs.leer().ultimoRecorridoId)
+        assertTrue(api.consultas.isEmpty())
+        assertEquals(0, api.creaciones)
+    }
+
+    @Test fun `ultimo repaso completado de otra version conserva resumen y referencia`() = runTest {
+        val ids = listOf("pan", "manzana", "pera")
+        val normal = RecorridoDto(UUID.randomUUID().toString(), "anterior", TipoRecorrido.NORMAL,
+            EstadoRecorrido.COMPLETADO, ids, Etapa.entries.map { it.id })
+        val repaso = normal.copy(recorridoId = UUID.randomUUID().toString(), tipo = TipoRecorrido.REPASO)
+        api.actual = repaso
+        api.mapaFijo = MapaDto("prueba-3-v1", 3, 3, true,
+            listOf(BloqueMapaDto(1, EstadoBloqueMapa.COMPLETADO, AsignacionMapaDto(normal,
+                ids.map { PalabraMapaDto(it, it, "ilustracion_$it") }))), true, null)
+        prefs.recordarRecorrido(requireNotNull(repaso.recorridoId))
+        assertEquals(repaso.recorridoId, repo.cargar().recorrido?.recorridoId)
+        assertEquals(repaso.recorridoId, prefs.leer().ultimoRecorridoId)
+        assertEquals(0, api.creaciones)
+    }
+
+    @Test fun `excepcion historica nunca acepta activo de otra version`() = runTest {
+        val id = UUID.randomUUID().toString()
+        api.actual = RecorridoDto(id, "anterior", TipoRecorrido.NORMAL, EstadoRecorrido.ACTIVO,
+            listOf("pan", "manzana", "pera"), emptyList())
+        api.mapaFijo = MapaDto("prueba-3-v1", 3, 0, false,
+            listOf(BloqueMapaDto(1, EstadoBloqueMapa.DISPONIBLE, null)), false, null)
+        prefs.recordarRecorrido(id)
+        try { repo.cargar(); fail("No debe adaptar un activo antiguo") } catch (_: FalloOperacionEv3) { }
+        assertEquals(id, prefs.leer().ultimoRecorridoId)
+        assertEquals(0, api.creaciones)
+    }
+
+    @Test fun `descarte externo permite resumen real sin resucitar ni reescribir referencia`() = runTest {
+        val ids = listOf("pan", "manzana", "pera")
+        val normal = RecorridoDto(UUID.randomUUID().toString(), "anterior", TipoRecorrido.NORMAL,
+            EstadoRecorrido.COMPLETADO, ids, Etapa.entries.map { it.id })
+        api.mapaFijo = MapaDto("prueba-3-v1", 3, 3, true,
+            listOf(BloqueMapaDto(1, EstadoBloqueMapa.COMPLETADO, AsignacionMapaDto(normal,
+                ids.map { PalabraMapaDto(it, it, "ilustracion_$it") }))), true, null)
+        prefs.recordarRecorrido(UUID.randomUUID().toString()) // Referencia a un activo ya descartado por otra instancia.
+        val estado = repo.cargar()
+        assertEquals(normal.recorridoId, estado.recorrido?.recorridoId)
+        assertNull(prefs.leer().ultimoRecorridoId)
+        assertEquals(0, api.creaciones)
+        assertTrue(api.feedbackPost.isEmpty())
+    }
+
     // Dobles explícitos: respuestas sintéticas, no simulación de garantías transaccionales SQL.
     private class CachePrueba : CacheContenido {
         val cartas = mutableListOf<ContenidoEntity>()
@@ -275,9 +421,15 @@ class VerticalRepositoryTest {
     private class ApiPrueba : RecorridosApi {
         var actual: RecorridoDto? = null
         var creaciones = 0; var catalogos = 0
+        var mapas = 0
+        var falloMapa: Int? = null
+        var mapaFijo: MapaDto? = null
+        val normalAnterior = UUID.randomUUID().toString()
         var imagen = "ilustracion_pan"
         val cierres = mutableListOf<CierreDto>()
         val clavesInicio = mutableListOf<String>()
+        val tiposInicio = mutableListOf<String>()
+        var tipoRespuesta: TipoRecorrido? = null
         val consultasInicio = mutableListOf<String>()
         val iniciosRegistrados = mutableMapOf<String, RecorridoDto>()
         val consultasCierre = mutableListOf<Pair<String, String>>()
@@ -312,12 +464,28 @@ class VerticalRepositoryTest {
             if (timeoutDespuesDeBorrar) throw SocketTimeoutException()
             return Response.success<Unit>(204, null)
         }
+        override suspend fun mapa(aprendiz: String, version: String): MapaDto {
+            mapas++
+            falloMapa?.let { throw http(it, "FALLO_MAPA") }
+            mapaFijo?.let { return it }
+            fun asignacion(r: RecorridoDto) = AsignacionMapaDto(r, requireNotNull(r.palabraIds).map {
+                PalabraMapaDto(it, it, "ilustracion_$it")
+            })
+            val repaso = actual?.takeIf { it.tipo == TipoRecorrido.REPASO }
+            val normal = if (repaso != null) RecorridoDto(normalAnterior, version, TipoRecorrido.NORMAL,
+                EstadoRecorrido.COMPLETADO, repaso.palabraIds, Etapa.entries.map { it.id }) else actual
+            val completo = normal?.estado == EstadoRecorrido.COMPLETADO
+            return MapaDto(version, 3, if (completo) 3 else 0, completo, listOf(BloqueMapaDto(1,
+                if (normal == null) EstadoBloqueMapa.DISPONIBLE else if (completo) EstadoBloqueMapa.COMPLETADO else EstadoBloqueMapa.EN_CURSO,
+                normal?.let(::asignacion))), completo, repaso?.let(::asignacion))
+        }
         override suspend fun progreso(aprendiz: String, version: String) = ProgresoDto(0, 3, false)
         override suspend fun crear(aprendiz: String, entrada: InicioDto): RecorridoDto {
             creaciones++
             clavesInicio.add(entrada.solicitudId)
+            tiposInicio.add(entrada.tipo)
             if (noRegistrarInicio) throw SocketTimeoutException()
-            val creado = RecorridoDto(UUID.randomUUID().toString(), entrada.versionCatalogo, TipoRecorrido.NORMAL,
+            val creado = RecorridoDto(UUID.randomUUID().toString(), entrada.versionCatalogo, tipoRespuesta ?: TipoRecorrido.valueOf(entrada.tipo),
                 EstadoRecorrido.ACTIVO, listOf("pan", "manzana", "pera"), emptyList())
             actual = creado
             iniciosRegistrados[entrada.solicitudId] = creado

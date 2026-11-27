@@ -100,24 +100,83 @@ class RecorridoViewModelTest {
         assertEquals(1, repo.descartes)
     }
 
+    @Test fun `repaso no se abre antes de agotar el catalogo ni sustituye un activo`() = runTest(dispatcher) {
+        val repo = VerticalPrueba()
+        val vm = RecorridoViewModel(repo)
+        vm.recargar(); advanceUntilIdle()
+        vm.abrir(TipoRecorrido.REPASO) { fail("No debe navegar con un normal activo") }; advanceUntilIdle()
+        assertTrue(repo.tiposPreparados.isEmpty())
+        repo.disponible = false
+        vm.recargar(); advanceUntilIdle()
+        vm.abrir(TipoRecorrido.REPASO) { fail("No debe navegar antes de cubrir el catálogo") }; advanceUntilIdle()
+        assertTrue(repo.tiposPreparados.isEmpty())
+    }
+
+    @Test fun `repaso requiere accion explicita y conserva marco y cobertura`() = runTest(dispatcher) {
+        val repo = VerticalPrueba().apply { disponible = false; progreso = ProgresoEv3(3, 3, true) }
+        val vm = RecorridoViewModel(repo)
+        vm.recargar(); advanceUntilIdle()
+        assertTrue(repo.tiposPreparados.isEmpty())
+        var navegaciones = 0
+        vm.abrir(TipoRecorrido.REPASO) { navegaciones++ }
+        vm.abrir(TipoRecorrido.REPASO) { navegaciones++ }
+        advanceUntilIdle()
+        assertEquals(1, navegaciones)
+        assertEquals(listOf(TipoRecorrido.REPASO), repo.tiposPreparados)
+        assertEquals(TipoRecorrido.REPASO, vm.estado.value.preparada?.recorrido?.tipo)
+        assertEquals(ProgresoEv3(3, 3, true), vm.estado.value.remoto?.progreso)
+        assertTrue(vm.estado.value.marcoAplicado)
+    }
+
+    @Test fun `actualizacion fallida conserva mapa anterior sin permitir iniciar`() = runTest(dispatcher) {
+        val repo = VerticalPrueba().apply { mapa = MapaRecorridos("v1", ProgresoEv3(0, 3, false),
+            listOf(BloqueMapa(1, EstadoBloqueMapa.DISPONIBLE, null)), null) }
+        val vm = RecorridoViewModel(repo)
+        vm.recargar(); advanceUntilIdle()
+        val anterior = vm.estado.value.remoto?.mapa
+        repo.falloCarga = true
+        vm.recargar(); advanceUntilIdle()
+        assertSame(anterior, vm.estado.value.remoto?.mapa)
+        assertNotNull(vm.estado.value.error)
+        vm.abrir { fail("Error de lectura no habilita comenzar") }; advanceUntilIdle()
+        assertTrue(repo.tiposPreparados.isEmpty())
+    }
+
+    @Test fun `retomar repaso usa el tipo del activo del mapa sin pedir otro normal`() = runTest(dispatcher) {
+        val repo = VerticalPrueba()
+        fun asignacion(r: RecorridoEv3) = AsignacionMapa(r, r.palabraIds.map { PalabraMapa(it, it, "imagen") })
+        val completado = repo.recorrido.copy(estado = EstadoRecorrido.COMPLETADO, etapasConfirmadas = Etapa.entries)
+        val repaso = repo.recorrido.copy(recorridoId = UUID.randomUUID().toString(), tipo = TipoRecorrido.REPASO)
+        repo.mapa = MapaRecorridos("v1", ProgresoEv3(3, 3, true), listOf(BloqueMapa(1, EstadoBloqueMapa.COMPLETADO, asignacion(completado))), asignacion(repaso))
+        repo.progreso = ProgresoEv3(3, 3, true)
+        val vm = RecorridoViewModel(repo)
+        vm.recargar(); advanceUntilIdle()
+        vm.abrir { }; advanceUntilIdle()
+        assertEquals(listOf(TipoRecorrido.REPASO), repo.tiposPreparados)
+    }
+
     // Doble explícito: no implementa SQL, HTTP ni una caché real.
     private class VerticalPrueba : VerticalRepository {
         val recorrido = RecorridoEv3(UUID.randomUUID().toString(), "v1", TipoRecorrido.NORMAL,
             EstadoRecorrido.ACTIVO, listOf("a", "b", "c"), emptyList())
         var falloCarga = false; var falloPreparacion = false
         var disponible = true
+        var progreso = ProgresoEv3(0, 3, false)
+        var mapa: MapaRecorridos? = null
+        val tiposPreparados = mutableListOf<TipoRecorrido>()
         var descartes = 0
         var descarte: suspend () -> DescarteRecorrido = { error("No usado") }
         override suspend fun preferencias() = PreferenciasUsuarioEv3("identidad-prueba", null, true, true)
         override suspend fun cargar(): EstadoVertical {
             if (falloCarga) throw IOException("Fallo sintético")
-            return EstadoVertical(recorrido.takeIf { disponible }, ProgresoEv3(0, 3, false))
+            return EstadoVertical(recorrido.takeIf { disponible }, progreso, mapa)
         }
-        override suspend fun preparar(): SesionPreparada {
+        override suspend fun preparar(tipo: TipoRecorrido): SesionPreparada {
+            tiposPreparados.add(tipo)
             if (falloPreparacion) throw IOException("Fallo sintético")
             val unidades = recorrido.palabraIds.map { id -> Unidad(id, TemaUnidad.ALIMENTOS, id, "apoyo", "imagen",
                 listOf(OpcionUnidad("a", "A"), OpcionUnidad("b", "B")), "a") }
-            return SesionPreparada(recorrido, Etapa.DESCUBRIR, unidades)
+            return SesionPreparada(recorrido.copy(tipo = tipo), Etapa.DESCUBRIR, unidades)
         }
         override suspend fun confirmar(preparada: SesionPreparada, resultados: List<ResultadoPalabra>): RecorridoEv3 = throw IOException("Fallo sintético")
         override suspend fun descartar(recorridoId: String): DescarteRecorrido { descartes++; return descarte() }

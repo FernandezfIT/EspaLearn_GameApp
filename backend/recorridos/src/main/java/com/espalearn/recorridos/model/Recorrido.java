@@ -21,6 +21,7 @@ public class Recorrido {
     @Enumerated(EnumType.STRING) @Column(nullable = false, length = 20) private Tipo tipo;
     @Enumerated(EnumType.STRING) @Column(nullable = false, length = 20) private Estado estado;
     @Column(name = "creado_en", nullable = false) private Instant creadoEn;
+    @Column(name = "orden_mapa") private Integer ordenMapa;
 
     // Selección: @OrderColumn guarda la posición, no depende del orden de un SELECT.
     @ManyToMany
@@ -49,6 +50,13 @@ public class Recorrido {
         this.creadoEn = Instant.now();
         this.palabras = new ArrayList<>(palabras);
     }
+
+    // Posición normal: asignarla una vez bajo el bloqueo por aprendiz; REPASO nunca consume un nodo.
+    public void asignarOrdenMapa(int orden) {
+        if (tipo != Tipo.NORMAL || ordenMapa != null || orden < 1) throw new IllegalStateException("Orden de mapa inválido.");
+        ordenMapa = orden;
+    }
+    public Integer getOrdenMapa() { return ordenMapa; }
 
     // Transición: el servicio ya validó identidad, contenido e idempotencia antes de llamarla.
     public void confirmar(String etapa) {
