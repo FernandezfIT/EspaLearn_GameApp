@@ -63,16 +63,26 @@
 - `app/src/demoEntrega/res/xml/network_security_config.xml`: base sin cleartext, excepción solo para `espalearn.test`.
 - `README.md`: sección APK/variante actualizada con `demoEntrega`, comando, ruta esperada, estado unsigned y advertencia de firma.
 
-### Verificación del APK
+### Verificación del APK (sin firma)
 - **Comando**: `.\gradlew.bat :app:assembleDemoEntrega` — **EXITCODE=0**.
 - **Artefacto**: `app/build/outputs/apk/demoEntrega/app-demoEntrega-unsigned.apk` (28,330,089 bytes).
 - **output-metadata.json**: `applicationId=com.example.espalearn`, `variantName=demoEntrega`, `versionCode=2`, `versionName=1.1-demo-entrega`, `outputFile=app-demoEntrega-unsigned.apk`, `minSdkVersionForDexing=33`.
-- **SHA-256**: `E0D919E114CB65FBFEDFAE05580FEEBAD40D40D91803DD78C990E21CE3AE13EF`.
-- **Firma**: `apksigner verify --print-certs` => **DOES NOT VERIFY / Missing META-INF/MANIFEST.MF** (esperado: APK sin firmar).
+- **SHA-256 (unsigned)**: `E0D919E114CB65FBFEDFAE05580FEEBAD40D40D91803DD78C990E21CE3AE13EF`.
+- **Firma (unsigned)**: `apksigner verify --print-certs` => **DOES NOT VERIFY / Missing META-INF/MANIFEST.MF** (esperado en ese momento).
 - **lintDemoEntrega**: `.\gradlew.bat :app:lintDemoEntrega` — **EXITCODE=0**.
 
-### Decisión de firma (bloqueada, Opción C)
-- El usuario indicó avanzar sin firmar por ahora. No se generó ni se compartió keystore/clave privada. La firma de release queda pendiente de acuerdo humano sobre keystore, alias, custodia y proceso. El APK generado es **no instalable como actualización firmada** hasta que se firme con la clave acordada.
+### Firma de release (ejecutada)
+- **Keystore nueva** (generada, fuera del repo):
+  - Archivo: `%USERPROFILE%\.keystores\espalearn-release.jks` (PKCS12).
+  - Alias: `espalearn-release`.
+  - Algoritmo: RSA 2048, validez 9125 días (~25 años, hasta 2051-11-22).
+  - DN: `CN=EspaLearn, OU=Entrega EV3 - Desarrollo Apps Moviles, O=DUOC UC, L=Santiago, ST=Region Metropolitana, C=CL`.
+  - Contraseña: guardada en `%USERPROFILE%\.keystores\espalearn-release.password.txt` (ACL restringida al usuario; **no** en Git). Debe migrarse a un gestor de contraseñas y borrarse el archivo.
+  - Huella del certificado (SHA-256): `71:71:10:9B:22:23:55:31:8D:85:C2:26:10:B6:53:28:AC:03:DD:48:2C:63:DD:24:32:91:93:61:04:82:82:F3`.
+- **APK firmado**: `app/build/outputs/apk/demoEntrega/app-demoEntrega-signed.apk` (28,362,640 bytes).
+  - **SHA-256 (signed)**: `E084CE323F58C6F562E033F4A47949C2ED700F1E1E729FAC624CFB4D969BF1E6`.
+  - `apksigner verify --print-certs`: **VERIFIES** — Signer #1 DN coincide con el keystore; SHA-256 digest `7171109b222355318d85c22610b65328ac03dd482c63dd2432919361048282f3`.
+- El APK `-unsigned.apk` se conserva para trazabilidad.
 
 ## Verificación ejecutada
 
@@ -92,9 +102,9 @@
 
 - **Preexistente**: 30 fallos en `VerticalRepositoryTest` por manejo de DataStore temporal en Windows (múltiples instancias/rename). No tocado.
 - **Firma pendiente**: `demoEntrega` no está firmado. No debe presentarse como APK de release instalable/actualizable hasta firmar con keystore acordado.
-- **Sin verificación en dispositivo físico**: no se ejecutó instrumentación en dispositivo/emulador desde esta sesión; los tests instrumentados agregados (`BienvenidaTest`, `PreferenciasFechaNacimientoTest`) fueron compilados (`compileDebugAndroidTestKotlin`) pero no ejecutados en un runner Android aquí.
-- **Suite completa unit test**: no se reejecutó completa por los 30 fallos preexistentes no relacionados; se ejecutaron filtros relevantes de perfil/fecha/persistencia/conexión local.
-- **No push/merge/tag/publicación**: ningún artefacto fue publicado; rama local.
+- **Tests instrumentados no ejecutados**: no hay emulador/dispositivo/AVD ni system images en esta máquina (`adb devices` vacío, `emulator -list-avds` vacío, sin `avdmanager`/`sdkmanager`). `BienvenidaTest` y `PreferenciasFechaNacimientoTest` compilaron (`compileDebugAndroidTestKotlin` OK) pero `connectedAndroidTest` falló con `No connected devices!`. Queda pendiente ejecutarlos en una máquina con emulador.
+- **Suite completa unit test**: no se reejecutó completa por los 30 fallos preexistentes no relacionados; se ejecutaron filtros relevantes de perfil/fecha/persistencia/conexión local (todos verdes).
+- **Push/merge/tag**: ejecutados al cierre (ver sección final).
 
 ## Archivos relevantes tocados
 
