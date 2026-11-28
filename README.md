@@ -15,7 +15,7 @@ Aplicación Android académica de acercamiento al español para niños y niñas 
 
 ### Teléfono
 
-- Android **13/API33 o posterior** y APK de la variante **demoLocal**.
+- Android **13/API33 o posterior** y APK de la variante de entrega **demoEntrega** (o `demoLocal` para verificación).
 - Conectividad con el PC por la red local. Estar en la misma Wi-Fi no basta si hay aislamiento de clientes/red de invitados.
 - USB/ADB sólo si lo usas para instalar o desarrollar; **no es necesario para jugar**.
 
@@ -30,16 +30,26 @@ cd EspaLearn_GameApp
 
 La copia debe contener `scripts/iniciar_espalearn.py`. Si no está, el corte del iniciador todavía no está publicado en esa copia: actualizar a un corte que lo incluya o recibir una copia completa. Git **no transporta** la base de datos, contraseñas ni perfil del teléfono de otro equipo.
 
-Usa una APK `demoLocal` proporcionada por los responsables. Si sólo tienes el código, abre el proyecto en Android Studio con SDK37 y el JDK25 requerido por el daemon Gradle, y construye:
+Usa la APK `demoEntrega` proporcionada por los responsables cuando exista un artefacto firmado/publicado por el canal acordado. **En este corte el APK `demoEntrega` se genera sin firmar**: la firma de release queda pendiente de un acuerdo humano sobre keystore, alias y custodia. No se publica ni se versiona una clave privada.
+
+Si sólo tienes el código, abre el proyecto en Android Studio con SDK37 y el JDK25 requerido por el daemon Gradle, y construye la variante de entrega:
 
 ```powershell
 # Windows, desde la raíz:
+.\gradlew.bat :app:assembleDemoEntrega
+```
+
+En Linux: `./gradlew :app:assembleDemoEntrega`. Archivo esperado: `app/build/outputs/apk/demoEntrega/app-demoEntrega-unsigned.apk` (sin firma; no instalar como release definitiva hasta firmarla). Esta variante hereda `release`, configura `DEMO_LOCAL=true`, apunta a `http://espalearn.test:8081/` y limita el cleartext HTTP a `espalearn.test`.
+
+La variante `demoLocal` sigue disponible para verificación LAN con firma debug:
+
+```powershell
 .\gradlew.bat :app:assembleDemoLocal
 ```
 
-En Linux: `./gradlew :app:assembleDemoLocal`. Archivo: `app/build/outputs/apk/demoLocal/app-demoLocal.apk`. Esta variante permite configurar la IP del servidor sin recompilar. **Es una compilación de verificación firmada con debug, no la release académica definitiva**. La variante `release` predeterminada todavía no es el entregable LAN: no usarla como sustituto.
+Archivo: `app/build/outputs/apk/demoLocal/app-demoLocal.apk`. **`demoLocal` es verificación, no release académica definitiva**. La variante `release` predeterminada tampoco es el entregable LAN.
 
-Instala la APK en un teléfono compatible. **Si ya tienes EspaLearn, comprueba la firma y respalda antes de actualizar. No desinstales ni borres datos para resolver un conflicto de firmas.** Otra PC puede generar una clave debug distinta; se necesita una actualización con firma compatible o un procedimiento de migración acordado. La firma definitiva se gestiona por separado y nunca se publica con sus secretos.
+Instala la APK en un teléfono compatible. **Si ya tienes EspaLearn, comprueba la firma y respalda antes de actualizar. No desinstales ni borres datos para resolver un conflicto de firmas.** Un APK sin firma o firmado con otra clave no actualiza una instalación existente; se necesita firma compatible o un procedimiento de migración acordado. La firma definitiva se gestiona por separado y nunca se publica con sus secretos.
 
 ## 3. Identificar las direcciones de tu propia red
 
