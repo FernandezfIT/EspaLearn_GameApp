@@ -10,6 +10,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.example.espalearn.navigation.AppNavHost
+import com.example.espalearn.ui.screens.bienvenida.BienvenidaGate
 import com.example.espalearn.ui.screens.conexion.ConexionLocalRoute
 import com.example.espalearn.ui.theme.EspaLearn_turco_espaniolTheme
 
@@ -26,12 +27,16 @@ class MainActivity : ComponentActivity() {
                 val navController = rememberNavController()
 
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    if (BuildConfig.DEMO_LOCAL) {
-                        ConexionLocalRoute(appContainer.conexionLocal, Modifier.padding(innerPadding)) { configurar ->
-                            AppNavHost(appContainer, navController, onConfigurarConexion = configurar)
+                    // Compuerta de entrada: no monta servidor, perfil ni mapa
+                    // hasta que la persona pulse «Entrar».
+                    BienvenidaGate(modifier = Modifier.padding(innerPadding)) {
+                        if (BuildConfig.DEMO_LOCAL) {
+                            ConexionLocalRoute(appContainer.conexionLocal, Modifier.padding(innerPadding)) { configurar ->
+                                AppNavHost(appContainer, navController, onConfigurarConexion = configurar)
+                            }
+                        } else {
+                            AppNavHost(appContainer, navController, modifier = Modifier.padding(innerPadding))
                         }
-                    } else {
-                        AppNavHost(appContainer, navController, modifier = Modifier.padding(innerPadding))
                     }
                 }
             }
