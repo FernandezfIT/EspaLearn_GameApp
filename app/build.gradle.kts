@@ -14,8 +14,8 @@ android {
         applicationId = "com.example.espalearn"
         minSdk = 33
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1-demo-entrega"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Transporte: release no apunta a un servidor de demo sin configurar explícitamente.
@@ -51,6 +51,17 @@ android {
             optimization {
                 enable = false
             }
+        }
+        // Artefacto de entrega LAN: hereda release, sin firma de depuración/testOnly.
+        // Firma de release queda pendiente de acuerdo humano sobre keystore/custodia.
+        create("demoEntrega") {
+            initWith(getByName("release"))
+            matchingFallbacks += listOf("release")
+            buildConfigField("boolean", "DEMO_LOCAL", "true")
+            buildConfigField("String", "API_BASE_URL", "\"http://espalearn.test:8081/\"")
+            signingConfig = null
+            enableUnitTestCoverage = false
+            enableAndroidTestCoverage = false
         }
     }
     compileOptions {
