@@ -2,6 +2,8 @@ package com.example.espalearn.domain
 
 import com.example.espalearn.model.state.PerfilErrores
 import java.text.Normalizer
+import java.time.LocalDate
+import java.time.Period
 
 /**
  * Validación centralizada del perfil ficticio (K1). No depende de Compose:
@@ -12,8 +14,11 @@ import java.text.Normalizer
  * únicamente letras Unicode o dígitos ASCII 0–9. Sin recorte automático de
  * espacios. Se permite un nick sólo numérico.
  *
- * Edad simulada: entero entre 7 y 10 inclusive, como propuesta pendiente de
- * confirmación docente. No se guarda vacío, no numérico ni fraccionario.
+ * Edad simulada: se calcula desde la fecha de nacimiento ficticia con
+ * [Period.between] y debe quedar entre 7 y 10 inclusive. La fecha "hoy" se
+ * recibe como parámetro para poder fijarla en pruebas. La política de
+ * `Period.between` para el 29/02 es la regla técnica del perfil ficticio:
+ * en un año no bisiesto el nuevo año se cumple el 1 de marzo.
  */
 object PerfilValidator {
 
@@ -53,40 +58,49 @@ object PerfilValidator {
         return null
     }
 
-    /**
-     * Valida la edad del borrador, que llega como texto. Devuelve null si
-     * es válida o el mensaje de error correspondiente.
-     */
-    fun validarEdad(edadTexto: String): String? {
-        val limpio = edadTexto.trim()
+    /** Años cumplidos entre la fecha ficticia y la fecha de referencia. */
+    fun calcularEdad(fechaNacimiento: LocalDate, hoy: LocalDate): Int =
+        Period.between(fechaNacimiento, hoy).years
 
-        if (limpio.isEmpty()) {
-            return "Indica una edad simulada."
+    /**
+     * Valida la fecha de nacimiento ficticia con la edad calculada.
+     * Devuelve null si es válida o el mensaje de error correspondiente.
+     */
+    fun validarFechaNacimiento(fechaNacimiento: LocalDate?, hoy: LocalDate): String? {
+        if (fechaNacimiento == null) {
+            return "Selecciona una fecha de nacimiento ficticia."
         }
 
-        val valor = limpio.toIntOrNull()
-            ?: return "La edad simulada debe ser un número entero."
+        if (fechaNacimiento.isAfter(hoy)) {
+            return "La fecha de nacimiento no puede ser futura."
+        }
 
-        if (valor !in EDAD_MIN..EDAD_MAX) {
-            return "La edad simulada debe estar entre $EDAD_MIN y $EDAD_MAX."
+        val edad = calcularEdad(fechaNacimiento, hoy)
+        if (edad !in EDAD_MIN..EDAD_MAX) {
+            return "La edad calculada debe estar entre $EDAD_MIN y $EDAD_MAX años."
         }
 
         return null
     }
 
     /** Errores de campo completos del formulario. */
-    fun validar(nickBruto: String, edadTexto: String): PerfilErrores = PerfilErrores(
+    fun validar(
+        nickBruto: String,
+        fechaNacimiento: LocalDate?,
+        hoy: LocalDate
+    ): PerfilErrores = PerfilErrores(
         nick = validarNick(nickBruto),
-        edad = validarEdad(edadTexto)
+        fechaNacimiento = validarFechaNacimiento(fechaNacimiento, hoy)
     )
 
     /**
-     * Convierte la edad del borrador en el entero confirmado, o null si la
-     * entrada no es válida. Sólo debe usarse después de validar.
+     * Convierte la fecha del borrador en la edad confirmada, o null si no es
+     * válida. Sólo debe usarse después de validar.
      */
-    fun edadConfirmada(edadTexto: String): Int? {
-        if (validarEdad(edadTexto) != null) return null
-        return edadTexto.trim().toIntOrNull()
+    fun edadConfirmada(fechaNacimiento: LocalDate?, hoy: LocalDate): Int? {
+        if (fechaNacimiento == null) return null
+        if (validarFechaNacimiento(fechaNacimiento, hoy) != null) return null
+        return calcularEdad(fechaNacimiento, hoy)
     }
 
     private fun todosCaracteresPermitidos(nick: String): Boolean {
