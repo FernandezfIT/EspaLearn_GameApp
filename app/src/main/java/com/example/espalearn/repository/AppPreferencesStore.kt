@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.io.IOException
+import java.time.LocalDate
+import java.time.format.DateTimeParseException
 
 /**
  * Lectura y escritura del perfil y el progreso en Preferences DataStore.
@@ -25,6 +27,11 @@ import java.io.IOException
  * y reutilizada por toda la aplicación. Un error de lectura se propaga al
  * llamante para que no se convierta en un perfil vacío. Los valores
  * desconocidos o incompletos se descartan de forma segura.
+ *
+ * Esquema 2 añade `perfil_fecha_nacimiento` (ISO) al mismo DataStore. Un
+ * perfil del esquema 1 se sigue leyendo como válido, con fecha null; no se
+ * inventa una fecha ni se crea otro perfil. Una fecha guardada malformada
+ * se comunica como error de lectura recuperable.
  */
 class AppPreferencesStore(
     private val dataStore: DataStore<Preferences>
@@ -40,6 +47,13 @@ class AppPreferencesStore(
             preferencias[CLAVE_NICK] = perfil.nick
             preferencias[CLAVE_EDAD] = perfil.edad
             preferencias[CLAVE_AVATAR_TIPO] = perfil.avatar.tipoPersistido()
+
+            val fecha = perfil.fechaNacimiento
+            if (fecha != null) {
+                preferencias[CLAVE_FECHA_NACIMIENTO] = fecha.toString()
+            } else {
+                preferencias.remove(CLAVE_FECHA_NACIMIENTO)
+            }
 
             val archivo = perfil.avatar.nombreArchivoPersistido()
             if (archivo != null) {
@@ -66,12 +80,22 @@ class AppPreferencesStore(
         val edad = this[CLAVE_EDAD]
         val tipoAvatar = this[CLAVE_AVATAR_TIPO]
         val archivoAvatar = this[CLAVE_AVATAR_ARCHIVO]
+        // Una fecha malformada es un error recuperable de lectura, no un perfil
+        // nuevo ni un borrado silencioso del perfil existente.
+        val fechaNacimiento = this[CLAVE_FECHA_NACIMIENTO]?.let { texto ->
+            try {
+                LocalDate.parse(texto)
+            } catch (error: DateTimeParseException) {
+                throw IOException("La fecha de nacimiento guardada no es válida.", error)
+            }
+        }
 
         val perfil = if (nick != null && edad != null && version <= VERSION_ESQUEMA) {
             Perfil(
                 nick = nick,
                 edad = edad,
-                avatar = reconstruirAvatar(tipoAvatar, archivoAvatar)
+                avatar = reconstruirAvatar(tipoAvatar, archivoAvatar),
+                fechaNacimiento = fechaNacimiento
             )
         } else {
             null
@@ -105,11 +129,12 @@ class AppPreferencesStore(
 
     /** Fotografía de lo persistido sin exponer claves concretas. */
     companion object {
-        const val VERSION_ESQUEMA = 1
+        const val VERSION_ESQUEMA = 2
 
         private val CLAVE_VERSION_ESQUEMA = intPreferencesKey("version_esquema")
         private val CLAVE_NICK = stringPreferencesKey("perfil_nick")
         private val CLAVE_EDAD = intPreferencesKey("perfil_edad")
+        private val CLAVE_FECHA_NACIMIENTO = stringPreferencesKey("perfil_fecha_nacimiento")
         private val CLAVE_AVATAR_TIPO = stringPreferencesKey("avatar_tipo")
         private val CLAVE_AVATAR_ARCHIVO = stringPreferencesKey("avatar_archivo")
         private val CLAVE_ETAPAS_COMPLETADAS = stringPreferencesKey("etapas_completadas")
