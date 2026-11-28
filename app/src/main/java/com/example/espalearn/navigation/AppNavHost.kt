@@ -211,9 +211,10 @@ fun AppNavHost(
 
             PerfilScreen(
                 nick = estadoPerfil.nick,
-                edad = estadoPerfil.edadTexto,
+                fechaNacimiento = estadoPerfil.fechaNacimiento,
+                edadCalculada = estadoPerfil.edadCalculada,
                 onNickChange = perfilViewModel::editarNick,
-                onEdadChange = perfilViewModel::editarEdad,
+                onFechaSeleccionada = perfilViewModel::seleccionarFecha,
                 onTomarFoto = {
                     if (uriPendiente == null && !estadoPerfil.guardando) {
                         try {
@@ -235,7 +236,7 @@ fun AppNavHost(
                 editando = editando,
                 guardando = estadoPerfil.guardando || uriPendiente != null,
                 errorNick = estadoPerfil.errores.nick,
-                errorEdad = estadoPerfil.errores.edad,
+                errorFecha = estadoPerfil.errores.fechaNacimiento,
                 errorCaptura = estadoPerfil.errorCaptura,
                 errorGuardado = estadoPerfil.errorGuardado,
                 avatarPainter = rememberAvatarPainter(avatarRef),

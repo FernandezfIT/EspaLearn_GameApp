@@ -31,6 +31,8 @@ import com.example.espalearn.ui.screens.perfil.PerfilScreen
 import com.example.espalearn.ui.screens.resumen.ResumenScreen
 import com.example.espalearn.ui.screens.sesion.SesionScreen
 import com.example.espalearn.ui.theme.EspaLearn_turco_espaniolTheme
+import java.time.LocalDate
+import java.time.Period
 
 @Preview(
     name = "Navegación — demostración",
@@ -87,15 +89,18 @@ fun NavegacionDemo() {
                         var nick by remember {
                             mutableStateOf("Explorador")
                         }
-                        var edad by remember {
-                            mutableStateOf("8")
+                        var fecha by remember {
+                            mutableStateOf<LocalDate?>(LocalDate.of(2022, 5, 10))
                         }
 
                         PerfilScreen(
                             nick = nick,
-                            edad = edad,
+                            fechaNacimiento = fecha,
+                            edadCalculada = fecha?.let {
+                                Period.between(it, LocalDate.of(2030, 6, 15)).years
+                            },
                             onNickChange = { nick = it },
-                            onEdadChange = { edad = it },
+                            onFechaSeleccionada = { fecha = it },
                             onTomarFoto = {
                                 aviso = "DEMO: cámara solicitada; no se abrió."
                             },

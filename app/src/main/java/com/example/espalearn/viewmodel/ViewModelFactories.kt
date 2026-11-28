@@ -15,6 +15,7 @@ import com.example.espalearn.domain.ev3.FraseFeedbackEv3
 import com.example.espalearn.domain.ev3.ResultadoPalabra
 import com.example.espalearn.domain.ev3.TipoRecorrido
 import com.example.espalearn.model.Progreso
+import java.time.LocalDate
 
 /**
  * Fábricas de ViewModels con conexión manual: reciben el repositorio y los
@@ -26,11 +27,15 @@ object ViewModelFactories {
     fun app(repositorio: AppRepository): ViewModelProvider.Factory =
         factory { AppViewModel(repositorio) }
 
-    fun perfil(repositorio: AppRepository, perfilExistente: Perfil?): ViewModelProvider.Factory =
+    fun perfil(
+        repositorio: AppRepository,
+        perfilExistente: Perfil?,
+        hoy: () -> LocalDate = { LocalDate.now() }
+    ): ViewModelProvider.Factory =
         object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <VM : ViewModel> create(modelClass: Class<VM>, extras: CreationExtras): VM =
-                PerfilViewModel(repositorio, perfilExistente, extras.createSavedStateHandle()) as VM
+                PerfilViewModel(repositorio, perfilExistente, extras.createSavedStateHandle(), hoy) as VM
         }
 
     fun sesion(

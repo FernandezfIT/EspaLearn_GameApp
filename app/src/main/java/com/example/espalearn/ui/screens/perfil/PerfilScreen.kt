@@ -9,46 +9,63 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
-import com.example.espalearn.ui.components.CampoPerfil
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import com.example.espalearn.domain.FechaCivil
 import com.example.espalearn.ui.components.AvatarImagen
-
+import com.example.espalearn.ui.components.CampoPerfil
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 
 /*
-*  Recibe borrador, errores, estado de guardado y funciones. Los errores de campo, captura y guardado
-*  están separados porque representan problemas distintos
-*
-* */
+ * Recibe borrador, errores, estado de guardado y funciones. Los errores de campo,
+ * captura y guardado están separados porque representan problemas distintos.
+ *
+ * La fecha de nacimiento ficticia es la fuente de verdad del formulario; la
+ * edad que se muestra es un valor calculado de sólo lectura, nunca una segunda
+ * entrada editable.
+ */
 
 @Composable
 fun PerfilScreen(
     nick: String,
-    edad: String,
+    fechaNacimiento: LocalDate?,
+    edadCalculada: Int?,
     onNickChange: (String) -> Unit,
-    onEdadChange: (String) -> Unit,
+    onFechaSeleccionada: (LocalDate?) -> Unit,
     onTomarFoto: () -> Unit,
     onGuardar: () -> Unit,
     modifier: Modifier = Modifier,
     editando: Boolean = false,
     guardando: Boolean = false,
     errorNick: String? = null,
-    errorEdad: String? = null,
+    errorFecha: String? = null,
     errorCaptura: String? = null,
     errorGuardado: String? = null,
     avatarPainter: Painter? = null,
     marcoAplicado: Boolean = false
 ) {
+    var mostrarSelector by rememberSaveable { mutableStateOf(false) }
+
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -69,7 +86,7 @@ fun PerfilScreen(
             )
 
             Text(
-                text = "Usa un nick inventado y una edad simulada.",
+                text = "Usa un nick y una fecha de nacimiento ficticios.",
                 style = MaterialTheme.typography.bodyMedium
             )
 
@@ -107,15 +124,12 @@ fun PerfilScreen(
                 enabled = !guardando
             )
 
-            CampoPerfil(
-                value = edad,
-                onValueChange = onEdadChange,
-                label = "Edad simulada",
-                errorMessage = errorEdad,
+            FechaNacimientoSelector(
+                fechaNacimiento = fechaNacimiento,
+                edadCalculada = edadCalculada,
+                error = errorFecha,
                 enabled = !guardando,
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Number
-                )
+                onAbrir = { mostrarSelector = true }
             )
 
             if (errorGuardado != null) {
@@ -135,5 +149,99 @@ fun PerfilScreen(
                 )
             }
         }
+    }
+
+    if (mostrarSelector) {
+        SelectorFechaDialog(
+            fechaInicial = fechaNacimiento,
+            onCancelar = { mostrarSelector = false },
+            onConfirmar = { fecha ->
+                mostrarSelector = false
+                onFechaSeleccionada(fecha)
+            }
+        )
+    }
+}
+
+@Composable
+private fun FechaNacimientoSelector(
+    fechaNacimiento: LocalDate?,
+    edadCalculada: Int?,
+    error: String?,
+    enabled: Boolean,
+    onAbrir: () -> Unit
+) {
+    val formato = remember { DateTimeFormatter.ofPattern("dd/MM/yyyy") }
+
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            text = "Fecha de nacimiento ficticia",
+            style = MaterialTheme.typography.labelLarge
+        )
+
+        OutlinedButton(
+            onClick = onAbrir,
+            enabled = enabled,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("perfil_fecha")
+        ) {
+            Text(
+                text = fechaNacimiento?.format(formato) ?: "Fecha no registrada"
+            )
+        }
+
+        Text(
+            text = if (edadCalculada != null) {
+                "Edad calculada: $edadCalculada años"
+            } else {
+                "Edad calculada: —"
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.testTag("perfil_edad_calculada")
+        )
+
+        if (error != null) {
+            Text(
+                text = "Error: $error",
+                color = MaterialTheme.colorScheme.error
+            )
+        }
+    }
+}
+
+/**
+ * Diálogo de selección. Cancelar conserva la fecha ya aceptada en el
+ * borrador; confirmar entrega la fecha elegida (o null si no se eligió).
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SelectorFechaDialog(
+    fechaInicial: LocalDate?,
+    onCancelar: () -> Unit,
+    onConfirmar: (LocalDate?) -> Unit
+) {
+    val estado = rememberDatePickerState(
+        initialSelectedDateMillis = fechaInicial?.let(FechaCivil::aMillisUtc)
+    )
+
+    DatePickerDialog(
+        onDismissRequest = onCancelar,
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    onConfirmar(estado.selectedDateMillis?.let(FechaCivil::desdeMillisUtc))
+                }
+            ) {
+                Text(text = "Confirmar")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onCancelar) {
+                Text(text = "Cancelar")
+            }
+        }
+    ) {
+        DatePicker(state = estado, showModeToggle = false)
     }
 }

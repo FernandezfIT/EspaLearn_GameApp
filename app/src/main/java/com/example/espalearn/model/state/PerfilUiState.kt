@@ -1,5 +1,7 @@
 package com.example.espalearn.model.state
 
+import java.time.LocalDate
+
 /**
  * Modo del formulario de perfil; determina el comportamiento de Atrás.
  */
@@ -14,24 +16,28 @@ enum class ModoFormularioPerfil {
  */
 data class PerfilErrores(
     val nick: String? = null,
-    val edad: String? = null
+    val fechaNacimiento: String? = null
 ) {
     val hayErrores: Boolean
-        get() = nick != null || edad != null
+        get() = nick != null || fechaNacimiento != null
 }
 
 /**
  * Estado del formulario de perfil (K1).
  *
- * La edad del borrador se mantiene como texto para representar una entrada
- * vacía o inválida sin darla por guardada; el [Perfil] confirmado usa Int.
+ * La fecha del borrador es una fecha civil [LocalDate]; la edad es un valor
+ * derivado de sólo lectura para mostrar, nunca una segunda entrada editable.
  * No se muestran errores al abrir: el primer Guardar activa la validación
  * y, a partir de ahí, se actualizan al corregir.
+ *
+ * [fechaNacimiento] null representa una selección aún no hecha o un perfil
+ * legado sin fecha; no se rellena con una fecha inventada.
  */
 data class PerfilUiState(
     val modo: ModoFormularioPerfil = ModoFormularioPerfil.CREAR,
     val nick: String = "",
-    val edadTexto: String = "",
+    val fechaNacimiento: LocalDate? = null,
+    val edadCalculada: Int? = null,
     val avatarActual: AvatarDraft = AvatarDraft.Predeterminado,
     val avatarCandidato: AvatarDraft? = null,
     val errores: PerfilErrores = PerfilErrores(),

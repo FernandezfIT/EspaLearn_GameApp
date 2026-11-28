@@ -17,12 +17,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 
-/** Borrador restaurable; sólo se anuncia éxito después de confirmar la escritura. */
+/**
+ * Borrador restaurable; sólo se anuncia éxito después de confirmar la escritura.
+ *
+ * [hoy] se inyecta para que la edad calculada sea determinista en pruebas y
+ * se recalcula al abrir y al guardar, sin persistir un entero eterno.
+ */
 class PerfilViewModel(
     private val repositorio: AppRepository,
     private val perfilExistente: Perfil? = null,
-    private val savedState: SavedStateHandle = SavedStateHandle()
+    private val savedState: SavedStateHandle = SavedStateHandle(),
+    private val hoy: () -> LocalDate = { LocalDate.now() }
 ) : ViewModel() {
 
     private val _estado = MutableStateFlow(restaurarBorrador())
@@ -43,10 +50,14 @@ class PerfilViewModel(
         }
     }
 
-    fun editarEdad(edadTexto: String) {
+    /** Confirma la fecha elegida en el selector; null representa "sin fecha". */
+    fun seleccionarFecha(fecha: LocalDate?) {
         if (_estado.value.guardando) return
         actualizar { actual ->
-            val nuevo = actual.copy(edadTexto = edadTexto)
+            val nuevo = actual.copy(
+                fechaNacimiento = fecha,
+                edadCalculada = fecha?.let { PerfilValidator.calcularEdad(it, hoy()) }
+            )
             if (actual.validacionActivada) nuevo.copy(errores = calcularErrores(nuevo)) else nuevo
         }
     }
@@ -76,7 +87,7 @@ class PerfilViewModel(
             return
         }
 
-        val edad = PerfilValidator.edadConfirmada(actual.edadTexto) ?: return
+        val edad = PerfilValidator.edadConfirmada(actual.fechaNacimiento, hoy()) ?: return
         val avatar = cuandoAvatarConfirmado(actual)
         actualizar {
             it.copy(
@@ -91,7 +102,8 @@ class PerfilViewModel(
             val perfil = Perfil(
                 nick = PerfilValidator.normalizarNick(actual.nick),
                 edad = edad,
-                avatar = avatar
+                avatar = avatar,
+                fechaNacimiento = actual.fechaNacimiento
             )
             when (val resultado = repositorio.guardarPerfil(perfil)) {
                 is Resultado.Exito -> {
@@ -120,7 +132,8 @@ class PerfilViewModel(
         savedState["perfil.iniciado"] = true
         savedState["perfil.modo"] = actual.modo.name
         savedState["perfil.nick"] = actual.nick
-        savedState["perfil.edad"] = actual.edadTexto
+        // Fecha civil como texto ISO: primitiva restaurable, sin objetos de UI.
+        savedState["perfil.fechaNacimiento"] = actual.fechaNacimiento?.toString()
         savedState["perfil.avatarActual"] = (actual.avatarActual as? AvatarDraft.ArchivoCandidato)?.nombreArchivo
         savedState["perfil.candidata"] = (actual.avatarCandidato as? AvatarDraft.ArchivoCandidato)?.nombreArchivo
         savedState["perfil.validacion"] = actual.validacionActivada
@@ -132,14 +145,21 @@ class PerfilViewModel(
     private fun restaurarBorrador(): PerfilUiState {
         if (savedState.get<Boolean>("perfil.iniciado") != true) {
             return perfilExistente?.let { perfil ->
+                val fecha = perfil.fechaNacimiento
                 PerfilUiState(
                     modo = ModoFormularioPerfil.EDITAR,
                     nick = perfil.nick,
-                    edadTexto = perfil.edad.toString(),
+                    fechaNacimiento = fecha,
+                    edadCalculada = fecha?.let { PerfilValidator.calcularEdad(it, hoy()) },
                     avatarActual = cuandoAvatarActual(perfil.avatar)
                 )
             } ?: PerfilUiState()
         }
+
+        // Un borrador antiguo con sólo `perfil.edad` no permite inventar fecha.
+        val fecha = savedState.get<String>("perfil.fechaNacimiento")
+            ?.let { texto -> runCatching { LocalDate.parse(texto) }.getOrNull() }
+
         val restaurado = PerfilUiState(
             modo = if (savedState.get<String>("perfil.modo") == ModoFormularioPerfil.EDITAR.name) {
                 ModoFormularioPerfil.EDITAR
@@ -147,7 +167,8 @@ class PerfilViewModel(
                 ModoFormularioPerfil.CREAR
             },
             nick = savedState.get<String>("perfil.nick").orEmpty(),
-            edadTexto = savedState.get<String>("perfil.edad").orEmpty(),
+            fechaNacimiento = fecha,
+            edadCalculada = fecha?.let { PerfilValidator.calcularEdad(it, hoy()) },
             avatarActual = savedState.get<String>("perfil.avatarActual")
                 ?.let { AvatarDraft.ArchivoCandidato(it) } ?: AvatarDraft.Predeterminado,
             avatarCandidato = savedState.get<String>("perfil.candidata")
@@ -170,7 +191,7 @@ class PerfilViewModel(
     }
 
     private fun calcularErrores(estado: PerfilUiState): PerfilErrores =
-        PerfilValidator.validar(estado.nick, estado.edadTexto)
+        PerfilValidator.validar(estado.nick, estado.fechaNacimiento, hoy())
 
     private fun cuandoAvatarConfirmado(estado: PerfilUiState): AvatarRef =
         cuandoAvatarActualRef(estado.avatarCandidato ?: estado.avatarActual)

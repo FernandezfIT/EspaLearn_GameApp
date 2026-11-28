@@ -7,6 +7,7 @@ import com.example.espalearn.model.Progreso
 import com.example.espalearn.model.TemaUnidad
 import com.example.espalearn.model.Unidad
 import com.example.espalearn.model.OpcionUnidad
+import java.time.LocalDate
 
 /**
  * Estados de ejemplo para la interfaz: válidos, de error y de guardado.
@@ -37,17 +38,19 @@ object EstadosEjemplo {
 
     val formularioValido = PerfilUiState(
         nick = "Deniz123",
-        edadTexto = "8",
+        fechaNacimiento = LocalDate.of(2022, 5, 10),
+        edadCalculada = 8,
         validacionActivada = true
     )
 
     val formularioConErrores = PerfilUiState(
         nick = "De",
-        edadTexto = "12",
+        fechaNacimiento = null,
+        edadCalculada = null,
         validacionActivada = true,
         errores = PerfilErrores(
             nick = "El nick debe tener entre 3 y 20 caracteres.",
-            edad = "La edad simulada debe estar entre 7 y 10."
+            fechaNacimiento = "Selecciona una fecha de nacimiento ficticia."
         )
     )
 
