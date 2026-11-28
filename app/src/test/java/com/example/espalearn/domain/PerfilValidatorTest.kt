@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
+import java.time.LocalDate
 
 class PerfilValidatorTest {
 
@@ -81,63 +82,77 @@ class PerfilValidatorTest {
         assertNull(PerfilValidator.validarNick(descompuesto))
     }
 
-    // --- Edad simulada ---
+    // --- Fecha de nacimiento y edad calculada ---
+
+    private val hoy = LocalDate.of(2030, 6, 15)
 
     @Test
-    fun `edad 7 es valida`() {
-        assertNull(PerfilValidator.validarEdad("7"))
+    fun `fecha que cumple 7 hoy es valida`() {
+        assertNull(PerfilValidator.validarFechaNacimiento(LocalDate.of(2023, 6, 15), hoy))
     }
 
     @Test
-    fun `edad 10 es valida`() {
-        assertNull(PerfilValidator.validarEdad("10"))
+    fun `fecha que todavia tiene 6 es rechazada`() {
+        assertNotNull(PerfilValidator.validarFechaNacimiento(LocalDate.of(2023, 6, 16), hoy))
     }
 
     @Test
-    fun `edad 6 es rechazada`() {
-        assertNotNull(PerfilValidator.validarEdad("6"))
+    fun `fecha que cumple 10 hoy es valida`() {
+        assertNull(PerfilValidator.validarFechaNacimiento(LocalDate.of(2020, 6, 15), hoy))
     }
 
     @Test
-    fun `edad 11 es rechazada`() {
-        assertNotNull(PerfilValidator.validarEdad("11"))
+    fun `vispera de 11 anos sigue siendo valida`() {
+        assertNull(PerfilValidator.validarFechaNacimiento(LocalDate.of(2019, 6, 16), hoy))
+        assertEquals(10, PerfilValidator.calcularEdad(LocalDate.of(2019, 6, 16), hoy))
     }
 
     @Test
-    fun `edad vacia es rechazada`() {
-        assertNotNull(PerfilValidator.validarEdad(""))
+    fun `fecha que cumple 11 hoy es rechazada`() {
+        assertNotNull(PerfilValidator.validarFechaNacimiento(LocalDate.of(2019, 6, 15), hoy))
     }
 
     @Test
-    fun `edad de texto es rechazada`() {
-        assertNotNull(PerfilValidator.validarEdad("ocho"))
+    fun `fecha ausente es rechazada`() {
+        assertNotNull(PerfilValidator.validarFechaNacimiento(null, hoy))
     }
 
     @Test
-    fun `edad fraccionaria es rechazada`() {
-        assertNotNull(PerfilValidator.validarEdad("7.5"))
+    fun `fecha futura es rechazada`() {
+        assertNotNull(PerfilValidator.validarFechaNacimiento(LocalDate.of(2030, 6, 16), hoy))
     }
 
     @Test
-    fun `edad confirmada devuelve el entero`() {
-        assertEquals(8, PerfilValidator.edadConfirmada("8"))
-        assertNull(PerfilValidator.edadConfirmada("12"))
+    fun `29 de febrero cumple el 1 de marzo en ano no bisiesto`() {
+        val nacimiento = LocalDate.of(2020, 2, 29)
+
+        assertEquals(7, PerfilValidator.calcularEdad(nacimiento, LocalDate.of(2028, 2, 28)))
+        assertEquals(8, PerfilValidator.calcularEdad(nacimiento, LocalDate.of(2028, 2, 29)))
+        assertEquals(8, PerfilValidator.calcularEdad(nacimiento, LocalDate.of(2029, 2, 28)))
+        assertEquals(9, PerfilValidator.calcularEdad(nacimiento, LocalDate.of(2029, 3, 1)))
+    }
+
+    @Test
+    fun `edad confirmada devuelve el entero calculado`() {
+        assertEquals(8, PerfilValidator.edadConfirmada(LocalDate.of(2022, 5, 10), hoy))
+        assertNull(PerfilValidator.edadConfirmada(LocalDate.of(2019, 6, 15), hoy))
+        assertNull(PerfilValidator.edadConfirmada(null, hoy))
     }
 
     // --- Validación completa ---
 
     @Test
     fun `validacion completa expone ambos errores`() {
-        val errores = PerfilValidator.validar("ab", "12")
+        val errores = PerfilValidator.validar("ab", null, hoy)
         assertNotNull(errores.nick)
-        assertNotNull(errores.edad)
+        assertNotNull(errores.fechaNacimiento)
     }
 
     @Test
     fun `validacion completa sin errores`() {
-        val errores = PerfilValidator.validar("Deniz123", "8")
+        val errores = PerfilValidator.validar("Deniz123", LocalDate.of(2022, 5, 10), hoy)
         assertNull(errores.nick)
-        assertNull(errores.edad)
+        assertNull(errores.fechaNacimiento)
         assertEquals(false, errores.hayErrores)
     }
 }

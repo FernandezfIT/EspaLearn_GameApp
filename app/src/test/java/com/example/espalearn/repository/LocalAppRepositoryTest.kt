@@ -14,6 +14,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.IOException
+import java.time.LocalDate
 
 /**
  * Pruebas del repositorio duradero sobre un almacén en memoria que sustituye
@@ -25,7 +26,8 @@ class LocalAppRepositoryTest {
     private val perfilEjemplo = Perfil(
         nick = "Deniz123",
         edad = 8,
-        avatar = AvatarRef.Predeterminado
+        avatar = AvatarRef.Predeterminado,
+        fechaNacimiento = LocalDate.of(2022, 5, 10)
     )
 
     @Test
@@ -132,6 +134,29 @@ class LocalAppRepositoryTest {
         assertTrue(estado is AppUiState.ListoConPerfil)
         assertTrue((estado as AppUiState.ListoConPerfil).progreso.etapaCompletada(Etapa.DESCUBRIR))
         assertFalse(estado.progreso.etapaCompletada(Etapa.CON_APOYO))
+    }
+
+    @Test
+    fun `confirmar avatar conserva la fecha de nacimiento`() = runTest {
+        val almacen = AlmacenMemoria()
+        val repositorio = LocalAppRepository(almacen)
+        repositorio.guardarPerfil(perfilEjemplo)
+
+        repositorio.confirmarAvatar(AvatarRef.ArchivoPrivado("avatar_nuevo.jpg"))
+
+        assertEquals(perfilEjemplo.fechaNacimiento, almacen.perfilGuardado?.fechaNacimiento)
+    }
+
+    @Test
+    fun `etapas y marco conservan la fecha de nacimiento`() = runTest {
+        val almacen = AlmacenMemoria()
+        val repositorio = LocalAppRepository(almacen)
+        repositorio.guardarPerfil(perfilEjemplo)
+
+        Etapa.entries.forEach { repositorio.finalizarEtapa(it) }
+        repositorio.cambiarMarcoAplicado(true)
+
+        assertEquals(perfilEjemplo.fechaNacimiento, almacen.perfilGuardado?.fechaNacimiento)
     }
 
     /** Almacén en memoria que imita el contrato del almacén de preferencias. */
