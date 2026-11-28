@@ -106,6 +106,15 @@
 - **Suite completa unit test**: no se reejecutó completa por los 30 fallos preexistentes no relacionados; se ejecutaron filtros relevantes de perfil/fecha/persistencia/conexión local (todos verdes).
 - **Push/merge/tag**: ejecutados al cierre (ver sección final).
 
+## Publicación (ejecutada)
+
+- **Rama feature**: `feature/cierre-bienvenida-fecha-apk` → push OK (`377000f`).
+- **Merge a `feature/f3-groq-feedback`**: fast-forward OK (`5f92551..377000f`), push OK.
+- **Merge a `main`**: fast-forward OK (`2e9a694..377000f`), push OK.
+- **Tag**: `v1.1-demo-entrega` (annotated) creado en `377000f` y pushed (`refs/tags/v1.1-demo-entrega`).
+- **APK firmado entregable**: `app/build/outputs/apk/demoEntrega/app-demoEntrega-signed.apk` (SHA-256 `E084CE323F58C6F562E033F4A47949C2ED700F1E1E729FAC624CFB4D969BF1E6`), firmado con keystore `espalearn-release` (huella `71:71:10:9B:...:82:F3`). El `.apk` firmado **no se commitea a Git** (artefacto de entrega, fuera del repo).
+- **Keystore y contraseña**: en `%USERPROFILE%\.keystores\` (fuera del repo). Migrar contraseña a gestor y borrar `espalearn-release.password.txt`.
+
 ## Archivos relevantes tocados
 
 - `app/build.gradle.kts`
